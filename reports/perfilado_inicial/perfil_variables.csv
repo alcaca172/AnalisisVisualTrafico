@@ -1,0 +1,49 @@
+﻿variable;tipo_inferido_semantico;tipo_almacenamiento;n_no_ausente;n_ausente_global;pct_ausente_global;n_ausente_en_esquema;pct_ausente_en_esquema;n_unicos_no_ausentes;ejemplos;n_filas_esquema
+num_expediente;Identificador / código (no magnitud);str;355639;252998;41.568;0;0.0;151716;2025S000056 | 2025S000057 | 2025S000058 | 2025S000060;355639
+fecha;Fecha;str;355639;252998;41.568;0;0.0;2800;01/01/2025 | 02/01/2025 | 03/01/2025 | 04/01/2025;355639
+hora;Hora / tramo horario;str;355639;252998;41.568;0;0.0;1438;0:49:00 | 2:20:00 | 3:18:00 | 4:00:00;355639
+localizacion;"Categórica (nominal u ordinal; validar dominio)";str;355636;253001;41.568;3;0.001;68145;CALL. LOPEZ DE HOYOS / CALL. ROS DE OLANO | GTA. RIO ZANCARA / CALL. ARROYO DE POZUELO | CALL. GALLUR, 489 | CALL. LUCHANA / CALL. EGUILAZ;355639
+numero;Identificador / código (no magnitud);str;355631;253006;41.569;8;0.002;3851;140 | 1 | 489 | 16;355639
+cod_distrito;Identificador / código (no magnitud);float64;355631;253006;41.569;8;0.002;21;5.0 | 9.0 | 10.0 | 7.0;355639
+distrito;"Categórica (nominal u ordinal; validar dominio)";str;355631;253006;41.569;8;0.002;21;CHAMARTÍN | MONCLOA-ARAVACA | LATINA | CHAMBERÍ;355639
+tipo_accidente;"Categórica (nominal u ordinal; validar dominio)";str;355627;253010;41.57;12;0.003;13;Colisión fronto-lateral | Colisión lateral | Choque contra obstáculo fijo | Alcance;355639
+estado_meteorológico;"Categórica (nominal u ordinal; validar dominio)";str;315947;292690;48.089;39692;11.161;7;Despejado | Nublado | Lluvia débil | Se desconoce;355639
+tipo_vehiculo;"Categórica (nominal u ordinal; validar dominio)";str;353581;255056;41.906;2058;0.579;40;Ciclomotor | Turismo | Maquinaria de obras | Motocicleta hasta 125cc;355639
+tipo_persona;"Categórica (nominal u ordinal; validar dominio)";str;355636;253001;41.568;3;0.001;4;Conductor | Pasajero | Peatón | Peatón (atropello sc);355639
+rango_edad;"Categórica (nominal u ordinal; validar dominio)";str;355639;252998;41.568;0;0.0;18;De 30 a 34 años | De 40 a 44 años | De 21 a 24 años | De 45 a 49 años;355639
+sexo;"Categórica (nominal u ordinal; validar dominio)";str;355639;252998;41.568;0;0.0;3;Hombre | Mujer | Desconocido;355639
+cod_lesividad;Identificador / código (no magnitud);float64;195772;412865;67.834;159867;44.952;9;7.0 | 14.0 | 3.0 | 1.0;355639
+lesividad;"Categórica (nominal u ordinal; validar dominio)";str;195772;412865;67.834;159867;44.952;9;Asistencia sanitaria sólo en el lugar del accidente | Sin asistencia sanitaria | Ingreso superior a 24 horas | Atención en urgencias sin posterior ingreso;355639
+coordenada_x_utm;"Numérica continua (coordenada; almacenada como texto)";str;355575;253062;41.578;64;0.018;31964;442966 | 433911 | 437019 | 440567;355639
+coordenada_y_utm;"Numérica continua (coordenada; almacenada como texto)";str;355575;253062;41.578;64;0.018;32652;4477385 | 4478290 | 4471984 | 4475699;355639
+positiva_alcohol;Categórica / indicador (dominio por validar);str;354335;254302;41.782;1304;0.367;2;N | S;355639
+positiva_droga;Categórica / indicador (dominio por validar);float64;1154;607483;99.81;354485;99.676;1;1.0;355639
+FECHA;Fecha;str;252998;355639;58.432;0;0.0;3287;01/01/2018 | 02/01/2018 | 03/01/2018 | 04/01/2018;252998
+RANGO HORARIO;Hora / tramo horario;str;252998;355639;58.432;0;0.0;24;DE 00:00 A 00:59 | DE 1:00 A 1:59 | DE 6:00 A 6:59 | DE 13:00 A 13:59;252998
+DIA SEMANA;Temporal/categórica;str;252998;355639;58.432;0;0.0;7;LUNES | MARTES | MIERCOLES | JUEVES;252998
+DISTRITO;"Categórica (nominal u ordinal; validar dominio)";str;252998;355639;58.432;0;0.0;22;USERA                          | HORTALEZA                      | SAN BLAS                       | CIUDAD LINEAL                 ;252998
+LUGAR ACCIDENTE;"Categórica (nominal u ordinal; validar dominio)";str;252998;355639;58.432;0;0.0;16322;CALLE DE SAN BASILIO - CALLE DEL CRISTO DE LA VICTORIA                                               | AVENIDA DE FRANCISCO PI Y MARGALL - AVENIDA DE NICETO ALCALA ZAMORA                                  | AVENIDA DE CANILLEJAS A VICALVARO - CALLE DE ALCALA                                                  | CALLE DE ASCAO - CALLE DE LOS HERMANOS GARCIA NOBLEJAS                                              ;252998
+Nº;Identificador / código (no magnitud);str;252998;355639;58.432;0;0.0;879;0 |            | 32 | 44;252998
+Nº PARTE;Identificador / código (no magnitud);str;252998;355639;58.432;0;0.0;86817;2018/1 | 2018/3 | 2018/9 | 2018/12;252998
+CPFA Granizo;Categórica / indicador (dominio por validar);str;252998;355639;58.432;0;0.0;2;NO | SI;252998
+CPFA Hielo;Categórica / indicador (dominio por validar);str;252998;355639;58.432;0;0.0;2;NO | SI;252998
+CPFA Lluvia;Categórica / indicador (dominio por validar);str;252998;355639;58.432;0;0.0;2;NO | SI;252998
+CPFA Niebla;Categórica / indicador (dominio por validar);str;252998;355639;58.432;0;0.0;2;NO | SI;252998
+CPFA Seco;Categórica / indicador (dominio por validar);str;252998;355639;58.432;0;0.0;2;SI | NO;252998
+CPFA Nieve;Categórica / indicador (dominio por validar);str;252998;355639;58.432;0;0.0;2;NO | SI;252998
+CPSV Mojada;Categórica / indicador (dominio por validar);str;252998;355639;58.432;0;0.0;2;NO | SI;252998
+CPSV Aceite;Categórica / indicador (dominio por validar);str;252998;355639;58.432;0;0.0;2;NO | SI;252998
+CPSV Barro;Categórica / indicador (dominio por validar);str;252998;355639;58.432;0;0.0;2;NO | SI;252998
+CPSV Grava Suelta;Categórica / indicador (dominio por validar);str;252998;355639;58.432;0;0.0;2;NO | SI;252998
+CPSV Hielo;Categórica / indicador (dominio por validar);str;252998;355639;58.432;0;0.0;2;NO | SI;252998
+CPSV Seca Y Limpia;Categórica / indicador (dominio por validar);str;252998;355639;58.432;0;0.0;2;SI | NO;252998
+* Nº VICTIMAS;"Numérica discreta (recuento; verificar semántica)";float64;30122;578515;95.051;0;0.0;14;1.0 | 3.0 | 2.0 | 4.0;30122
+TIPO ACCIDENTE;"Categórica (nominal u ordinal; validar dominio)";str;252998;355639;58.432;0;0.0;11;ATROPELLO                                | CHOQUE CON OBJETO FIJO                   | COLISIÓN DOBLE                           | CAÍDA MOTOCICLETA                       ;252998
+Tipo Vehiculo;"Categórica (nominal u ordinal; validar dominio)";str;252998;355639;58.432;0;0.0;12;NO ASIGNADO | TURISMO                                  | AUTO-TAXI                                | BICICLETA                               ;252998
+TIPO PERSONA;"Categórica (nominal u ordinal; validar dominio)";str;252998;355639;58.432;0;0.0;4;PEATON                                   | TESTIGO                                  | CONDUCTOR | VIAJERO                                 ;252998
+SEXO;"Categórica (nominal u ordinal; validar dominio)";str;252998;355639;58.432;0;0.0;3;HOMBRE | MUJER | NO ASIGNADO;252998
+LESIVIDAD;"Categórica (nominal u ordinal; validar dominio)";str;252998;355639;58.432;0;0.0;5;HG                                       | IL                                       | HL                                       | NO ASIGNADA;252998
+Tramo Edad;"Categórica (nominal u ordinal; validar dominio)";str;252998;355639;58.432;0;0.0;18;DE 15 A 17 AÑOS | DE 30 A 34 ANOS | DE 35 A 39 AÑOS | DE 21 A 24 AÑOS;252998
+Nº VICTIMAS * ;"Numérica discreta (recuento; verificar semántica)";float64;29201;579436;95.202;0;0.0;13;4.0 | 1.0 | 2.0 | 3.0;29201
+Nº VICTIMAS *;"Numérica discreta (recuento; verificar semántica)";float64;193675;414962;68.179;0;0.0;17;1.0 | 2.0 | 4.0 | 3.0;193675
+archivo_origen;Metadato de procedencia (categórica);str;608637;0;0.0;0;0.0;17;300228-1-accidentes-trafico-detalle-csv.csv | 300228-11-accidentes-trafico-detalle-csv.csv | 300228-13-accidentes-trafico-detalle-csv.csv | 300228-14-accidentes-trafico-detalle-csv.csv;608637

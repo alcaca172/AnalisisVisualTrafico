@@ -1,0 +1,38 @@
+﻿# Entornos virtuales y caché de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.class
+src/tempCodeRunnerFile.py
+
+# Base de datos local generada automáticamente por dashboard_app.py
+data/dashboard/dashboard.duckdb
+data/dashboard/dashboard.duckdb.wal
+
+# Datasets pesados (>50-100 MB) y fuentes brutas regenerables
+data/*.csv
+data/*.xlsx
+data/*.zip
+data/fuentes_externas/
+data/dashboard/accidentes.csv
+data/dashboard/personas.csv
+data/dashboard/tramos_zbe.csv
+data/dashboard/imd_tramos.csv
+data/dashboard/ediciones/
+
+# Archivos del sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Documentos personales firmados y volcados temporales
+*.csig
+*_signed.pdf
+contexto_*.txt
+tmp/
+
+# Cartografía OSM pesada (>100 MB, descargable con src/descargar_red_vial_osm.py) y plantilla duplicada
+*.gpkg
+*.gpkg.zip
+visual-eda-copilot/

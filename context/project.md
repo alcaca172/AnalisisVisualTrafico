@@ -1,0 +1,13 @@
+# Definición del proyecto
+- **Título:** Análisis y perfilado de accidentes de tráfico en Madrid (el documento fuente titula el trabajo «Accidente de tráfico 2009-2026»; concreta datos principales de 2010-2026).
+- **Asignatura / grupo:** No especificado en el documento.
+- **Equipo:** No especificado en el documento.
+- **Objetivo general:** Priorizar un dashboard exploratorio para personal técnico del Ayuntamiento de Madrid: localizar concentraciones de accidentes registrados y describir cómo varían por tiempo, tipo de día, meteorología, zona, vehículo y tipo de accidente, como apoyo para decidir dónde investigar posibles mejoras de infraestructura. Una versión para ciudadanía es una posibilidad posterior, con tarea de usuario pendiente de definir.
+- **Problema que se desea comprender:** Dónde se concentran los registros; cómo varían por periodo, hora, días festivos, meteorología, vehículo y tipo de accidente; y qué relación espacial descriptiva tienen con los paneles informativos. Estos recuentos no estiman riesgo ni demuestran causalidad. Se plantea además estudiar la lesividad entre personas registradas.
+- **Unidad de análisis:** Dos entidades relacionadas: accidente (un registro por accidente, sujeto a validar con la fuente) y persona involucrada (un registro por persona y accidente, sujeto a validar). La relación descrita es uno a muchos desde accidente hacia personas.
+- **Alcance espacial y temporal:** Ciudad de Madrid. El documento indica que el dataset principal cubre 2010-2026 y que su estructura difiere hasta 2018 frente a 2019 en adelante. El título del documento menciona 2009-2026, por lo que el inicio exacto debe verificarse en los ficheros fuente.
+- **Entregables:** Dashboard municipal inicial con mapa agregado por zona, capa de paneles, filtros temporales/territoriales y gráficos descriptivos por vehículo, tipo de accidente, hora, tipo de día y meteorología; comparación temporal marcada por el cambio de esquema de 2019. Una vista ciudadana de concienciación queda como línea futura hasta definir su consulta principal. El documento también propone estudiar un modelo de clasificación de gravedad de lesiones.
+- **Fuera de alcance:** Predecir la probabilidad de que ocurra un accidente usando únicamente datos de personas accidentadas; atribuir causalidad o demostrar que los paneles previenen accidentes solo por observar proximidad; y describir como disponibles fuentes complementarias aún no incorporadas o verificadas.
+
+## Estado y límites de la definición
+El PDF no especifica asignatura, grupo, equipo, licencia/versión de las fuentes, criterios formales de inclusión ni denominadores de exposición. Los objetivos anteriores resumen propuestas del equipo, no resultados ya obtenidos.

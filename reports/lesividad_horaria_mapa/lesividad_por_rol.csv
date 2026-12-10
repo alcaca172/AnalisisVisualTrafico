@@ -1,0 +1,34 @@
+﻿persona_cat,lesividad_cat,filas_persona,porcentaje_dentro_rol
+Conductor,Asistencia sanitaria ambulatoria con posterioridad,2814,0.9811168135668861
+Conductor,Asistencia sanitaria inmediata en centro de salud o mutua,6114,2.1316802409907396
+Conductor,Asistencia sanitaria sólo en el lugar del accidente,30677,10.695707352448958
+Conductor,Atención en urgencias sin posterior ingreso,6963,2.427688831864331
+Conductor,Fallecido 24 horas,117,0.040792703335936625
+Conductor,Ingreso inferior o igual a 24 horas,9346,3.2585350886979807
+Conductor,Ingreso superior a 24 horas,2371,0.8266623898248354
+Conductor,Se desconoce,10,0.0034865558406783443
+Conductor,Sin asistencia sanitaria,89006,31.03243891554167
+Conductor,Sin dato,139398,48.60189110788799
+Pasajero,Asistencia sanitaria ambulatoria con posterioridad,804,1.4157671380020778
+Pasajero,Asistencia sanitaria inmediata en centro de salud o mutua,1222,2.1518251774111183
+Pasajero,Asistencia sanitaria sólo en el lugar del accidente,9706,17.09133811125394
+Pasajero,Atención en urgencias sin posterior ingreso,1748,3.0780608920741694
+Pasajero,Fallecido 24 horas,6,0.010565426403000582
+Pasajero,Ingreso inferior o igual a 24 horas,2233,3.9320995263167164
+Pasajero,Ingreso superior a 24 horas,326,0.5740548345630315
+Pasajero,Se desconoce,2,0.0035218088010001937
+Pasajero,Sin asistencia sanitaria,21161,37.26249801898255
+Pasajero,Sin dato,19581,34.4802690661924
+Peatón,Asistencia sanitaria ambulatoria con posterioridad,528,4.389392301936986
+Peatón,Asistencia sanitaria inmediata en centro de salud o mutua,1045,8.687338930916951
+Peatón,Asistencia sanitaria sólo en el lugar del accidente,3527,29.32080804721922
+Peatón,Atención en urgencias sin posterior ingreso,1414,11.754925596475186
+Peatón,Fallecido 24 horas,96,0.7980713276249065
+Peatón,Ingreso inferior o igual a 24 horas,2102,17.474436777787016
+Peatón,Ingreso superior a 24 horas,1232,10.2419153711863
+Peatón,Se desconoce,1,0.008313242996092776
+Peatón,Sin asistencia sanitaria,1199,9.967578352315238
+Peatón,Sin dato,885,7.3572200515421065
+Peatón (atropello sc),Asistencia sanitaria inmediata en centro de salud o mutua,1,50.0
+Peatón (atropello sc),Ingreso superior a 24 horas,1,50.0
+Sin dato,Sin dato,3,100.0

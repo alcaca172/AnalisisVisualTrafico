@@ -1,0 +1,15 @@
+{
+  "filas":608637,
+  "rango_fechas":[
+    "2010-01-01",
+    "2026-08-31"
+  ],
+  "expedientes_con_fechas_inconsistentes_dentro_del_anio":0,
+  "filas_lesividad_modernas":355639,
+  "lesividad_modernas_ausentes":159867,
+  "porcentaje_lesividad_moderna_ausente":44.9520440672,
+  "hash_sha256_fuente":"85ab3b19e0707c3460c410671651615a5876a0c68e6b5518735566df97dadaf0",
+  "clave_accidente_2010_2018":"Nº PARTE",
+  "clave_expediente_2019_en_adelante":"num_expediente",
+  "advertencia_granularidad":"Cada expediente distinto por año se cuenta como un accidente, agrupando todas sus filas persona."
+}

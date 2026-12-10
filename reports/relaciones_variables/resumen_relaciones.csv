@@ -1,0 +1,7 @@
+﻿variable;etiqueta;filas_esquema_detallado;filas_completas_variable_lesividad;filas_graficadas;filas_omitidas_por_top_o_umbral;nulos_variable_en_esquema;nulos_lesividad_en_esquema;categorias_mostradas
+tipo_vehiculo;Tipo de vehículo;355639;195498;192923;2575;2058;159867;Turismo | Motocicleta hasta 125cc | Motocicleta > 125cc | Furgoneta | Autobús | Bicicleta | Ciclomotor | VMU eléctrico | Camión rígido | Todo terreno | Bicicleta EPAC (pedaleo asistido) | Otros vehículos con motor
+tipo_persona;Papel de la persona;355639;195772;195772;0;3;159867;Conductor | Pasajero | Peatón | Peatón (atropello sc)
+rango_edad;Tramo de edad;355639;195772;195772;0;0;159867;Menor de 5 años | De 6 a 9 años | De 10 a 14 años | De 15 a 17 años | De 18 a 20 años | De 21 a 24 años | De 25 a 29 años | De 30 a 34 años | De 35 a 39 años | De 40 a 44 años | De 45 a 49 años | De 50 a 54 años | De 55 a 59 años | De 60 a 64 años | De 65 a 69 años | De 70 a 74 años | Más de 74 años | Desconocido
+sexo;Sexo registrado;355639;195772;195772;0;0;159867;Hombre | Mujer | Desconocido
+positiva_alcohol;Resultado de alcohol;355639;195772;195772;0;1304;159867;S | N
+estado_meteorológico;Estado meteorológico;355639;190655;190496;159;39692;159867;Despejado | Nublado | Lluvia débil | LLuvia intensa | Se desconoce

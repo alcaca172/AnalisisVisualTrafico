@@ -1,0 +1,9 @@
+dash==4.5.0
+dash-leaflet>=1.1,<2
+plotly==6.7.0
+pandas==2.2.3
+numpy>=2.0,<3.0
+duckdb>=1.4,<2.0
+shapely>=2.0
+networkx>=3,<4
+scipy>=1.12,<2

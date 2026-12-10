@@ -1,0 +1,79 @@
+﻿dimension,categoria,registros_persona,lesividad_ausente,lesividad_disponible,porcentaje_lesividad_ausente,accidentes_en_grupo
+tipo_persona,Conductor,286816,139398,147418,48.60189110788799,151710
+tipo_persona,Pasajero,56789,19581,37208,34.4802690661924,35896
+tipo_persona,Peatón,12029,885,11144,7.3572200515421065,11041
+tipo_persona,Peatón (atropello sc),2,0,2,0.0,2
+tipo_persona,Sin dato,3,3,0,100.0,3
+sexo,Desconocido,37950,37337,613,98.38471673254281,25655
+sexo,Hombre,214730,85211,129519,39.682857542029524,130449
+sexo,Mujer,102959,37319,65640,36.24646704027817,74188
+rango_edad,De 10 a 14 años,3412,892,2520,26.143024618991795,3010
+rango_edad,De 15 a 17 años,2923,722,2201,24.700650017105712,2618
+rango_edad,De 18 a 20 años,11147,4031,7116,36.16219610657576,9175
+rango_edad,De 21 a 24 años,23823,8972,14851,37.66108382655417,20365
+rango_edad,De 25 a 29 años,35961,13075,22886,36.358833180389865,31256
+rango_edad,De 30 a 34 años,35855,13492,22363,37.62934039882862,31780
+rango_edad,De 35 a 39 años,34047,13557,20490,39.81848621023879,30666
+rango_edad,De 40 a 44 años,35485,14474,21011,40.78906580245174,31988
+rango_edad,De 45 a 49 años,34921,14246,20675,40.79493714383895,31426
+rango_edad,De 50 a 54 años,30904,12576,18328,40.69376132539477,28063
+rango_edad,De 55 a 59 años,24587,9884,14703,40.20010574693944,22655
+rango_edad,De 6 a 9 años,2259,631,1628,27.93271359008411,2025
+rango_edad,De 60 a 64 años,16490,6513,9977,39.49666464523954,15329
+rango_edad,De 65 a 69 años,8095,3046,5049,37.62816553428042,7577
+rango_edad,De 70 a 74 años,5226,1908,3318,36.5097588978186,4917
+rango_edad,Desconocido,38928,38125,803,97.9372174270448,26366
+rango_edad,Menor de 5 años,3436,1117,2319,32.50873108265425,2976
+rango_edad,Más de 74 años,8140,2606,5534,32.01474201474201,7172
+tipo_vehiculo,Ambulancia SAMUR,31,19,12,61.29032258064516,22
+tipo_vehiculo,Autobus EMT,276,100,176,36.231884057971016,157
+tipo_vehiculo,Autobús,9760,3382,6378,34.65163934426229,6255
+tipo_vehiculo,Autobús articulado,719,168,551,23.36578581363004,366
+tipo_vehiculo,Autobús articulado EMT,7,4,3,57.142857142857146,5
+tipo_vehiculo,Autocaravana,110,75,35,68.18181818181819,91
+tipo_vehiculo,Bicicleta,6205,839,5366,13.521353746978244,5539
+tipo_vehiculo,Bicicleta EPAC (pedaleo asistido),1595,237,1358,14.858934169278998,1469
+tipo_vehiculo,Camión de bomberos,9,8,1,88.88888888888889,9
+tipo_vehiculo,Camión rígido,8369,5298,3071,63.305054367307925,7361
+tipo_vehiculo,Caravana,3,1,2,33.333333333333336,2
+tipo_vehiculo,Ciclo,158,30,128,18.9873417721519,136
+tipo_vehiculo,Ciclo de motor L1e-A,10,2,8,20.0,9
+tipo_vehiculo,Ciclomotor,4341,663,3678,15.272978576364894,3861
+tipo_vehiculo,Ciclomotor de dos ruedas L1e-B,20,4,16,20.0,14
+tipo_vehiculo,Ciclomotor de tres ruedas,4,0,4,0.0,3
+tipo_vehiculo,Cuadriciclo ligero,248,136,112,54.83870967741935,194
+tipo_vehiculo,Cuadriciclo no ligero,120,37,83,30.833333333333332,100
+tipo_vehiculo,Furgoneta,23121,11759,11362,50.85852688032524,18301
+tipo_vehiculo,Maquinaria agrícola,6,3,3,50.0,6
+tipo_vehiculo,Maquinaria de obras,1118,668,450,59.749552772808585,998
+tipo_vehiculo,Microbús <= 17 plazas,4,2,2,50.0,4
+tipo_vehiculo,Moto de tres ruedas > 125cc,47,10,37,21.27659574468085,40
+tipo_vehiculo,Moto de tres ruedas hasta 125cc,7,4,3,57.142857142857146,7
+tipo_vehiculo,Motocicleta > 125cc,15065,2766,12299,18.360438101559907,13336
+tipo_vehiculo,Motocicleta hasta 125cc,23145,3969,19176,17.148412184057033,20355
+tipo_vehiculo,Otros vehículos con motor,1291,395,896,30.59643687064291,1117
+tipo_vehiculo,Otros vehículos sin motor,49,11,38,22.448979591836736,37
+tipo_vehiculo,Patinete,44,9,35,20.454545454545453,38
+tipo_vehiculo,Patinete no eléctrico,24,6,18,25.0,19
+tipo_vehiculo,Remolque,14,12,2,85.71428571428571,14
+tipo_vehiculo,Semiremolque,19,16,3,84.21052631578948,19
+tipo_vehiculo,Sin dato,2058,1784,274,86.68610301263362,1778
+tipo_vehiculo,Sin especificar,359,216,143,60.16713091922006,277
+tipo_vehiculo,Todo terreno,5406,2697,2709,49.88901220865705,4176
+tipo_vehiculo,Tractocamión,1514,1026,488,67.76750330250991,1457
+tipo_vehiculo,Tranvía,2,2,0,100.0,2
+tipo_vehiculo,Tren/metro,31,3,28,9.67741935483871,8
+tipo_vehiculo,Turismo,245634,122481,123153,49.8632111189819,123211
+tipo_vehiculo,VMU eléctrico,4073,596,3477,14.632948686471888,3551
+tipo_vehiculo,Vehículo articulado,623,429,194,68.86035313001605,590
+estado_meteorologico,Despejado,263767,104554,159213,39.63877209810173,111042
+estado_meteorologico,Granizando,80,28,52,35.0,30
+estado_meteorologico,LLuvia intensa,4868,1729,3139,35.5176663927691,2233
+estado_meteorologico,Lluvia débil,21370,8468,12902,39.62564342536266,9671
+estado_meteorologico,Nevando,255,148,107,58.03921568627451,122
+estado_meteorologico,Nublado,22427,8963,13464,39.96522049315557,9516
+estado_meteorologico,Se desconoce,3180,1402,1778,44.088050314465406,1368
+estado_meteorologico,Sin dato,39692,34575,5117,87.10823339715812,17734
+resultado_alcohol,N,344209,153740,190469,44.66472404847055,149284
+resultado_alcohol,S,10126,4823,5303,47.62986371716374,10013
+resultado_alcohol,Sin dato,1304,1304,0,100.0,1297

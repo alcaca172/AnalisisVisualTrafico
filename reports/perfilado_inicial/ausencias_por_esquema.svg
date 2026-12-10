@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1070" height="518" viewBox="0 0 1070 518">
+<rect width="100%" height="100%" fill="white"/>
+<text x="20" y="28" font-family="Arial,sans-serif" font-size="18" font-weight="bold">Valores ausentes dentro del esquema de cada archivo</text>
+<line x1="250.0" y1="40" x2="250.0" y2="484" stroke="#d8dee5"/>
+<text x="250.0" y="503" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#374151">0%</text>
+<line x1="447.5" y1="40" x2="447.5" y2="484" stroke="#d8dee5"/>
+<text x="447.5" y="503" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#374151">25%</text>
+<line x1="645.0" y1="40" x2="645.0" y2="484" stroke="#d8dee5"/>
+<text x="645.0" y="503" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#374151">50%</text>
+<line x1="842.5" y1="40" x2="842.5" y2="484" stroke="#d8dee5"/>
+<text x="842.5" y="503" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#374151">75%</text>
+<line x1="1040.0" y1="40" x2="1040.0" y2="484" stroke="#d8dee5"/>
+<text x="1040.0" y="503" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#374151">100%</text>
+<text x="240" y="64" text-anchor="end" font-family="Arial,sans-serif" font-size="12" fill="#111827">localizacion</text>
+<rect x="250" y="48" width="0.01" height="20" fill="#356f9f"/>
+<text x="256.01" y="63" font-family="Arial,sans-serif" font-size="11" fill="#111827">0.001%</text>
+<text x="240" y="94" text-anchor="end" font-family="Arial,sans-serif" font-size="12" fill="#111827">tipo_persona</text>
+<rect x="250" y="78" width="0.01" height="20" fill="#356f9f"/>
+<text x="256.01" y="93" font-family="Arial,sans-serif" font-size="11" fill="#111827">0.001%</text>
+<text x="240" y="124" text-anchor="end" font-family="Arial,sans-serif" font-size="12" fill="#111827">cod_distrito</text>
+<rect x="250" y="108" width="0.02" height="20" fill="#356f9f"/>
+<text x="256.02" y="123" font-family="Arial,sans-serif" font-size="11" fill="#111827">0.002%</text>
+<text x="240" y="154" text-anchor="end" font-family="Arial,sans-serif" font-size="12" fill="#111827">numero</text>
+<rect x="250" y="138" width="0.02" height="20" fill="#356f9f"/>
+<text x="256.02" y="153" font-family="Arial,sans-serif" font-size="11" fill="#111827">0.002%</text>
+<text x="240" y="184" text-anchor="end" font-family="Arial,sans-serif" font-size="12" fill="#111827">distrito</text>
+<rect x="250" y="168" width="0.02" height="20" fill="#356f9f"/>
+<text x="256.02" y="183" font-family="Arial,sans-serif" font-size="11" fill="#111827">0.002%</text>
+<text x="240" y="214" text-anchor="end" font-family="Arial,sans-serif" font-size="12" fill="#111827">tipo_accidente</text>
+<rect x="250" y="198" width="0.02" height="20" fill="#356f9f"/>
+<text x="256.02" y="213" font-family="Arial,sans-serif" font-size="11" fill="#111827">0.003%</text>
+<text x="240" y="244" text-anchor="end" font-family="Arial,sans-serif" font-size="12" fill="#111827">coordenada_x_utm</text>
+<rect x="250" y="228" width="0.14" height="20" fill="#356f9f"/>
+<text x="256.14" y="243" font-family="Arial,sans-serif" font-size="11" fill="#111827">0.018%</text>
+<text x="240" y="274" text-anchor="end" font-family="Arial,sans-serif" font-size="12" fill="#111827">coordenada_y_utm</text>
+<rect x="250" y="258" width="0.14" height="20" fill="#356f9f"/>
+<text x="256.14" y="273" font-family="Arial,sans-serif" font-size="11" fill="#111827">0.018%</text>
+<text x="240" y="304" text-anchor="end" font-family="Arial,sans-serif" font-size="12" fill="#111827">positiva_alcohol</text>
+<rect x="250" y="288" width="2.90" height="20" fill="#356f9f"/>
+<text x="258.90" y="303" font-family="Arial,sans-serif" font-size="11" fill="#111827">0.367%</text>
+<text x="240" y="334" text-anchor="end" font-family="Arial,sans-serif" font-size="12" fill="#111827">tipo_vehiculo</text>
+<rect x="250" y="318" width="4.57" height="20" fill="#356f9f"/>
+<text x="260.57" y="333" font-family="Arial,sans-serif" font-size="11" fill="#111827">0.579%</text>
+<text x="240" y="364" text-anchor="end" font-family="Arial,sans-serif" font-size="12" fill="#111827">estado_meteorológico</text>
+<rect x="250" y="348" width="88.17" height="20" fill="#356f9f"/>
+<text x="344.17" y="363" font-family="Arial,sans-serif" font-size="11" fill="#111827">11.161%</text>
+<text x="240" y="394" text-anchor="end" font-family="Arial,sans-serif" font-size="12" fill="#111827">lesividad</text>
+<rect x="250" y="378" width="355.12" height="20" fill="#356f9f"/>
+<text x="611.12" y="393" font-family="Arial,sans-serif" font-size="11" fill="#111827">44.952%</text>
+<text x="240" y="424" text-anchor="end" font-family="Arial,sans-serif" font-size="12" fill="#111827">cod_lesividad</text>
+<rect x="250" y="408" width="355.12" height="20" fill="#356f9f"/>
+<text x="611.12" y="423" font-family="Arial,sans-serif" font-size="11" fill="#111827">44.952%</text>
+<text x="240" y="454" text-anchor="end" font-family="Arial,sans-serif" font-size="12" fill="#111827">positiva_droga</text>
+<rect x="250" y="438" width="787.44" height="20" fill="#356f9f"/>
+<text x="1043.44" y="453" font-family="Arial,sans-serif" font-size="11" fill="#111827">99.676%</text>
+<text x="645.0" y="516" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#374151">Porcentaje de filas ausentes</text>
+</svg>

@@ -1,0 +1,397 @@
+﻿variable_grupo;categoria_grupo;n_grupo;lesividad;n_filas;pct_dentro_grupo
+tipo_vehiculo;Turismo;123153;Sin asistencia sanitaria;86178;69.9764
+tipo_vehiculo;Turismo;123153;Asistencia sanitaria sólo en el lugar del accidente;22178;18.0085
+tipo_vehiculo;Turismo;123153;Ingreso inferior o igual a 24 horas;5054;4.1038
+tipo_vehiculo;Turismo;123153;Atención en urgencias sin posterior ingreso;3781;3.0702
+tipo_vehiculo;Turismo;123153;Asistencia sanitaria inmediata en centro de salud o mutua;3012;2.4457
+tipo_vehiculo;Turismo;123153;Asistencia sanitaria ambulatoria con posterioridad;1748;1.4194
+tipo_vehiculo;Turismo;123153;Ingreso superior a 24 horas;1112;0.9029
+tipo_vehiculo;Turismo;123153;Fallecido 24 horas;83;0.0674
+tipo_vehiculo;Turismo;123153;Se desconoce;7;0.0057
+tipo_vehiculo;Motocicleta hasta 125cc;19176;Sin asistencia sanitaria;2475;12.9068
+tipo_vehiculo;Motocicleta hasta 125cc;19176;Asistencia sanitaria sólo en el lugar del accidente;7857;40.9731
+tipo_vehiculo;Motocicleta hasta 125cc;19176;Ingreso inferior o igual a 24 horas;2993;15.6081
+tipo_vehiculo;Motocicleta hasta 125cc;19176;Atención en urgencias sin posterior ingreso;2174;11.3371
+tipo_vehiculo;Motocicleta hasta 125cc;19176;Asistencia sanitaria inmediata en centro de salud o mutua;1895;9.8821
+tipo_vehiculo;Motocicleta hasta 125cc;19176;Asistencia sanitaria ambulatoria con posterioridad;808;4.2136
+tipo_vehiculo;Motocicleta hasta 125cc;19176;Ingreso superior a 24 horas;933;4.8655
+tipo_vehiculo;Motocicleta hasta 125cc;19176;Fallecido 24 horas;40;0.2086
+tipo_vehiculo;Motocicleta hasta 125cc;19176;Se desconoce;1;0.0052
+tipo_vehiculo;Motocicleta > 125cc;12299;Sin asistencia sanitaria;1789;14.5459
+tipo_vehiculo;Motocicleta > 125cc;12299;Asistencia sanitaria sólo en el lugar del accidente;4508;36.6534
+tipo_vehiculo;Motocicleta > 125cc;12299;Ingreso inferior o igual a 24 horas;1997;16.2371
+tipo_vehiculo;Motocicleta > 125cc;12299;Atención en urgencias sin posterior ingreso;1294;10.5212
+tipo_vehiculo;Motocicleta > 125cc;12299;Asistencia sanitaria inmediata en centro de salud o mutua;1213;9.8626
+tipo_vehiculo;Motocicleta > 125cc;12299;Asistencia sanitaria ambulatoria con posterioridad;512;4.1629
+tipo_vehiculo;Motocicleta > 125cc;12299;Ingreso superior a 24 horas;936;7.6104
+tipo_vehiculo;Motocicleta > 125cc;12299;Fallecido 24 horas;49;0.3984
+tipo_vehiculo;Motocicleta > 125cc;12299;Se desconoce;1;0.0081
+tipo_vehiculo;Furgoneta;11362;Sin asistencia sanitaria;8671;76.3158
+tipo_vehiculo;Furgoneta;11362;Asistencia sanitaria sólo en el lugar del accidente;1439;12.665
+tipo_vehiculo;Furgoneta;11362;Ingreso inferior o igual a 24 horas;430;3.7845
+tipo_vehiculo;Furgoneta;11362;Atención en urgencias sin posterior ingreso;269;2.3675
+tipo_vehiculo;Furgoneta;11362;Asistencia sanitaria inmediata en centro de salud o mutua;267;2.3499
+tipo_vehiculo;Furgoneta;11362;Asistencia sanitaria ambulatoria con posterioridad;151;1.329
+tipo_vehiculo;Furgoneta;11362;Ingreso superior a 24 horas;123;1.0826
+tipo_vehiculo;Furgoneta;11362;Fallecido 24 horas;9;0.0792
+tipo_vehiculo;Furgoneta;11362;Se desconoce;3;0.0264
+tipo_vehiculo;Autobús;6378;Sin asistencia sanitaria;3778;59.2349
+tipo_vehiculo;Autobús;6378;Asistencia sanitaria sólo en el lugar del accidente;1405;22.0288
+tipo_vehiculo;Autobús;6378;Ingreso inferior o igual a 24 horas;408;6.397
+tipo_vehiculo;Autobús;6378;Atención en urgencias sin posterior ingreso;268;4.2019
+tipo_vehiculo;Autobús;6378;Asistencia sanitaria inmediata en centro de salud o mutua;234;3.6689
+tipo_vehiculo;Autobús;6378;Asistencia sanitaria ambulatoria con posterioridad;131;2.0539
+tipo_vehiculo;Autobús;6378;Ingreso superior a 24 horas;144;2.2578
+tipo_vehiculo;Autobús;6378;Fallecido 24 horas;9;0.1411
+tipo_vehiculo;Autobús;6378;Se desconoce;1;0.0157
+tipo_vehiculo;Bicicleta;5366;Sin asistencia sanitaria;736;13.716
+tipo_vehiculo;Bicicleta;5366;Asistencia sanitaria sólo en el lugar del accidente;1919;35.7622
+tipo_vehiculo;Bicicleta;5366;Ingreso inferior o igual a 24 horas;966;18.0022
+tipo_vehiculo;Bicicleta;5366;Atención en urgencias sin posterior ingreso;749;13.9583
+tipo_vehiculo;Bicicleta;5366;Asistencia sanitaria inmediata en centro de salud o mutua;553;10.3056
+tipo_vehiculo;Bicicleta;5366;Asistencia sanitaria ambulatoria con posterioridad;238;4.4353
+tipo_vehiculo;Bicicleta;5366;Ingreso superior a 24 horas;198;3.6899
+tipo_vehiculo;Bicicleta;5366;Fallecido 24 horas;7;0.1305
+tipo_vehiculo;Bicicleta;5366;Se desconoce;0;0.0
+tipo_vehiculo;Ciclomotor;3678;Sin asistencia sanitaria;431;11.7183
+tipo_vehiculo;Ciclomotor;3678;Asistencia sanitaria sólo en el lugar del accidente;1584;43.0669
+tipo_vehiculo;Ciclomotor;3678;Ingreso inferior o igual a 24 horas;523;14.2197
+tipo_vehiculo;Ciclomotor;3678;Atención en urgencias sin posterior ingreso;460;12.5068
+tipo_vehiculo;Ciclomotor;3678;Asistencia sanitaria inmediata en centro de salud o mutua;403;10.957
+tipo_vehiculo;Ciclomotor;3678;Asistencia sanitaria ambulatoria con posterioridad;148;4.0239
+tipo_vehiculo;Ciclomotor;3678;Ingreso superior a 24 horas;126;3.4258
+tipo_vehiculo;Ciclomotor;3678;Fallecido 24 horas;3;0.0816
+tipo_vehiculo;Ciclomotor;3678;Se desconoce;0;0.0
+tipo_vehiculo;VMU eléctrico;3477;Sin asistencia sanitaria;509;14.6391
+tipo_vehiculo;VMU eléctrico;3477;Asistencia sanitaria sólo en el lugar del accidente;1163;33.4484
+tipo_vehiculo;VMU eléctrico;3477;Ingreso inferior o igual a 24 horas;601;17.285
+tipo_vehiculo;VMU eléctrico;3477;Atención en urgencias sin posterior ingreso;564;16.2209
+tipo_vehiculo;VMU eléctrico;3477;Asistencia sanitaria inmediata en centro de salud o mutua;316;9.0883
+tipo_vehiculo;VMU eléctrico;3477;Asistencia sanitaria ambulatoria con posterioridad;174;5.0043
+tipo_vehiculo;VMU eléctrico;3477;Ingreso superior a 24 horas;148;4.2565
+tipo_vehiculo;VMU eléctrico;3477;Fallecido 24 horas;2;0.0575
+tipo_vehiculo;VMU eléctrico;3477;Se desconoce;0;0.0
+tipo_vehiculo;Camión rígido;3071;Sin asistencia sanitaria;2599;84.6304
+tipo_vehiculo;Camión rígido;3071;Asistencia sanitaria sólo en el lugar del accidente;213;6.9359
+tipo_vehiculo;Camión rígido;3071;Ingreso inferior o igual a 24 horas;61;1.9863
+tipo_vehiculo;Camión rígido;3071;Atención en urgencias sin posterior ingreso;60;1.9538
+tipo_vehiculo;Camión rígido;3071;Asistencia sanitaria inmediata en centro de salud o mutua;60;1.9538
+tipo_vehiculo;Camión rígido;3071;Asistencia sanitaria ambulatoria con posterioridad;23;0.7489
+tipo_vehiculo;Camión rígido;3071;Ingreso superior a 24 horas;49;1.5956
+tipo_vehiculo;Camión rígido;3071;Fallecido 24 horas;6;0.1954
+tipo_vehiculo;Camión rígido;3071;Se desconoce;0;0.0
+tipo_vehiculo;Todo terreno;2709;Sin asistencia sanitaria;2145;79.1805
+tipo_vehiculo;Todo terreno;2709;Asistencia sanitaria sólo en el lugar del accidente;330;12.1816
+tipo_vehiculo;Todo terreno;2709;Ingreso inferior o igual a 24 horas;66;2.4363
+tipo_vehiculo;Todo terreno;2709;Atención en urgencias sin posterior ingreso;57;2.1041
+tipo_vehiculo;Todo terreno;2709;Asistencia sanitaria inmediata en centro de salud o mutua;50;1.8457
+tipo_vehiculo;Todo terreno;2709;Asistencia sanitaria ambulatoria con posterioridad;33;1.2182
+tipo_vehiculo;Todo terreno;2709;Ingreso superior a 24 horas;24;0.8859
+tipo_vehiculo;Todo terreno;2709;Fallecido 24 horas;4;0.1477
+tipo_vehiculo;Todo terreno;2709;Se desconoce;0;0.0
+tipo_vehiculo;Bicicleta EPAC (pedaleo asistido);1358;Sin asistencia sanitaria;195;14.3594
+tipo_vehiculo;Bicicleta EPAC (pedaleo asistido);1358;Asistencia sanitaria sólo en el lugar del accidente;463;34.0943
+tipo_vehiculo;Bicicleta EPAC (pedaleo asistido);1358;Ingreso inferior o igual a 24 horas;227;16.7158
+tipo_vehiculo;Bicicleta EPAC (pedaleo asistido);1358;Atención en urgencias sin posterior ingreso;220;16.2003
+tipo_vehiculo;Bicicleta EPAC (pedaleo asistido);1358;Asistencia sanitaria inmediata en centro de salud o mutua;130;9.5729
+tipo_vehiculo;Bicicleta EPAC (pedaleo asistido);1358;Asistencia sanitaria ambulatoria con posterioridad;70;5.1546
+tipo_vehiculo;Bicicleta EPAC (pedaleo asistido);1358;Ingreso superior a 24 horas;50;3.6819
+tipo_vehiculo;Bicicleta EPAC (pedaleo asistido);1358;Fallecido 24 horas;3;0.2209
+tipo_vehiculo;Bicicleta EPAC (pedaleo asistido);1358;Se desconoce;0;0.0
+tipo_vehiculo;Otros vehículos con motor;896;Sin asistencia sanitaria;245;27.3438
+tipo_vehiculo;Otros vehículos con motor;896;Asistencia sanitaria sólo en el lugar del accidente;283;31.5848
+tipo_vehiculo;Otros vehículos con motor;896;Ingreso inferior o igual a 24 horas;131;14.6205
+tipo_vehiculo;Otros vehículos con motor;896;Atención en urgencias sin posterior ingreso;72;8.0357
+tipo_vehiculo;Otros vehículos con motor;896;Asistencia sanitaria inmediata en centro de salud o mutua;92;10.2679
+tipo_vehiculo;Otros vehículos con motor;896;Asistencia sanitaria ambulatoria con posterioridad;38;4.2411
+tipo_vehiculo;Otros vehículos con motor;896;Ingreso superior a 24 horas;33;3.683
+tipo_vehiculo;Otros vehículos con motor;896;Fallecido 24 horas;2;0.2232
+tipo_vehiculo;Otros vehículos con motor;896;Se desconoce;0;0.0
+tipo_persona;Conductor;147418;Sin asistencia sanitaria;89006;60.3766
+tipo_persona;Conductor;147418;Asistencia sanitaria sólo en el lugar del accidente;30677;20.8095
+tipo_persona;Conductor;147418;Ingreso inferior o igual a 24 horas;9346;6.3398
+tipo_persona;Conductor;147418;Atención en urgencias sin posterior ingreso;6963;4.7233
+tipo_persona;Conductor;147418;Asistencia sanitaria inmediata en centro de salud o mutua;6114;4.1474
+tipo_persona;Conductor;147418;Asistencia sanitaria ambulatoria con posterioridad;2814;1.9089
+tipo_persona;Conductor;147418;Ingreso superior a 24 horas;2371;1.6084
+tipo_persona;Conductor;147418;Fallecido 24 horas;117;0.0794
+tipo_persona;Conductor;147418;Se desconoce;10;0.0068
+tipo_persona;Pasajero;37208;Sin asistencia sanitaria;21161;56.8722
+tipo_persona;Pasajero;37208;Asistencia sanitaria sólo en el lugar del accidente;9706;26.0858
+tipo_persona;Pasajero;37208;Ingreso inferior o igual a 24 horas;2233;6.0014
+tipo_persona;Pasajero;37208;Atención en urgencias sin posterior ingreso;1748;4.6979
+tipo_persona;Pasajero;37208;Asistencia sanitaria inmediata en centro de salud o mutua;1222;3.2842
+tipo_persona;Pasajero;37208;Asistencia sanitaria ambulatoria con posterioridad;804;2.1608
+tipo_persona;Pasajero;37208;Ingreso superior a 24 horas;326;0.8762
+tipo_persona;Pasajero;37208;Fallecido 24 horas;6;0.0161
+tipo_persona;Pasajero;37208;Se desconoce;2;0.0054
+tipo_persona;Peatón;11144;Sin asistencia sanitaria;1199;10.7592
+tipo_persona;Peatón;11144;Asistencia sanitaria sólo en el lugar del accidente;3527;31.6493
+tipo_persona;Peatón;11144;Ingreso inferior o igual a 24 horas;2102;18.8622
+tipo_persona;Peatón;11144;Atención en urgencias sin posterior ingreso;1414;12.6884
+tipo_persona;Peatón;11144;Asistencia sanitaria inmediata en centro de salud o mutua;1045;9.3772
+tipo_persona;Peatón;11144;Asistencia sanitaria ambulatoria con posterioridad;528;4.738
+tipo_persona;Peatón;11144;Ingreso superior a 24 horas;1232;11.0553
+tipo_persona;Peatón;11144;Fallecido 24 horas;96;0.8615
+tipo_persona;Peatón;11144;Se desconoce;1;0.009
+tipo_persona;Peatón (atropello sc);2;Sin asistencia sanitaria;0;0.0
+tipo_persona;Peatón (atropello sc);2;Asistencia sanitaria sólo en el lugar del accidente;0;0.0
+tipo_persona;Peatón (atropello sc);2;Ingreso inferior o igual a 24 horas;0;0.0
+tipo_persona;Peatón (atropello sc);2;Atención en urgencias sin posterior ingreso;0;0.0
+tipo_persona;Peatón (atropello sc);2;Asistencia sanitaria inmediata en centro de salud o mutua;1;50.0
+tipo_persona;Peatón (atropello sc);2;Asistencia sanitaria ambulatoria con posterioridad;0;0.0
+tipo_persona;Peatón (atropello sc);2;Ingreso superior a 24 horas;1;50.0
+tipo_persona;Peatón (atropello sc);2;Fallecido 24 horas;0;0.0
+tipo_persona;Peatón (atropello sc);2;Se desconoce;0;0.0
+rango_edad;Menor de 5 años;2319;Sin asistencia sanitaria;1134;48.9004
+rango_edad;Menor de 5 años;2319;Asistencia sanitaria sólo en el lugar del accidente;756;32.6003
+rango_edad;Menor de 5 años;2319;Ingreso inferior o igual a 24 horas;119;5.1315
+rango_edad;Menor de 5 años;2319;Atención en urgencias sin posterior ingreso;143;6.1665
+rango_edad;Menor de 5 años;2319;Asistencia sanitaria inmediata en centro de salud o mutua;81;3.4929
+rango_edad;Menor de 5 años;2319;Asistencia sanitaria ambulatoria con posterioridad;53;2.2855
+rango_edad;Menor de 5 años;2319;Ingreso superior a 24 horas;29;1.2505
+rango_edad;Menor de 5 años;2319;Fallecido 24 horas;4;0.1725
+rango_edad;Menor de 5 años;2319;Se desconoce;0;0.0
+rango_edad;De 6 a 9 años;1628;Sin asistencia sanitaria;729;44.7789
+rango_edad;De 6 a 9 años;1628;Asistencia sanitaria sólo en el lugar del accidente;610;37.4693
+rango_edad;De 6 a 9 años;1628;Ingreso inferior o igual a 24 horas;82;5.0369
+rango_edad;De 6 a 9 años;1628;Atención en urgencias sin posterior ingreso;83;5.0983
+rango_edad;De 6 a 9 años;1628;Asistencia sanitaria inmediata en centro de salud o mutua;54;3.317
+rango_edad;De 6 a 9 años;1628;Asistencia sanitaria ambulatoria con posterioridad;37;2.2727
+rango_edad;De 6 a 9 años;1628;Ingreso superior a 24 horas;32;1.9656
+rango_edad;De 6 a 9 años;1628;Fallecido 24 horas;1;0.0614
+rango_edad;De 6 a 9 años;1628;Se desconoce;0;0.0
+rango_edad;De 10 a 14 años;2520;Sin asistencia sanitaria;1085;43.0556
+rango_edad;De 10 a 14 años;2520;Asistencia sanitaria sólo en el lugar del accidente;813;32.2619
+rango_edad;De 10 a 14 años;2520;Ingreso inferior o igual a 24 horas;247;9.8016
+rango_edad;De 10 a 14 años;2520;Atención en urgencias sin posterior ingreso;174;6.9048
+rango_edad;De 10 a 14 años;2520;Asistencia sanitaria inmediata en centro de salud o mutua;91;3.6111
+rango_edad;De 10 a 14 años;2520;Asistencia sanitaria ambulatoria con posterioridad;56;2.2222
+rango_edad;De 10 a 14 años;2520;Ingreso superior a 24 horas;53;2.1032
+rango_edad;De 10 a 14 años;2520;Fallecido 24 horas;1;0.0397
+rango_edad;De 10 a 14 años;2520;Se desconoce;0;0.0
+rango_edad;De 15 a 17 años;2201;Sin asistencia sanitaria;940;42.7079
+rango_edad;De 15 a 17 años;2201;Asistencia sanitaria sólo en el lugar del accidente;606;27.5329
+rango_edad;De 15 a 17 años;2201;Ingreso inferior o igual a 24 horas;237;10.7678
+rango_edad;De 15 a 17 años;2201;Atención en urgencias sin posterior ingreso;205;9.3139
+rango_edad;De 15 a 17 años;2201;Asistencia sanitaria inmediata en centro de salud o mutua;97;4.4071
+rango_edad;De 15 a 17 años;2201;Asistencia sanitaria ambulatoria con posterioridad;59;2.6806
+rango_edad;De 15 a 17 años;2201;Ingreso superior a 24 horas;56;2.5443
+rango_edad;De 15 a 17 años;2201;Fallecido 24 horas;1;0.0454
+rango_edad;De 15 a 17 años;2201;Se desconoce;0;0.0
+rango_edad;De 18 a 20 años;7116;Sin asistencia sanitaria;3826;53.7662
+rango_edad;De 18 a 20 años;7116;Asistencia sanitaria sólo en el lugar del accidente;1772;24.9016
+rango_edad;De 18 a 20 años;7116;Ingreso inferior o igual a 24 horas;544;7.6447
+rango_edad;De 18 a 20 años;7116;Atención en urgencias sin posterior ingreso;420;5.9022
+rango_edad;De 18 a 20 años;7116;Asistencia sanitaria inmediata en centro de salud o mutua;264;3.7099
+rango_edad;De 18 a 20 años;7116;Asistencia sanitaria ambulatoria con posterioridad;172;2.4171
+rango_edad;De 18 a 20 años;7116;Ingreso superior a 24 horas;115;1.6161
+rango_edad;De 18 a 20 años;7116;Fallecido 24 horas;3;0.0422
+rango_edad;De 18 a 20 años;7116;Se desconoce;0;0.0
+rango_edad;De 21 a 24 años;14851;Sin asistencia sanitaria;7927;53.3769
+rango_edad;De 21 a 24 años;14851;Asistencia sanitaria sólo en el lugar del accidente;3751;25.2576
+rango_edad;De 21 a 24 años;14851;Ingreso inferior o igual a 24 horas;1029;6.9288
+rango_edad;De 21 a 24 años;14851;Atención en urgencias sin posterior ingreso;923;6.2151
+rango_edad;De 21 a 24 años;14851;Asistencia sanitaria inmediata en centro de salud o mutua;630;4.2421
+rango_edad;De 21 a 24 años;14851;Asistencia sanitaria ambulatoria con posterioridad;309;2.0807
+rango_edad;De 21 a 24 años;14851;Ingreso superior a 24 horas;268;1.8046
+rango_edad;De 21 a 24 años;14851;Fallecido 24 horas;13;0.0875
+rango_edad;De 21 a 24 años;14851;Se desconoce;1;0.0067
+rango_edad;De 25 a 29 años;22886;Sin asistencia sanitaria;11354;49.6111
+rango_edad;De 25 a 29 años;22886;Asistencia sanitaria sólo en el lugar del accidente;6014;26.2781
+rango_edad;De 25 a 29 años;22886;Ingreso inferior o igual a 24 horas;1909;8.3413
+rango_edad;De 25 a 29 años;22886;Atención en urgencias sin posterior ingreso;1447;6.3226
+rango_edad;De 25 a 29 años;22886;Asistencia sanitaria inmediata en centro de salud o mutua;1163;5.0817
+rango_edad;De 25 a 29 años;22886;Asistencia sanitaria ambulatoria con posterioridad;533;2.3289
+rango_edad;De 25 a 29 años;22886;Ingreso superior a 24 horas;443;1.9357
+rango_edad;De 25 a 29 años;22886;Fallecido 24 horas;21;0.0918
+rango_edad;De 25 a 29 años;22886;Se desconoce;2;0.0087
+rango_edad;De 30 a 34 años;22363;Sin asistencia sanitaria;11481;51.3393
+rango_edad;De 30 a 34 años;22363;Asistencia sanitaria sólo en el lugar del accidente;5750;25.7121
+rango_edad;De 30 a 34 años;22363;Ingreso inferior o igual a 24 horas;1775;7.9372
+rango_edad;De 30 a 34 años;22363;Atención en urgencias sin posterior ingreso;1273;5.6924
+rango_edad;De 30 a 34 años;22363;Asistencia sanitaria inmediata en centro de salud o mutua;1097;4.9054
+rango_edad;De 30 a 34 años;22363;Asistencia sanitaria ambulatoria con posterioridad;548;2.4505
+rango_edad;De 30 a 34 años;22363;Ingreso superior a 24 horas;425;1.9005
+rango_edad;De 30 a 34 años;22363;Fallecido 24 horas;12;0.0537
+rango_edad;De 30 a 34 años;22363;Se desconoce;2;0.0089
+rango_edad;De 35 a 39 años;20490;Sin asistencia sanitaria;11370;55.4905
+rango_edad;De 35 a 39 años;20490;Asistencia sanitaria sólo en el lugar del accidente;4834;23.592
+rango_edad;De 35 a 39 años;20490;Ingreso inferior o igual a 24 horas;1356;6.6179
+rango_edad;De 35 a 39 años;20490;Atención en urgencias sin posterior ingreso;1068;5.2123
+rango_edad;De 35 a 39 años;20490;Asistencia sanitaria inmediata en centro de salud o mutua;980;4.7828
+rango_edad;De 35 a 39 años;20490;Asistencia sanitaria ambulatoria con posterioridad;475;2.3182
+rango_edad;De 35 a 39 años;20490;Ingreso superior a 24 horas;381;1.8594
+rango_edad;De 35 a 39 años;20490;Fallecido 24 horas;24;0.1171
+rango_edad;De 35 a 39 años;20490;Se desconoce;2;0.0098
+rango_edad;De 40 a 44 años;21011;Sin asistencia sanitaria;12668;60.2922
+rango_edad;De 40 a 44 años;21011;Asistencia sanitaria sólo en el lugar del accidente;4413;21.0033
+rango_edad;De 40 a 44 años;21011;Ingreso inferior o igual a 24 horas;1355;6.449
+rango_edad;De 40 a 44 años;21011;Atención en urgencias sin posterior ingreso;927;4.412
+rango_edad;De 40 a 44 años;21011;Asistencia sanitaria inmediata en centro de salud o mutua;854;4.0645
+rango_edad;De 40 a 44 años;21011;Asistencia sanitaria ambulatoria con posterioridad;428;2.037
+rango_edad;De 40 a 44 años;21011;Ingreso superior a 24 horas;346;1.6468
+rango_edad;De 40 a 44 años;21011;Fallecido 24 horas;17;0.0809
+rango_edad;De 40 a 44 años;21011;Se desconoce;3;0.0143
+rango_edad;De 45 a 49 años;20675;Sin asistencia sanitaria;12939;62.5828
+rango_edad;De 45 a 49 años;20675;Asistencia sanitaria sólo en el lugar del accidente;4036;19.5212
+rango_edad;De 45 a 49 años;20675;Ingreso inferior o igual a 24 horas;1233;5.9637
+rango_edad;De 45 a 49 años;20675;Atención en urgencias sin posterior ingreso;871;4.2128
+rango_edad;De 45 a 49 años;20675;Asistencia sanitaria inmediata en centro de salud o mutua;851;4.1161
+rango_edad;De 45 a 49 años;20675;Asistencia sanitaria ambulatoria con posterioridad;373;1.8041
+rango_edad;De 45 a 49 años;20675;Ingreso superior a 24 horas;355;1.717
+rango_edad;De 45 a 49 años;20675;Fallecido 24 horas;17;0.0822
+rango_edad;De 45 a 49 años;20675;Se desconoce;0;0.0
+rango_edad;De 50 a 54 años;18328;Sin asistencia sanitaria;11668;63.6622
+rango_edad;De 50 a 54 años;18328;Asistencia sanitaria sólo en el lugar del accidente;3389;18.4908
+rango_edad;De 50 a 54 años;18328;Ingreso inferior o igual a 24 horas;1083;5.909
+rango_edad;De 50 a 54 años;18328;Atención en urgencias sin posterior ingreso;806;4.3976
+rango_edad;De 50 a 54 años;18328;Asistencia sanitaria inmediata en centro de salud o mutua;700;3.8193
+rango_edad;De 50 a 54 años;18328;Asistencia sanitaria ambulatoria con posterioridad;320;1.746
+rango_edad;De 50 a 54 años;18328;Ingreso superior a 24 horas;346;1.8878
+rango_edad;De 50 a 54 años;18328;Fallecido 24 horas;15;0.0818
+rango_edad;De 50 a 54 años;18328;Se desconoce;1;0.0055
+rango_edad;De 55 a 59 años;14703;Sin asistencia sanitaria;9358;63.6469
+rango_edad;De 55 a 59 años;14703;Asistencia sanitaria sólo en el lugar del accidente;2741;18.6425
+rango_edad;De 55 a 59 años;14703;Ingreso inferior o igual a 24 horas;841;5.7199
+rango_edad;De 55 a 59 años;14703;Atención en urgencias sin posterior ingreso;624;4.244
+rango_edad;De 55 a 59 años;14703;Asistencia sanitaria inmediata en centro de salud o mutua;583;3.9652
+rango_edad;De 55 a 59 años;14703;Asistencia sanitaria ambulatoria con posterioridad;272;1.85
+rango_edad;De 55 a 59 años;14703;Ingreso superior a 24 horas;272;1.85
+rango_edad;De 55 a 59 años;14703;Fallecido 24 horas;11;0.0748
+rango_edad;De 55 a 59 años;14703;Se desconoce;1;0.0068
+rango_edad;De 60 a 64 años;9977;Sin asistencia sanitaria;6550;65.651
+rango_edad;De 60 a 64 años;9977;Asistencia sanitaria sólo en el lugar del accidente;1714;17.1795
+rango_edad;De 60 a 64 años;9977;Ingreso inferior o igual a 24 horas;578;5.7933
+rango_edad;De 60 a 64 años;9977;Atención en urgencias sin posterior ingreso;387;3.8789
+rango_edad;De 60 a 64 años;9977;Asistencia sanitaria inmediata en centro de salud o mutua;338;3.3878
+rango_edad;De 60 a 64 años;9977;Asistencia sanitaria ambulatoria con posterioridad;188;1.8843
+rango_edad;De 60 a 64 años;9977;Ingreso superior a 24 horas;205;2.0547
+rango_edad;De 60 a 64 años;9977;Fallecido 24 horas;17;0.1704
+rango_edad;De 60 a 64 años;9977;Se desconoce;0;0.0
+rango_edad;De 65 a 69 años;5049;Sin asistencia sanitaria;3119;61.7746
+rango_edad;De 65 a 69 años;5049;Asistencia sanitaria sólo en el lugar del accidente;936;18.5383
+rango_edad;De 65 a 69 años;5049;Ingreso inferior o igual a 24 horas;347;6.8726
+rango_edad;De 65 a 69 años;5049;Atención en urgencias sin posterior ingreso;208;4.1196
+rango_edad;De 65 a 69 años;5049;Asistencia sanitaria inmediata en centro de salud o mutua;183;3.6245
+rango_edad;De 65 a 69 años;5049;Asistencia sanitaria ambulatoria con posterioridad;97;1.9212
+rango_edad;De 65 a 69 años;5049;Ingreso superior a 24 horas;150;2.9709
+rango_edad;De 65 a 69 años;5049;Fallecido 24 horas;8;0.1584
+rango_edad;De 65 a 69 años;5049;Se desconoce;1;0.0198
+rango_edad;De 70 a 74 años;3318;Sin asistencia sanitaria;1931;58.1977
+rango_edad;De 70 a 74 años;3318;Asistencia sanitaria sólo en el lugar del accidente;647;19.4997
+rango_edad;De 70 a 74 años;3318;Ingreso inferior o igual a 24 horas;248;7.4744
+rango_edad;De 70 a 74 años;3318;Atención en urgencias sin posterior ingreso;180;5.425
+rango_edad;De 70 a 74 años;3318;Asistencia sanitaria inmediata en centro de salud o mutua;119;3.5865
+rango_edad;De 70 a 74 años;3318;Asistencia sanitaria ambulatoria con posterioridad;70;2.1097
+rango_edad;De 70 a 74 años;3318;Ingreso superior a 24 horas;115;3.4659
+rango_edad;De 70 a 74 años;3318;Fallecido 24 horas;8;0.2411
+rango_edad;De 70 a 74 años;3318;Se desconoce;0;0.0
+rango_edad;Más de 74 años;5534;Sin asistencia sanitaria;2566;46.3679
+rango_edad;Más de 74 años;5534;Asistencia sanitaria sólo en el lugar del accidente;1091;19.7145
+rango_edad;Más de 74 años;5534;Ingreso inferior o igual a 24 horas;687;12.4142
+rango_edad;Más de 74 años;5534;Atención en urgencias sin posterior ingreso;376;6.7944
+rango_edad;Más de 74 años;5534;Asistencia sanitaria inmediata en centro de salud o mutua;286;5.1681
+rango_edad;Más de 74 años;5534;Asistencia sanitaria ambulatoria con posterioridad;151;2.7286
+rango_edad;Más de 74 años;5534;Ingreso superior a 24 horas;331;5.9812
+rango_edad;Más de 74 años;5534;Fallecido 24 horas;46;0.8312
+rango_edad;Más de 74 años;5534;Se desconoce;0;0.0
+rango_edad;Desconocido;803;Sin asistencia sanitaria;721;89.7883
+rango_edad;Desconocido;803;Asistencia sanitaria sólo en el lugar del accidente;37;4.6077
+rango_edad;Desconocido;803;Ingreso inferior o igual a 24 horas;11;1.3699
+rango_edad;Desconocido;803;Atención en urgencias sin posterior ingreso;10;1.2453
+rango_edad;Desconocido;803;Asistencia sanitaria inmediata en centro de salud o mutua;11;1.3699
+rango_edad;Desconocido;803;Asistencia sanitaria ambulatoria con posterioridad;5;0.6227
+rango_edad;Desconocido;803;Ingreso superior a 24 horas;8;0.9963
+rango_edad;Desconocido;803;Fallecido 24 horas;0;0.0
+rango_edad;Desconocido;803;Se desconoce;0;0.0
+sexo;Hombre;129519;Sin asistencia sanitaria;76684;59.2068
+sexo;Hombre;129519;Asistencia sanitaria sólo en el lugar del accidente;26693;20.6093
+sexo;Hombre;129519;Ingreso inferior o igual a 24 horas;8895;6.8677
+sexo;Hombre;129519;Atención en urgencias sin posterior ingreso;6352;4.9043
+sexo;Hombre;129519;Asistencia sanitaria inmediata en centro de salud o mutua;5336;4.1199
+sexo;Hombre;129519;Asistencia sanitaria ambulatoria con posterioridad;2602;2.009
+sexo;Hombre;129519;Ingreso superior a 24 horas;2783;2.1487
+sexo;Hombre;129519;Fallecido 24 horas;165;0.1274
+sexo;Hombre;129519;Se desconoce;9;0.0069
+sexo;Mujer;65640;Sin asistencia sanitaria;34108;51.9622
+sexo;Mujer;65640;Asistencia sanitaria sólo en el lugar del accidente;17199;26.202
+sexo;Mujer;65640;Ingreso inferior o igual a 24 horas;4780;7.2821
+sexo;Mujer;65640;Atención en urgencias sin posterior ingreso;3768;5.7404
+sexo;Mujer;65640;Asistencia sanitaria inmediata en centro de salud o mutua;3041;4.6328
+sexo;Mujer;65640;Asistencia sanitaria ambulatoria con posterioridad;1543;2.3507
+sexo;Mujer;65640;Ingreso superior a 24 horas;1143;1.7413
+sexo;Mujer;65640;Fallecido 24 horas;54;0.0823
+sexo;Mujer;65640;Se desconoce;4;0.0061
+sexo;Desconocido;613;Sin asistencia sanitaria;574;93.6378
+sexo;Desconocido;613;Asistencia sanitaria sólo en el lugar del accidente;18;2.9364
+sexo;Desconocido;613;Ingreso inferior o igual a 24 horas;6;0.9788
+sexo;Desconocido;613;Atención en urgencias sin posterior ingreso;5;0.8157
+sexo;Desconocido;613;Asistencia sanitaria inmediata en centro de salud o mutua;5;0.8157
+sexo;Desconocido;613;Asistencia sanitaria ambulatoria con posterioridad;1;0.1631
+sexo;Desconocido;613;Ingreso superior a 24 horas;4;0.6525
+sexo;Desconocido;613;Fallecido 24 horas;0;0.0
+sexo;Desconocido;613;Se desconoce;0;0.0
+positiva_alcohol;S;5303;Sin asistencia sanitaria;3398;64.0769
+positiva_alcohol;S;5303;Asistencia sanitaria sólo en el lugar del accidente;923;17.4052
+positiva_alcohol;S;5303;Ingreso inferior o igual a 24 horas;427;8.052
+positiva_alcohol;S;5303;Atención en urgencias sin posterior ingreso;273;5.148
+positiva_alcohol;S;5303;Asistencia sanitaria inmediata en centro de salud o mutua;92;1.7349
+positiva_alcohol;S;5303;Asistencia sanitaria ambulatoria con posterioridad;62;1.1691
+positiva_alcohol;S;5303;Ingreso superior a 24 horas;128;2.4137
+positiva_alcohol;S;5303;Fallecido 24 horas;0;0.0
+positiva_alcohol;S;5303;Se desconoce;0;0.0
+positiva_alcohol;N;190469;Sin asistencia sanitaria;107968;56.6853
+positiva_alcohol;N;190469;Asistencia sanitaria sólo en el lugar del accidente;42987;22.569
+positiva_alcohol;N;190469;Ingreso inferior o igual a 24 horas;13254;6.9586
+positiva_alcohol;N;190469;Atención en urgencias sin posterior ingreso;9852;5.1725
+positiva_alcohol;N;190469;Asistencia sanitaria inmediata en centro de salud o mutua;8290;4.3524
+positiva_alcohol;N;190469;Asistencia sanitaria ambulatoria con posterioridad;4084;2.1442
+positiva_alcohol;N;190469;Ingreso superior a 24 horas;3802;1.9961
+positiva_alcohol;N;190469;Fallecido 24 horas;219;0.115
+positiva_alcohol;N;190469;Se desconoce;13;0.0068
+estado_meteorológico;Despejado;159213;Sin asistencia sanitaria;88948;55.8673
+estado_meteorológico;Despejado;159213;Asistencia sanitaria sólo en el lugar del accidente;36550;22.9567
+estado_meteorológico;Despejado;159213;Ingreso inferior o igual a 24 horas;11473;7.2061
+estado_meteorológico;Despejado;159213;Atención en urgencias sin posterior ingreso;8389;5.269
+estado_meteorológico;Despejado;159213;Asistencia sanitaria inmediata en centro de salud o mutua;6896;4.3313
+estado_meteorológico;Despejado;159213;Asistencia sanitaria ambulatoria con posterioridad;3449;2.1663
+estado_meteorológico;Despejado;159213;Ingreso superior a 24 horas;3318;2.084
+estado_meteorológico;Despejado;159213;Fallecido 24 horas;182;0.1143
+estado_meteorológico;Despejado;159213;Se desconoce;8;0.005
+estado_meteorológico;Nublado;13464;Sin asistencia sanitaria;7677;57.0187
+estado_meteorológico;Nublado;13464;Asistencia sanitaria sólo en el lugar del accidente;3037;22.5564
+estado_meteorológico;Nublado;13464;Ingreso inferior o igual a 24 horas;889;6.6028
+estado_meteorológico;Nublado;13464;Atención en urgencias sin posterior ingreso;685;5.0876
+estado_meteorológico;Nublado;13464;Asistencia sanitaria inmediata en centro de salud o mutua;563;4.1815
+estado_meteorológico;Nublado;13464;Asistencia sanitaria ambulatoria con posterioridad;267;1.9831
+estado_meteorológico;Nublado;13464;Ingreso superior a 24 horas;323;2.399
+estado_meteorológico;Nublado;13464;Fallecido 24 horas;20;0.1485
+estado_meteorológico;Nublado;13464;Se desconoce;3;0.0223
+estado_meteorológico;Lluvia débil;12902;Sin asistencia sanitaria;6909;53.5498
+estado_meteorológico;Lluvia débil;12902;Asistencia sanitaria sólo en el lugar del accidente;3136;24.3063
+estado_meteorológico;Lluvia débil;12902;Ingreso inferior o igual a 24 horas;925;7.1694
+estado_meteorológico;Lluvia débil;12902;Atención en urgencias sin posterior ingreso;760;5.8906
+estado_meteorológico;Lluvia débil;12902;Asistencia sanitaria inmediata en centro de salud o mutua;674;5.224
+estado_meteorológico;Lluvia débil;12902;Asistencia sanitaria ambulatoria con posterioridad;284;2.2012
+estado_meteorológico;Lluvia débil;12902;Ingreso superior a 24 horas;201;1.5579
+estado_meteorológico;Lluvia débil;12902;Fallecido 24 horas;13;0.1008
+estado_meteorológico;Lluvia débil;12902;Se desconoce;0;0.0
+estado_meteorológico;LLuvia intensa;3139;Sin asistencia sanitaria;1674;53.3291
+estado_meteorológico;LLuvia intensa;3139;Asistencia sanitaria sólo en el lugar del accidente;724;23.0647
+estado_meteorológico;LLuvia intensa;3139;Ingreso inferior o igual a 24 horas;257;8.1873
+estado_meteorológico;LLuvia intensa;3139;Atención en urgencias sin posterior ingreso;169;5.3839
+estado_meteorológico;LLuvia intensa;3139;Asistencia sanitaria inmediata en centro de salud o mutua;162;5.1609
+estado_meteorológico;LLuvia intensa;3139;Asistencia sanitaria ambulatoria con posterioridad;89;2.8353
+estado_meteorológico;LLuvia intensa;3139;Ingreso superior a 24 horas;61;1.9433
+estado_meteorológico;LLuvia intensa;3139;Fallecido 24 horas;3;0.0956
+estado_meteorológico;LLuvia intensa;3139;Se desconoce;0;0.0
+estado_meteorológico;Se desconoce;1778;Sin asistencia sanitaria;960;53.9933
+estado_meteorológico;Se desconoce;1778;Asistencia sanitaria sólo en el lugar del accidente;417;23.4533
+estado_meteorológico;Se desconoce;1778;Ingreso inferior o igual a 24 horas;128;7.1991
+estado_meteorológico;Se desconoce;1778;Atención en urgencias sin posterior ingreso;113;6.3555
+estado_meteorológico;Se desconoce;1778;Asistencia sanitaria inmediata en centro de salud o mutua;83;4.6682
+estado_meteorológico;Se desconoce;1778;Asistencia sanitaria ambulatoria con posterioridad;51;2.8684
+estado_meteorológico;Se desconoce;1778;Ingreso superior a 24 horas;23;1.2936
+estado_meteorológico;Se desconoce;1778;Fallecido 24 horas;1;0.0562
+estado_meteorológico;Se desconoce;1778;Se desconoce;2;0.1125

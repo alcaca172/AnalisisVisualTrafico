@@ -1,0 +1,7 @@
+{
+  "model": "intfloat/multilingual-e5-base",
+  "dimension": 768,
+  "chunks": 13,
+  "knowledge_sha256": "0e669940636df3bc467d36f8cfc2d060931d1c6be8943f196ae0844d18f1c39c",
+  "created_at_utc": "2026-12-10T12:12:07.189059+00:00"
+}

@@ -1,0 +1,280 @@
+{
+  "fuentes": {
+    "accidentes_combinados_calendario.csv": {
+      "sha256": "d61c1412c3128c929c3fc5c43103338560f4a9b7f4e4820138b4af34bc34eb0b",
+      "granularidad": "filas de persona en dos esquemas"
+    },
+    "paneles_informacion_combinados.csv": {
+      "sha256": "6a516796c2966e4526fc7cab2b5a41121c849cdae2fb6186554a811cba4d7758",
+      "granularidad": "una fila por panel/fase"
+    },
+    "300082-1-calendario_laboral-csv.csv": {
+      "sha256": "160e05dd8a095e8e09c931af0befd071cdc72cc97fe89868d21aced11ef2c3ec",
+      "granularidad": "una fila por día clasificado"
+    },
+    "imd_2019_2020": {
+      "archivos": [
+        "data/fuentes_externas/imd/imd_2019.xlsx",
+        "data/fuentes_externas/imd/imd_2020.xlsx"
+      ],
+      "licencia": "CC BY 4.0",
+      "cobertura_disponible": "2019–2020",
+      "granularidad": "tramo entre cruces y sentido; IMD vehículos/día",
+      "sha256": {
+        "imd_2019.xlsx": "13772ce1acf145a46315cfbaec8cb59565fb06faa4b7c825cadb1497a24602ff",
+        "imd_2020.xlsx": "3ca98bfbdca8f15e6fb02e50d47d58eef75844b8e74daeb9556f972eb7f42e8d"
+      }
+    },
+    "geometrias_zbe": {
+      "directorio": "data/fuentes_externas/zbe",
+      "fuente": "Geoportal Ayuntamiento de Madrid, servicios ESRI REST",
+      "crs_geometrias_especiales": "EPSG:25830",
+      "licencia": "Condiciones de reutilización municipal; atribuir fuente",
+      "fecha_capa_madrid_zbe": "2026-03-13 según ficha Geoportal; el endpoint consultado no devolvió geometrías para las vías generales",
+      "fecha_capa_centro": "2025-05-30 según ficha Geoportal",
+      "fecha_reglas_resumidas": "2026-11-24; FAQ municipal vigente consultada",
+      "geometrias": {
+        "madrid_zbe_vias_con_limitacion_A_2024.geojson": "e323b9d19a7bcb9a7c97e6e945c7ef172decb3cbbebe388eacddcc72b57eaf61",
+        "madrid_zbe_vias_sin_limitacion_A_2024.geojson": "33bc88bf50e817e94646c587493608d550e66557d70dd3ce3660b27ee1a52419",
+        "zbedep_centro_limite.geojson": "b15632be4752482ccd5be18225803e1269396ae424920cd5f0e12e01ed3f20f4",
+        "zbedep_centro_viarios_restringidos.geojson": "ea7cb50ae0f8515204c0381a202b3daec556e6544f35e1fd5b486d650c7e326d",
+        "zbedep_eliptica_limite.geojson": "df4c072ec5215349aa1a4e882aec8eb67930a7182919e6688715449bb63d99c4",
+        "zbedep_eliptica_trafico_restringido.geojson": "2881a1d0f2b814d2cfdcf23d532c8b78c7631a558be55186ccf6b2aea5338c77",
+        "zbedep_eliptica_viarios_restringidos.geojson": "f4f749bd01b0441f9dcec72e2e27f7945a295c59dd7faf38345117fa19357300"
+      }
+    },
+    "aforos_permanentes_2018_2025": {
+      "fuente": "Aforos de tráfico en la ciudad de Madrid permanentes",
+      "url": "https://datos.madrid.es/dataset/300233-0-aforo-trafico-permanentes/information",
+      "licencia": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "periodo": [
+        "2018-01-01",
+        "2025-12-31"
+      ],
+      "sha256": {
+        "data\\fuentes_externas\\aforos_permanentes\\2018\\18-abril.csv": "d213e304fd5ad18e56cf49805c9b155799a9a903d0ec046fc95e8109745430f8",
+        "data\\fuentes_externas\\aforos_permanentes\\2018\\18-agosto.csv": "838fa2e10a2f3f93ef836f2383f5410c05c4f6922a026c2dcc3fa969d7a4c06c",
+        "data\\fuentes_externas\\aforos_permanentes\\2018\\18-diciembre.csv": "9a12176c80a8dc337312b630f8e6f38a6de59c341e8a53ce56d8e14aaa7557f5",
+        "data\\fuentes_externas\\aforos_permanentes\\2018\\18-enero.csv": "98d4d99b596111631add0bc4bca3653369d8e8a40dc50e4af0d94f3c48243376",
+        "data\\fuentes_externas\\aforos_permanentes\\2018\\18-febrero.csv": "c936a189ae3a8541251b435bff8e2474598f81e7926033b1755c9d6a7f33c3cb",
+        "data\\fuentes_externas\\aforos_permanentes\\2018\\18-julio.csv": "6003db2b39d7e60983ad85dd978a7e7f1bfe6b5c4b32a0cef91fe860b4904307",
+        "data\\fuentes_externas\\aforos_permanentes\\2018\\18-junio.csv": "3b7b656baf44cf112c779e0ce9aedb10537d4193ce98fcfb9ef8ed579619313f",
+        "data\\fuentes_externas\\aforos_permanentes\\2018\\18-marzo.csv": "e27b4006a87d4d754f593802141ac0ba67c23d72d37ba93b8ea6f1e5636047b8",
+        "data\\fuentes_externas\\aforos_permanentes\\2018\\18-mayo.csv": "e5a047c4331c9e632ee29ea2f96a0a69b65da131394372c7e2fd9af006d5f0f7",
+        "data\\fuentes_externas\\aforos_permanentes\\2018\\18-noviembre.csv": "55e74cb342e6eaf08c736423f168d2ba9783514799c31e3a3f24af12578c1100",
+        "data\\fuentes_externas\\aforos_permanentes\\2018\\18-octubre.csv": "877c62f2aeb3051ae70da96a3ad2db6f2a158e796a0c1ce2fa4e81177831a179",
+        "data\\fuentes_externas\\aforos_permanentes\\2018\\18-septiembre.csv": "46bbd322429c2cae9572d7739150a9986644c0a977cdf5b4006a65798dc519bc",
+        "data\\fuentes_externas\\aforos_permanentes\\2019\\19-abril.csv": "3ecee749f9815cf90b950d89f084620ba391cc084e12a0af754536be04bde8eb",
+        "data\\fuentes_externas\\aforos_permanentes\\2019\\19-agosto.csv": "22762297abd24436e780e4d913526b541c80d82b68bd7a86447aa2891ddadd87",
+        "data\\fuentes_externas\\aforos_permanentes\\2019\\19-diciembre.csv": "6064ab3f2c0dc13bc90918054c7745cef512421bad2552e7d9bb7609823e261a",
+        "data\\fuentes_externas\\aforos_permanentes\\2019\\19-enero.csv": "f3f5e8a75b6f011bc1d6989bb0465e93829213460335e9a99675375e378f35e0",
+        "data\\fuentes_externas\\aforos_permanentes\\2019\\19-febrero.csv": "068270e4e55df0f5da911c55ca172c67c536cefe119be088b737b2bbf2ce82f1",
+        "data\\fuentes_externas\\aforos_permanentes\\2019\\19-julio.csv": "d031cf2ff3ddce333a737c1c68c5d8cc6f48cd0ed40b331c3e3ae884765e01eb",
+        "data\\fuentes_externas\\aforos_permanentes\\2019\\19-junio.csv": "e454e8065933cc7ac6479aa57e92c31520d7ec1d9366d60b581c83dd45e53e0a",
+        "data\\fuentes_externas\\aforos_permanentes\\2019\\19-marzo.csv": "111fdc2392eb4c998eaa036f2d2a1eb66d2e42670910b75cb645edea78683b50",
+        "data\\fuentes_externas\\aforos_permanentes\\2019\\19-mayo.csv": "e0834dd0ba8501b268414ed4569a1edd571a5d503cfdb719caab6cd0dd264846",
+        "data\\fuentes_externas\\aforos_permanentes\\2019\\19-noviembre.csv": "e825b31601e1453aad851840dd6da6714ea836d53de700f90396a319c5527ebe",
+        "data\\fuentes_externas\\aforos_permanentes\\2019\\19-octubre.csv": "862a7a1bfedca390a9bb042e7d23e6b92d19753e98dcbe995625fada3ab49a60",
+        "data\\fuentes_externas\\aforos_permanentes\\2019\\19-septiembre.csv": "651d9c06673ef9ff0f0bbf16ddfb366483d672fe2d8681029c5e7ffc2fb866af",
+        "data\\fuentes_externas\\aforos_permanentes\\2020\\20-abril.csv": "ca019dd709a7add6b5bb301b92cc3332dad51c14c5281bba37604080e7642e06",
+        "data\\fuentes_externas\\aforos_permanentes\\2020\\20-agosto.csv": "ae1c694b15871f59a96464a1b1173f796cab8d87d5db0a1802dd763558c54705",
+        "data\\fuentes_externas\\aforos_permanentes\\2020\\20-diciembre.csv": "6a3d710df5c3578db91b42b45353f59de047467317ccb09611153746a9452eb8",
+        "data\\fuentes_externas\\aforos_permanentes\\2020\\20-enero.csv": "5a4a3d90a8bf9898f0584378dbdf304b1b21283abedcccb644da86a4b2da2799",
+        "data\\fuentes_externas\\aforos_permanentes\\2020\\20-febrero.csv": "2560ee5bba57995fae2175d5ca858a291a4ccda432ef71d377b2dad17a413807",
+        "data\\fuentes_externas\\aforos_permanentes\\2020\\20-julio.csv": "64a5b32266f62962ec33ad4b4c345f92413dc84196edc08e8c1a2fca916ac4f5",
+        "data\\fuentes_externas\\aforos_permanentes\\2020\\20-junio.csv": "c8635a096822e9038e009f4e6a4f9c5d71251bf37fd6920d36982b60b88b9a63",
+        "data\\fuentes_externas\\aforos_permanentes\\2020\\20-marzo.csv": "6cd0682fbe7b740fda946a6679126b6067baf13e1c0c1d587c9114e4e375a79b",
+        "data\\fuentes_externas\\aforos_permanentes\\2020\\20-mayo.csv": "734501d0eacba09c17515afa31cf17e08d7ca11a0f62cd1c9a896de38e5d3d7a",
+        "data\\fuentes_externas\\aforos_permanentes\\2020\\20-noviembre.csv": "76b7f12703d514914934af1d7bb44592f2c2ba02767a5b1c3e6c67cadc7ef83d",
+        "data\\fuentes_externas\\aforos_permanentes\\2020\\20-octubre.csv": "4b7f71195b1484bc52d21a6038a7d2de3f176e8291e63d50ecf4e146a39e4b13",
+        "data\\fuentes_externas\\aforos_permanentes\\2020\\20-septiembre.csv": "634d212932dda103cb711e817543df75fac6d38621fde43a278d8d29b123848d",
+        "data\\fuentes_externas\\aforos_permanentes\\2021\\21-abril.csv": "1f04f9180d7afbd0b8bf315d34e60966dbda40c94b61e02c24fd18496e2d7df6",
+        "data\\fuentes_externas\\aforos_permanentes\\2021\\21-agosto.csv": "7a8da3e4e6a54c903657f2bac3097d51986b779f3719b6a22a9a24c1bf81ba3b",
+        "data\\fuentes_externas\\aforos_permanentes\\2021\\21-diciembre.csv": "8ee3cb2bf9483dddfd7fa66f6c6d64cfc290bd1f8feb1f6c895b88b8a00da304",
+        "data\\fuentes_externas\\aforos_permanentes\\2021\\21-enero.csv": "def1908520b16c3c34b86f0fd35b562e992b780f36542028a42bba12d1dce8db",
+        "data\\fuentes_externas\\aforos_permanentes\\2021\\21-febrero.csv": "268ded83e6736a7d268e4b2af10253253d0871acaf40a17e2feb14c8a8dc4a06",
+        "data\\fuentes_externas\\aforos_permanentes\\2021\\21-julio.csv": "11cbd2ee9511eafef423ef09f5dfc93a240ebcd681deeb5838d2a6768c0e6767",
+        "data\\fuentes_externas\\aforos_permanentes\\2021\\21-junio.csv": "a23fdbe5a66b113e9ef76eb82642bc6a644ee212271d70183c92d1a6d10fc366",
+        "data\\fuentes_externas\\aforos_permanentes\\2021\\21-marzo.csv": "8a85a772894003217744abf5c26b6eff569bb0f9f958c0e5b81fffe88f09ca23",
+        "data\\fuentes_externas\\aforos_permanentes\\2021\\21-mayo.csv": "baca74fe8fb9aff927d8fea55144e5070d08dfd5b90d8195c2c76716e08e2f23",
+        "data\\fuentes_externas\\aforos_permanentes\\2021\\21-noviembre.csv": "93a01484a2832962649b64cc38399bcbbe85a28a6ba13e9e18c8a5b69cb932e5",
+        "data\\fuentes_externas\\aforos_permanentes\\2021\\21-octubre.csv": "e9d64dffa8d6336c0619022ac3d18023ccd5a10fb7719b1eb55d512b046e432b",
+        "data\\fuentes_externas\\aforos_permanentes\\2021\\21-septiembre.csv": "c6a62d085211f5ca62e35ca7a3ded9ab75a1c752ae998cda3c6cc38bafb8e7fd",
+        "data\\fuentes_externas\\aforos_permanentes\\2022\\22-abril.csv": "544179e3ad20355c931a926f7395656be19319cdd10440d26d61ad0c311aeb14",
+        "data\\fuentes_externas\\aforos_permanentes\\2022\\22-agosto.csv": "90c2620618f12171975d2d46ab8d1e1b93a77b637337423d06bb26e948e0b457",
+        "data\\fuentes_externas\\aforos_permanentes\\2022\\22-diciembre.csv": "fe51cdd291d6f835bc16201951d6322fffd19246336456e93d1702db178759be",
+        "data\\fuentes_externas\\aforos_permanentes\\2022\\22-enero.csv": "eeadb50d649bdb787a00e556be93f89fd4cf3bb035cd80f664d57c40d663cb3f",
+        "data\\fuentes_externas\\aforos_permanentes\\2022\\22-febrero.csv": "a633bdb8ef723b6821475246a51ca13f0cc0b34e313c96ad8529d12694013994",
+        "data\\fuentes_externas\\aforos_permanentes\\2022\\22-julio.csv": "dd9deddb7d4282fe37b045974e8a72d8fc9a2983ab8f51d939dc72d42625d186",
+        "data\\fuentes_externas\\aforos_permanentes\\2022\\22-junio.csv": "f8619cd76842bcb36f3aa152557db432cab6153c9514cc9675ed199ee82b945a",
+        "data\\fuentes_externas\\aforos_permanentes\\2022\\22-marzo.csv": "5570d713e31ba4f2932befbed2d9a3a299629e5c136d62230d3c2bb99a33099f",
+        "data\\fuentes_externas\\aforos_permanentes\\2022\\22-mayo.csv": "570db630a803717416d860083f851e4d9340800d07f62d5b75a7a9b9c2282941",
+        "data\\fuentes_externas\\aforos_permanentes\\2022\\22-noviembre.csv": "fab9aa92999838cd38d1ace9eaa2dafa9acd5d65d8623df46497fdce74570846",
+        "data\\fuentes_externas\\aforos_permanentes\\2022\\22-octubre.csv": "f9e76da0cb05c1fd06cdb40901b7af9eb48a95cdc2c341e2df761a10b84cbedf",
+        "data\\fuentes_externas\\aforos_permanentes\\2022\\22-septiembre.csv": "bab65bcc0fdcd67bfe3e3128cafb0c1d69a5cef87262685dcb0adb9eaf14d39c",
+        "data\\fuentes_externas\\aforos_permanentes\\2023\\23-abril.csv": "489427fed1c91f6faea2f6ecb3d7c1b2ec4816a5d82af248cad2acd7406d4cb4",
+        "data\\fuentes_externas\\aforos_permanentes\\2023\\23-agosto.csv": "2cb7ed545896f7ab92fa45dacb988ade752b622f9528788acc906edbef53e9e5",
+        "data\\fuentes_externas\\aforos_permanentes\\2023\\23-diciembre.csv": "28211a7682223f8aa51984f6ffe69925dd80c9dc5bed9391bc3afcb283d17bc1",
+        "data\\fuentes_externas\\aforos_permanentes\\2023\\23-enero.csv": "9c1a3348f9c969ed28726b9b530e59d623ea9ec7093f399a397ec5f723c8ddc3",
+        "data\\fuentes_externas\\aforos_permanentes\\2023\\23-febrero.csv": "a0c3bd591d3039ab894345ac9b8a1e995818705039651cf87230466352bcaaff",
+        "data\\fuentes_externas\\aforos_permanentes\\2023\\23-julio.csv": "efe8481f0c635aa25515def5916e164a23632b3d67ee9cc9397784d808af98ed",
+        "data\\fuentes_externas\\aforos_permanentes\\2023\\23-junio.csv": "869d218702b6a2446905af9c9f7b7f03de2f4b5dd3ea00bd79c19afd5c550471",
+        "data\\fuentes_externas\\aforos_permanentes\\2023\\23-marzo.csv": "25798e8bb03cc60a8b3339ec4d0686b69fa57757992b75b66cab7313fdd9c690",
+        "data\\fuentes_externas\\aforos_permanentes\\2023\\23-mayo.csv": "6c4199b44b5f174e7a918bf03f20fae2baa7963e52aa2cffc7011263716286f0",
+        "data\\fuentes_externas\\aforos_permanentes\\2023\\23-noviembre.csv": "f749c20a05f09191488f5bb6e479bf4989cbb08a923380cbdb0cfc1108fe52a2",
+        "data\\fuentes_externas\\aforos_permanentes\\2023\\23-octubre.csv": "d0e3692403daded4be7be227d0de673488f57e3ce2be7eab2c0c58fc86e7484f",
+        "data\\fuentes_externas\\aforos_permanentes\\2023\\23-septiembre.csv": "ce920ab442469b61ffb2d00b59ac5ba3fcea10ee34ac5f3382d5102e1a6651fd",
+        "data\\fuentes_externas\\aforos_permanentes\\2024\\24-abril.csv": "f5281565a448b879588ae316f9d449738a605765a89710bcf0128241805e10e1",
+        "data\\fuentes_externas\\aforos_permanentes\\2024\\24-agosto.csv": "f4e506bd33be566235d5ff273530f16db306f11713fd61057089dfa15268b09b",
+        "data\\fuentes_externas\\aforos_permanentes\\2024\\24-diciembre.csv": "7354bbcca9aca97a671b6df27d12bdcd27f6bec09dc8eb70216ae3da65e5e4a7",
+        "data\\fuentes_externas\\aforos_permanentes\\2024\\24-enero.csv": "28efdca327dd8b71c2467475c054fb930ca07060089fbc4006cd7a45f01e1162",
+        "data\\fuentes_externas\\aforos_permanentes\\2024\\24-febrero.csv": "b496cdac609c46547984ea8cacbd650a42a68bc7060c9938d26e120874847d3e",
+        "data\\fuentes_externas\\aforos_permanentes\\2024\\24-julio.csv": "9e08c45234836c538473058f8ffcb577b613521bee6d735d6c98d6806742a708",
+        "data\\fuentes_externas\\aforos_permanentes\\2024\\24-junio.csv": "56d8b2526c3ec513ae6b7bd34445ed4f96fcffa8dd78c12edd4f571d3276f510",
+        "data\\fuentes_externas\\aforos_permanentes\\2024\\24-marzo.csv": "4c11e00f33883a6edfbfd74c054f6dd17a0292ffe0f159ca707b5727f1fd129e",
+        "data\\fuentes_externas\\aforos_permanentes\\2024\\24-mayo.csv": "920da1b118ca4221e827dfe823ecd61384204e2357fc9422bb4ba26a5553fbff",
+        "data\\fuentes_externas\\aforos_permanentes\\2024\\24-noviembre.csv": "e06300c391cfb408622c1bed390859a92de5a2e1e83f9b30bb2ca58f237299b2",
+        "data\\fuentes_externas\\aforos_permanentes\\2024\\24-octubre.csv": "da26eb1e91abf063b162661d7777e4ea4dcebc1a07ad81fbc48d3ba3d4a8d34f",
+        "data\\fuentes_externas\\aforos_permanentes\\2024\\24-septiembre.csv": "18114ffb0e2d9fc7a0f0bdf9ab4a51f9ac2a6a02b72126e01394f5690cf622cf",
+        "data\\fuentes_externas\\aforos_permanentes\\2025\\25-abril.csv": "e3b7c9ce3fb797cff2f3c9e4f239a0a2c34713d01105d6afb8f67b277f6e19b8",
+        "data\\fuentes_externas\\aforos_permanentes\\2025\\25-agosto.csv": "550f0b584b45fcbf4ae749590ecd4aca06e3c8e4ed851afaf960129d07d959a0",
+        "data\\fuentes_externas\\aforos_permanentes\\2025\\25-diciembre.csv": "05f4c40769c260c74e52a131a259ea82f840c5bba81dbf3af2c9e834795d7f4c",
+        "data\\fuentes_externas\\aforos_permanentes\\2025\\25-enero.csv": "66134bc3eb7f1735b534a1153902e65b7370810a103b2dbea78f42b2021145da",
+        "data\\fuentes_externas\\aforos_permanentes\\2025\\25-febrero.csv": "d7071806f9d66c5f1ef3299ff2609f84a2e8125c1e5f7859fec2b58832855afc",
+        "data\\fuentes_externas\\aforos_permanentes\\2025\\25-julio.csv": "00e4bfe0ad2623e9678a841b3d2120e46447165017aceb7d4eb2d75c6c4e9169",
+        "data\\fuentes_externas\\aforos_permanentes\\2025\\25-junio.csv": "37de078ea3b9deb896dcdda12165615f67024d1bc136ebb7ede19ca03c0ad2c4",
+        "data\\fuentes_externas\\aforos_permanentes\\2025\\25-marzo.csv": "9cbaa776dce3858345215ef91534434fada291893ae15093b985da0c3e757ad1",
+        "data\\fuentes_externas\\aforos_permanentes\\2025\\25-mayo.csv": "5a854e53363565b73f38eaa8089ce5887ec00cd3a1da106e6672c8b08941ad82",
+        "data\\fuentes_externas\\aforos_permanentes\\2025\\25-noviembre.csv": "9368aa1959746b5756d7248e46eef3c47a415700f656baf38e19d32c27cb3452",
+        "data\\fuentes_externas\\aforos_permanentes\\2025\\25-octubre.csv": "ca3f9a4700271245dfcd7fbf5c6ca4ca5adf33981c92e129050d2ca5d45bc460",
+        "data\\fuentes_externas\\aforos_permanentes\\2025\\25-septiembre.csv": "4ccd90561d310eb9242ef04a5fa22e6f14c0bdc6bc5de2f60ebcbd9d1acf5747",
+        "data\\fuentes_externas\\aforos_permanentes\\ubicacion-estacion-permanenentes-y-sentido-calles.csv": "591d9f113e6ff929ddc0898a7a4fb0134073113afdaf2655e7a357589d9f8a73",
+        "data\\fuentes_externas\\aforos_permanentes\\ubicacion-estacion-permanentes.csv": "bfddf4173564d751af987f52c274d78c37d7100e5f367eabb3d481039d380103"
+      }
+    }
+  },
+  "salidas": {
+    "filas_fuente": 608637,
+    "accidentes": 238533,
+    "registros_persona": 608637,
+    "fechas_no_parseables": 0,
+    "conflictos_por_atributo_accidente": {
+      "fecha": 0,
+      "hora_o_franja": 0,
+      "localizacion": 0,
+      "numero_direccion": 0,
+      "distrito": 0,
+      "tipo_accidente": 0,
+      "estado_meteorologico": 0,
+      "coordenada_x_utm": 0,
+      "coordenada_y_utm": 0,
+      "es_festivo": 0,
+      "tipo_dia_calendario": 0
+    },
+    "accidentes_con_algun_conflicto": 0,
+    "columnas_fuente": 50,
+    "columnas_accidentes": 15,
+    "columnas_personas": 11,
+    "filas_panel_fuente": 120,
+    "paneles_unicos": 83,
+    "fases_mensaje": 110,
+    "dias_calendario": 5477,
+    "huecos_esperados_cobertura": [
+      "2016-02-29"
+    ],
+    "imd_tramos": 5698,
+    "tramos_zbe_osm": 162581,
+    "reglas_zbe_resumidas": 7,
+    "imd_por_anio": {
+      "2019": 2175,
+      "2020": 3523
+    },
+    "solape_geometrico_zbe": {
+      "madrid_a_restringida": {
+        "features_fuente": 44,
+        "features_con_geometria": 0,
+        "tramos_osm_que_intersectan": null,
+        "umbral": "al menos 10% de la longitud del tramo OSM de 100m"
+      },
+      "madrid_a_libre": {
+        "features_fuente": 3,
+        "features_con_geometria": 0,
+        "tramos_osm_que_intersectan": null,
+        "umbral": "al menos 10% de la longitud del tramo OSM de 100m"
+      },
+      "centro_vias": {
+        "features_fuente": 591,
+        "features_con_geometria": 591,
+        "tramos_osm_que_intersectan": 1522,
+        "umbral": "al menos 10% de la longitud del tramo OSM de 100m"
+      },
+      "centro_limite": {
+        "features_fuente": 1,
+        "features_con_geometria": 1,
+        "tramos_osm_que_intersectan": 1610,
+        "umbral": "al menos 10% de la longitud del tramo OSM de 100m"
+      },
+      "eliptica_vias": {
+        "features_fuente": 36,
+        "features_con_geometria": 36,
+        "tramos_osm_que_intersectan": 183,
+        "umbral": "al menos 10% de la longitud del tramo OSM de 100m"
+      },
+      "eliptica_ordenacion": {
+        "features_fuente": 1,
+        "features_con_geometria": 1,
+        "tramos_osm_que_intersectan": 35,
+        "umbral": "al menos 10% de la longitud del tramo OSM de 100m"
+      },
+      "eliptica_limite": {
+        "features_fuente": 1,
+        "features_con_geometria": 1,
+        "tramos_osm_que_intersectan": 217,
+        "umbral": "al menos 10% de la longitud del tramo OSM de 100m"
+      }
+    },
+    "imd_xlsx": [
+      {
+        "anio": 2019,
+        "filas": 2175,
+        "campos": [
+          "NOMBRE",
+          "ENTRE",
+          "Y",
+          "SENTIDO",
+          "IMD"
+        ],
+        "fuente_xlsx": "imd_2019.xlsx",
+        "epsg": "No incluido; la unión requiere calle y tramo"
+      },
+      {
+        "anio": 2020,
+        "filas": 3523,
+        "campos": [
+          "NOMBRE",
+          "ENTRE",
+          "Y",
+          "SENTIDO",
+          "IMD"
+        ],
+        "fuente_xlsx": "imd_2020.xlsx",
+        "epsg": "No incluido; la unión requiere calle y tramo"
+      }
+    ],
+    "accidentes_asignados_a_tramos_osm": {
+      "accidentes_geocodificados": 151676,
+      "asignados_tolerancia_30m": 150616,
+      "sin_asignar": 1060,
+      "porcentaje_asignado": 99.3,
+      "distancia_mediana_m": 2.06,
+      "regla": "Tramo OSM más cercano en UTM 30N; tolerancia 30 m; se usa para visualización histórica, no riesgo por tráfico.",
+      "archivo": "accidentes_tramos_osm.csv"
+    },
+    "aforos_estacion_dia": 168799,
+    "accidentes_estacion_100m": 3593
+  },
+  "relacion": "accidentes.accidente_id 1:N personas.accidente_id; paneles.panel_id 1:N fases_paneles.panel_id; calendario.fecha se une a accidentes.fecha",
+  "nota": "Los CSV de origen no se modifican. accidente_id es un SHA-256 determinista del esquema, año y expediente para relacionar las tablas derivadas; no anonimiza los datos y cambia si cambia alguna clave fuente.",
+  "nota_trafico_y_zbe": "La IMD anual 2019–2020 sigue como tabla separada: no tiene geometría suficiente para unirse automáticamente con los accidentes. Los aforos permanentes diarios 2018–2025 se preparan en aforos_estacion_dia.csv; el dashboard compara accidentes dentro de 100 m de una estación por pasos detectados solo en las ubicaciones monitorizadas (2019–2025), no como riesgo de toda Madrid. tramos_zbe cruza segmentos OSM de 100 m con polígonos municipales de dos ZBEDEP (intersección >=10%). La capa general de Madrid ZBE consultada devolvió registros sin geometría; esos tramos siguen desconocidos. Las reglas resumidas incluyen condiciones/excepciones y no equivalen a autorización legal individual.",
+  "nota_aforos_permanentes": "La tasa solo describe accidentes registrados cerca de estaciones monitorizadas por cada 100.000 pasos contados en esas estaciones. No representa riesgo en el conjunto de Madrid ni prueba causalidad."
+}

@@ -1,0 +1,23 @@
+{
+  "fuente_accidentes":"accidentes_combinados_calendario.csv",
+  "sha256_fuente_accidentes":"d61c1412c3128c929c3fc5c43103338560f4a9b7f4e4820138b4af34bc34eb0b",
+  "sha256_calendario":"160e05dd8a095e8e09c931af0befd071cdc72cc97fe89868d21aced11ef2c3ec",
+  "filas_fuente":608637,
+  "fechas":[
+    "2010-01-01",
+    "2026-08-31"
+  ],
+  "expedientes_vacios":0,
+  "fechas_invalidas":0,
+  "tipo_dia_periodo_analizado":[
+    "2013-01-01",
+    "2026-08-31"
+  ],
+  "calendario_huecos":[
+    "2016-02-29"
+  ],
+  "registros_testigo_2010_2018":31666,
+  "cambio_de_formato":2019,
+  "definicion_accidente":"Un grupo de filas con el mismo expediente cuenta como un accidente; Nº PARTE se usa en el esquema antiguo y num_expediente en el nuevo.",
+  "interpretacion":"Descriptiva; no separa tendencia real de cambio de esquema\/captura ni estima riesgo vial."
+}

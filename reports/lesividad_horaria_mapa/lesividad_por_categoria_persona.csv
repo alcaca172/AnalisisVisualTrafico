@@ -1,0 +1,11 @@
+﻿lesividad_cat,filas_persona,porcentaje
+Sin asistencia sanitaria,111366,31.314338416202947
+Asistencia sanitaria sólo en el lugar del accidente,43910,12.346789862754084
+Asistencia sanitaria inmediata en centro de salud o mutua,8382,2.356884368699721
+Atención en urgencias sin posterior ingreso,10125,2.8469880974808723
+Asistencia sanitaria ambulatoria con posterioridad,4146,1.165788903916612
+Ingreso inferior o igual a 24 horas,13681,3.8468784357171177
+Ingreso superior a 24 horas,3930,1.1050531578370202
+Fallecido 24 horas,219,0.061579298108475164
+Se desconoce,13,0.003655392125160626
+Sin dato,159867,44.95204406715799

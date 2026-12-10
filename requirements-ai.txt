@@ -1,0 +1,6 @@
+# Componentes opcionales para el asistente Text-to-SQL con RAG.
+# Instalar en el mismo entorno virtual que requirements-dashboard.txt.
+sentence-transformers>=3.0,<6.0
+faiss-cpu>=1.8,<2.0
+ollama>=0.4,<1.0
+sqlglot>=26,<29

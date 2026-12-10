@@ -1,0 +1,80 @@
+[
+  {
+    "id": "examples/accidentes_por_anio.md",
+    "type": "examples",
+    "source": "knowledge/examples/accidentes_por_anio.md",
+    "text": "# Ejemplo: accidentes registrados por año\n\n## Pregunta\n¿Cuántos accidentes registrados hubo por año?\n\n## SQL DuckDB\n```sql\nSELECT EXTRACT(YEAR FROM TRY_CAST(fecha AS DATE)) AS anio, COUNT(*) AS accidentes\nFROM accidentes\nGROUP BY anio\nORDER BY anio\n```\n\n## Interpretación\n`accidentes` tiene una fila por accidente agrupado. El resultado es un recuento anual, no una tasa ni un pronóstico."
+  },
+  {
+    "id": "examples/accidentes_por_vehiculo.md",
+    "type": "examples",
+    "source": "knowledge/examples/accidentes_por_vehiculo.md",
+    "text": "# Ejemplo: accidentes por tipo de vehículo\n\n## Pregunta\n¿Qué tipos de vehículo aparecen en más accidentes?\n\n## SQL DuckDB\n```sql\nSELECT p.tipo_vehiculo, COUNT(DISTINCT p.accidente_id) AS accidentes\nFROM personas p\nWHERE p.tipo_vehiculo IS NOT NULL\nGROUP BY p.tipo_vehiculo\nORDER BY accidentes DESC\n```\n\n## Interpretación\nLa unidad contada es el accidente con al menos un registro de ese vehículo. Las categorías pueden solaparse dentro del mismo accidente; esto no compara tasas de riesgo."
+  },
+  {
+    "id": "examples/promedio_accidentes_por_dia.md",
+    "type": "examples",
+    "source": "knowledge/examples/promedio_accidentes_por_dia.md",
+    "text": "# Ejemplo: promedio diario por tipo de día\n\n## Pregunta\n¿Cuál es el promedio diario de accidentes por tipo de día?\n\n## SQL DuckDB\n```sql\nWITH eventos AS (\n  SELECT accidente_id, TRY_CAST(fecha AS DATE) AS fecha\n  FROM accidentes\n), dias AS (\n  SELECT TRY_CAST(fecha AS DATE) AS fecha, tipo_dia\n  FROM calendario\n)\nSELECT d.tipo_dia,\n       COUNT(DISTINCT e.accidente_id) AS accidentes,\n       COUNT(DISTINCT d.fecha) AS dias,\n       COUNT(DISTINCT e.accidente_id) * 1.0 / NULLIF(COUNT(DISTINCT d.fecha), 0) AS media_accidentes_por_dia\nFROM dias d\nLEFT JOIN eventos e ON d.fecha = e.fecha\nGROUP BY d.tipo_dia\nORDER BY media_accidentes_por_dia DESC\n```\n\n## Interpretación\nSe incluyen en el denominador las fechas clasificadas sin accidente. Es una media descriptiva, no una tasa ajustada por volumen de tráfico."
+  },
+  {
+    "id": "metrics/metricas.md",
+    "type": "metrics",
+    "source": "knowledge/metrics/metricas.md",
+    "text": "# Métricas y reglas de negocio\n\n## Accidentes registrados\nUna fila de `accidentes` representa un accidente agrupado por expediente-año en el derivado. Contar `COUNT(*)` allí. Si se consulta `personas`, contar `COUNT(DISTINCT accidente_id)` para el número de accidentes.\n\n## Accidentes con vehículo\nPara cada categoría de `personas.tipo_vehiculo`, contar expedientes distintos. Las categorías pueden solaparse porque un accidente puede incluir más de un vehículo.\n\n## Promedio diario por tipo de día\nUsar los días clasificados de `calendario` como denominador, incluidos los días sin accidentes. Unir con `LEFT JOIN` y calcular accidentes distintos / fechas distintas. Es una media descriptiva, no tasa de exposición de tráfico.\n\n## Distribución por lesividad\nLa unidad `personas` es el registro de persona, no el accidente. Mostrar el denominador de personas y tratar NA por separado. No inferir que NA significa no víctima, sin lesión o resultado negativo.\n\n## Tipos de accidente\nEn `accidentes.tipo_accidente`, las etiquetas se normalizan a minúscula y el valor `atropello` se unifica como `atropello a persona`.\n\n## Mapa\nEl mapa municipal colorea segmentos viales OSM nominales de 100 m según el recuento filtrado de accidentes asignados a cada tramo. La asignación es por geometría más cercana dentro de 30 m; solo hay coordenadas utilizables desde 2019. El color muestra recuentos, no tasas de riesgo ni exposición.\n\n## Rutas ciudadanas exploratorias\nLa aplicación compara los recuentos por segmento de rutas candidatas con accidentes históricos del mismo día de semana/tipo de día y hora; el clima puede filtrarse por categoría registrada. `accidente_tramo` contiene una asignación técnica por accidente geocodificado (no contiene coordenada exacta ni expediente fuente). Las alternativas con menos recuentos brutos no son necesariamente más seguras: no existe unión IMD-accidente por geometría, exposición actual, cierres ni condiciones de tráfico en vivo. Los tiempos dependen de velocidades máximas OSM disponibles o referencias por clase vial y no modelan giros restringidos.\n\n## IMD y ZBE\nLa IMD disponible cubre 2019–2020 pero carece de geometría y no está unida a accidentes. No calcular tasas de riesgo. Los solapes ZBE son espaciales y su semántica no garantiza autorización individual de circulación."
+  },
+  {
+    "id": "relations.md",
+    "type": "knowledge",
+    "source": "knowledge/relations.md",
+    "text": "# Relaciones y granularidades\n\n- `accidentes.accidente_id` 1:N `personas.accidente_id`.\n- `accidentes.accidente_id` 0:1 `accidente_tramo.accidente_id`; `accidente_tramo.tramo_id` N:1 `tramos_zbe.tramo_id`.\n- `paneles.panel_id` 1:N `fases_paneles.panel_id`.\n- `calendario.fecha` se relaciona con `accidentes.fecha` tras convertir a DATE.\n- `imd_tramos` no tiene clave espacial validada para unirla con `tramos_zbe` o accidentes.\n- `tramos_zbe` contiene los recuentos OSM por segmento, no una clave de accidente individual.\n- `restricciones_zbe` es una tabla normativa resumida; no tiene relación espacial individual con segmentos.\n\nAl unir tablas 1:N, evitar que se multipliquen los accidentes: usar `COUNT(DISTINCT accidente_id)` cuando corresponda."
+  },
+  {
+    "id": "tables/accidente_tramo.md",
+    "type": "tables",
+    "source": "knowledge/tables/accidente_tramo.md",
+    "text": "# Tabla: accidente_tramo\n\n## Descripción y granularidad\nUna fila por accidente moderno geocodificado que pudo asignarse a un segmento vial OSM dentro de 30 m. Contiene `accidente_id`, `tramo_id` y distancia de asignación. No guarda expediente fuente ni coordenadas exactas. Se une con `accidentes.accidente_id` y `tramos_zbe.tramo_id`.\n\n## Reglas y límites\nPara contar accidentes en un segmento usa `COUNT(DISTINCT accidente_id)`. La asociación es proximidad geométrica, no map matching de trayectoria. El recuento no se ajusta por exposición de tráfico y no demuestra que un tramo sea más o menos seguro. La cobertura es desde 2019 y no incluye 1.060/151.676 accidentes geocodificados que quedaron a más de 30 m de la red."
+  },
+  {
+    "id": "tables/accidentes.md",
+    "type": "tables",
+    "source": "knowledge/tables/accidentes.md",
+    "text": "# Tabla: accidentes\n\n## Descripción y granularidad\nUna fila por accidente agrupado por expediente y año dentro del esquema de origen. La clave exportada `accidente_id` es interna y determinista. No usar `COUNT(*)` sobre `personas` para contar accidentes.\n\n## Columnas\n- `accidente_id`: clave interna de accidente.\n- `esquema`: `hasta_2018` o `desde_2019`; los formatos fuente cambian en 2019.\n- `fecha`: fecha ISO como texto; convertir con `TRY_CAST(fecha AS DATE)`.\n- `hora_o_franja`: hora o franja según el esquema.\n- `localizacion`, `numero_direccion`, `distrito`: localización descrita en la fuente.\n- `tipo_accidente`: etiqueta normalizada a minúsculas; `atropello` se agrupa como `atropello a persona`.\n- `estado_meteorologico`: solo disponible desde 2019.\n- `coordenada_x_utm`, `coordenada_y_utm`: coordenadas de accidentes del esquema moderno; algunos valores pueden estar ausentes.\n- `es_festivo`, `tipo_dia_calendario`: clasificación unida desde el calendario; puede faltar en fechas no cubiertas.\n- `registros_persona`: cantidad de filas de persona asociadas a ese accidente.\n- `atributos_accidente_en_conflicto`: indicador de control interno.\n\n## Reglas\nPara contar accidentes en esta tabla, `COUNT(*)` cuenta accidentes. Para análisis de personas, usar `personas` y recordar que un accidente puede tener varias personas. Los recuentos no son tasas de riesgo."
+  },
+  {
+    "id": "tables/calendario.md",
+    "type": "tables",
+    "source": "knowledge/tables/calendario.md",
+    "text": "# Tabla: calendario\n\n## Descripción y granularidad\nUna fila por fecha clasificada, con `fecha`, `dia_semana`, `tipo_dia`, `tipo_festivo` y `festividad`. Se une a `accidentes.fecha` después de convertir ambas fechas a DATE.\n\n## Reglas\nPara calcular promedio de accidentes por día de tipo, partir de `calendario` y hacer `LEFT JOIN` a los accidentes; así se incluyen días con cero accidentes. Dividir accidentes distintos por días distintos clasificados. El calendario tiene una fecha ausente documentada (2016-02-29) y no cubre todo el periodo de accidentes."
+  },
+  {
+    "id": "tables/imd_tramos.md",
+    "type": "tables",
+    "source": "knowledge/tables/imd_tramos.md",
+    "text": "# Tabla: imd_tramos\n\n## Descripción y granularidad\nAforos de Intensidad Media Diaria anual por nombre de vía, tramo entre cruces y sentido. `imd_vehiculos_dia` expresa vehículos por día; la tabla disponible contiene 2019 y 2020.\n\n## Columnas principales\n`anio`, `nombre_via`, `entre`, `y_hasta`, `sentido`, `imd_vehiculos_dia`, `tramo_descripcion`.\n\n## Limitaciones\nLa fuente tabular no incluye geometría y no se ha vinculado automáticamente con la red vial o los accidentes. No calcular tasas de accidentes por IMD ni afirmar correspondencia exacta de calles con coincidencias solo textuales. Ceros y claves repetidas se conservan de la fuente."
+  },
+  {
+    "id": "tables/paneles.md",
+    "type": "tables",
+    "source": "knowledge/tables/paneles.md",
+    "text": "# Tablas: paneles y fases_paneles\n\n## `paneles`\nUna fila por ubicación de panel. `panel_id` identifica la ubicación; contiene coordenadas, estado y atributos comunes.\n\n## `fases_paneles`\nUna fila por fase o mensaje alternativo. `panel_id` es clave foránea a `paneles.panel_id`. Una ubicación puede tener varias fases; unir ambas tablas repite la ubicación por fase.\n\n## Reglas\nLa tabla de mensajes describe fases configuradas y no incluye vigencia temporal fiable. Una coincidencia espacial o proximidad a un panel no demuestra que ayudara, distrajera o causara un accidente. Si el propósito es solo contar paneles, no unir fases."
+  },
+  {
+    "id": "tables/personas.md",
+    "type": "tables",
+    "source": "knowledge/tables/personas.md",
+    "text": "# Tabla: personas\n\n## Descripción y granularidad\nUna fila por registro fuente de persona/rol asociado a un accidente. Relación muchos-a-uno: `personas.accidente_id = accidentes.accidente_id`.\n\n## Columnas\n- `accidente_id`: clave foránea a `accidentes.accidente_id`.\n- `persona_en_accidente`: posición del registro dentro del grupo, no identificador personal global.\n- `esquema`: `hasta_2018` o `desde_2019`.\n- `tipo_vehiculo`: categoría canónica de vehículo entre los dos formatos; se conservan NA reales.\n- `tipo_persona`: rol/categoría de persona según la fuente.\n- `rango_edad`, `sexo`: categorías de la fuente, no datos demográficos de toda la población.\n- `codigo_lesividad`, `lesividad`: código y descripción disponibles en la fuente; lesividad puede faltar.\n- `resultado_alcohol`, `resultado_drogas`: estados registrados; NA no significa negativo.\n\n## Categorías de vehículo canónicas documentadas\nNo asignado, Auto-taxi, Ciclomotor, Camión, Varios, Ambulancia, Autobús EMT, Autobús, Furgoneta, Turismo, Motocicleta, Bicicleta, Todo terreno, Tractocamión, Semirremolque, Maquinaria de obras y Caravana. Se mantienen vacíos reales como NA. Otras etiquetas no presentes en el mapeo se conservan con ajuste de capitalización, no se traducen ni se infiere su equivalencia.\n\n## Reglas\nAl unir a `accidentes`, contar `COUNT(DISTINCT p.accidente_id)` para accidentes con una característica. Para contar registros de persona, usar `COUNT(*)` en `personas`. Las categorías de vehículo se unifican mediante el mapeo explícito de `src/preparar_datos_dashboard.py`; las categorías no mapeadas solo reciben ajuste de capitalización. No inferir población general ni causalidad."
+  },
+  {
+    "id": "tables/restricciones_zbe.md",
+    "type": "tables",
+    "source": "knowledge/tables/restricciones_zbe.md",
+    "text": "# Tabla: restricciones_zbe\n\n## Descripción\nResumen informativo por zona y grupo de etiqueta ambiental con estado, fecha de revisión, fuente y condiciones/excepciones.\n\n## Regla de uso\nNo determina autorización de circulación para un vehículo concreto ni sustituye señalización o normativa vigente. Las excepciones pueden depender del tipo y situación del vehículo, titular/residencia, zona, fechas y episodios/calidad del aire. Responder con cautela y citar que es un resumen, no una verificación legal de ruta."
+  },
+  {
+    "id": "tables/tramos_zbe.md",
+    "type": "tables",
+    "source": "knowledge/tables/tramos_zbe.md",
+    "text": "# Tabla: tramos_zbe\n\n## Descripción y granularidad\nUna fila por tramo de red OpenStreetMap nominal de 100 m. Contiene clase/nombre de vía, coordenadas, recuento histórico de accidentes asignados y proporciones/indicadores de intersección con geometrías municipales.\n\n## Interpretación\nLos prefijos `centro_` y `eliptica_` describen intersecciones con capas ZBEDEP Distrito Centro y Plaza Elíptica (viarios restringidos, perímetro u ordenación de tráfico). No confundir un límite de zona con una prohibición para todos los vehículos. El criterio geométrico de clasificación es un solape de al menos 10% de la longitud del tramo.\n\n## Limitaciones\nLas geometrías generales de vías restringidas/libres para categoría A no llegaron en la respuesta del Geoportal; `madrid_a_restringida_intersecta` y `madrid_a_libre_intersecta` quedan desconocidos (NULL). NULL no significa libre. Los recuentos son descriptivos, no tasas ni asignación de trayectoria exacta."
+  }
+]
