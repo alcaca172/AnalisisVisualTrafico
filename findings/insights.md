@@ -213,3 +213,126 @@ Usar `templates/insight_template.md` para cada nuevo hallazgo. No borrar ni reem
 - **Artefactos:** `src/preparar_aforos_permanentes.py`; `data/dashboard/aforos_estacion_dia.csv`; `data/dashboard/accidentes_estacion_100m.csv`; `data/dashboard/aforos_permanentes_metadatos.json`; `src/dashboard_app.py`.
 - **Fuente:** [ficha oficial de aforos permanentes del Ayuntamiento de Madrid](https://datos.madrid.es/dataset/300233-0-aforo-trafico-permanentes/information).
 - **Estado:** Integración y cálculo ejecutados; requiere revisión del estudiante y análisis de sensibilidad antes de una conclusión general.
+
+### INS-018 — Perfil de categorías en accidentes próximos a estaciones
+- **Fecha:** 2026-12-10
+- **Población y método:** Accidentes de 2019–2025 asignados a su estación de aforo disponible más cercana dentro de 100 m. La muestra contiene 3.593 accidentes; cada accidente se cuenta una vez en tipo y clima. En vehículos se cuentan accidentes con al menos un registro de la categoría, por lo que las categorías se solapan.
+- **Evidencia:** 12 categorías de tipo de accidente, 28 de vehículo y 7 de meteorología (incluida la categoría “Sin dato”). El tipo más frecuente fue **Colisión fronto-lateral** (778 accidentes); **Turismo** apareció en 2.722 accidentes; **Despejado** fue el estado registrado más frecuente (2.622). Hubo 424 accidentes sin estado meteorológico.
+- **Evolución anual fija (accidentes registrados):**
+
+| Año | Accidentes |
+|---:|---:|
+| 2019 | 21.934 |
+| 2020 | 14.172 |
+| 2021 | 17.952 |
+| 2022 | 20.212 |
+| 2023 | 20.672 |
+| 2024 | 20.698 |
+| 2025 | 21.688 |
+
+- **Visualizaciones:** línea anual fija 2019–2025; resumen de categorías locales máximas; barras de tipo, vehículo y clima para el subconjunto cercano a estaciones; mapa de calor día de semana × hora a ancho completo. La media municipal por tipo de día y las barras generales de vehículo/clima se retiraron.
+- **Interpretación y límites:** Turismo y “Despejado” encabezan sus distribuciones locales observadas, no tasas de riesgo ni porcentajes de vehículos circulantes. La población cercana representa solo 2,62% de los accidentes geocodificados 2019–2025; no generalizar a toda Madrid. El estado meteorológico faltante debe mantenerse visible. El filtro anual limita mapa y vistas locales; la línea mantiene las etiquetas de 2019–2025 y responde a los otros filtros.
+- **Artefactos:** `src/dashboard_app.py`; `src/assistant_text2sql.py`; `assets/dashboard/dashboard.css`; tablas `data/dashboard/accidentes_estacion_100m.csv` y `aforos_estacion_dia.csv`.
+- **Estado:** Descriptivo calculado y visualizado; pendiente revisión del estudiante.
+
+### INS-019 — Evolución anual y categorías máximas en la cobertura histórica
+- **Fecha:** 2026-12-10
+- **Método:** Conteo de expedientes únicos por año, 2010–2025; resumen independiente de filtros. Categoría de accidente y tipo de vehículo cubren 2010–2025; el estado meteorológico solo tiene cobertura moderna y se resume en 2019–2025. El filtro espacial y las vistas por estación permanecen acotados a 2019–2025.
+- **Evolución anual:**
+
+| Año | Accidentes |
+|---:|---:|
+| 2010 | 8.960 |
+| 2011 | 9.084 |
+| 2012 | 9.091 |
+| 2013 | 9.131 |
+| 2014 | 9.564 |
+| 2015 | 9.711 |
+| 2016 | 10.189 |
+| 2017 | 10.409 |
+| 2018 | 10.678 |
+| 2019 | 21.934 |
+| 2020 | 14.172 |
+| 2021 | 17.952 |
+| 2022 | 20.212 |
+| 2023 | 20.672 |
+| 2024 | 20.698 |
+| 2025 | 21.688 |
+
+- **Categorías máximas:** Colisión doble, 48.001 accidentes en 2010–2025; Turismo, presente en 176.542 accidentes (categorías de vehículo pueden solaparse); Despejado, 100.849 accidentes con clima registrado en 2019–2025.
+- **Aclaración de intensidad:** las barras locales de tipo, vehículo y clima siguen mostrando recuentos en accidentes a ≤100 m de estaciones; proximidad no significa normalización por aforo. El gráfico por tipo de día sí usa pasos totales por 100.000, pero no separa clases vehiculares ni clima. Una tasa Turismo-specific requiere aforo por tipo de vehículo; una tasa meteorológica requiere volumen de tráfico clasificado por tiempo/clima.
+- **Límites:** 2019 marca un cambio de formato y los totales anteriores/posteriores deben compararse con cautela. Los valores meteorológicos solo abarcan 2019–2025. No se eliminan datos fuente.
+- **Artefactos:** `src/dashboard_app.py`; `src/assistant_text2sql.py`; `data/dashboard/README.md`.
+- **Estado:** Visualización y alcance corregidos; cifras comprobadas con DuckDB.
+
+
+### INS-020 — Categorías locales expresadas por pasos totales observados
+- **Fecha:** 2026-12-10
+- **Pregunta:** ¿Podemos dividir los gráficos locales de tipo y vehículo por intensidad de tráfico y hacer una tasa equivalente por meteorología?
+- **Datos y método:** Accidentes a ≤100 m de la estación más cercana en 2019–2025; numerador distinto por categoría y denominador común igual a la suma de `aforo_pasajes` en todas las filas estación-día con cobertura horaria completa. Se expresa cada categoría por 100.000 pasos. La visualización responde al filtro de años; no hereda filtros categóricos/territoriales que no tienen un denominador equivalente.
+- **Evidencia:** 4.914.914.337 pasos totales en el denominador y 3.593 accidentes próximos. Tasa agregada: 0,0731 accidentes por 100.000 pasos. Para tipo, los cinco recuentos/tasas superiores son: colisión fronto-lateral 778 (0,01583); alcance 766 (0,01559); colisión lateral 693 (0,01410); caída 434 (0,00883); choque contra obstáculo fijo 391 (0,00796). Para vehículo: turismo 2.722 (0,05538); motocicleta hasta 125cc 702 (0,01428); motocicleta >125cc 459 (0,00934); furgoneta 379 (0,00771); autobús 236 (0,00480). Las tasas son por 100.000 pasos totales.
+- **Interpretación:** La división permite comparar la frecuencia registrada de accidentes cercanos frente al volumen total detectado en el periodo; dado que cada gráfica usa el mismo denominador, el orden de categorías no cambia respecto a los recuentos. En vehículo no mide accidentes por vehículo de esa clase: los tipos de vehículo se solapan y el aforo no separa clases.
+- **Meteorología:** No se calculó tasa. Los sensores no registran estado meteorológico y las observaciones meteorológicas de accidentes no clasifican los pasos en periodos sin accidentes; usar el total de pasos como denominador por clima produciría una tasa condicionada inválida. El gráfico conserva recuentos locales e incluye “Sin dato”.
+- **Alcance y limitaciones:** Solo el 2,62% de los accidentes geocodificados 2019–2025 quedó a ≤100 m de una estación (3.593/137.295). El numerador se concentra junto a sensores y el denominador agrega pasos de todas las estaciones con cobertura diaria completa; no representa riesgo de toda Madrid ni demuestra causalidad. No es una comparación de accidentes por clase vehicular.
+- **Cambios de interfaz:** Se eliminó el panel separado por tipo de día y pasos; se integraron tasas totales en los gráficos locales de tipo y vehículo. La línea 2010–2025 mantiene los valores en hover, pero ya no los imprime sobre los puntos.
+- **Artefactos:** `src/dashboard_app.py`; `src/assistant_text2sql.py`; `data/dashboard/README.md`; `context/data_dictionary.md`.
+- **Estado:** Cálculo y modificación de interfaz ejecutados; pendiente revisión del estudiante.
+
+
+### INS-021 — Horarios globales, comparación por calendario y alcance 2026 del mapa
+- **Fecha:** 2026-12-10
+- **Pregunta:** ¿Qué aporta mostrar toda la serie horaria, dividir los días por calendario y ampliar el mapa hasta 2026?
+- **Datos/unidad:** `data/dashboard/accidentes.csv`, una fila por accidente; `data/dashboard/accidentes_tramos_osm.csv`; `data/dashboard/calendario.csv`. La fuente de accidentes abarca 2010-01-01–2026-08-31.
+- **Distribución por categorías:** en 2010–2026 la etiqueta de tipo más numerosa es Colisión doble (48.001 accidentes) y la categoría de vehículo más implicada es Turismo (188.258 accidentes). El conteo vehicular es de accidentes con al menos un registro de la categoría, por lo que categorías diferentes se solapan. El año 2026 está incompleto.
+- **Mapa y grupos:** 2026 suma 14.388 accidentes; 14.273 están enlazados a tramos. La leyenda estable se ajusta mediante partición k-means unidimensional óptima con pesos por frecuencia de tramos, usando recuentos por tramo de 2019–2026. Los intervalos obtenidos son 1–3, 4–9, 10–20, 21–44 y 45–153; la simbología usa cinco intensidades de azul. Son clases de recuento y no de riesgo.
+- **Hora/día de semana:** con COUNT DISTINCT por accidente, la celda con mayor recuento de 2010–2026 es viernes a las 14:00 (3.166), seguida de viernes a las 15:00 (3.132). Los recuentos no tienen denominador de exposición horaria; 2026 llega hasta agosto y existe un cambio de formato en 2019.
+- **Tipo de día y hora:** la fuente calendario clasifica, en 2013-01-01–2026-08-31, 3.398 fechas laborables, 195 festivas, 690 sábados y 707 domingos. La nueva matriz calcula accidentes por fecha clasificada para cada hora e incluye días con cero accidentes. El máximo promedio es 3,3334 accidentes por fecha laborable a las 14:00. El 2016-02-29 no aparece en calendario y queda excluido.
+- **Interpretación/límites:** la matriz del calendario permite comparar perfiles horarios entre grupos con diferente número de fechas, pero no mide tráfico ni controla cambios de población/exposición. La vista global de hora conserva la variación día-de-semana. La comparación histórica cruza el cambio de esquema de 2019. Solo el mapa se restringe a 2019–2026 por coordenadas.
+- **Interfaz:** se retiraron las barras de tipo/vehículo/clima a ≤100 m; la tarjeta de máximos cuenta tipo y vehículo sobre todos los años disponibles; el mapa incluye 2026; la vista temporal se divide en matriz global y matriz por calendario.
+- **Artefactos:** `src/dashboard_app.py`; `src/assistant_text2sql.py`; `data/dashboard/README.md`; `context/data_dictionary.md`.
+- **Estado:** consulta, agregaciones y visualizaciones ejecutadas; pendiente revisión del estudiante.
+
+
+### INS-022 — Tasas horarias locales por pasos de aforo
+- **Fecha:** 2026-12-10
+- **Pregunta:** ¿Cambian las lecturas temporales al dividir accidentes próximos a estaciones entre tráfico de la misma franja?
+- **Datos y método:** Ficheros municipales por fecha, estación, sentido y HOR1–HOR12; lectura horaria de accidente y mapa de estación más cercana. El script `src/preparar_aforos_exposicion_horaria.py` reconstruye una tabla compacta por año, día ISO, tipo de día y hora. Solo incluye estación-fechas con las 12 lecturas completas en cada sentido. La tasa de cada celda es accidentes asignados a ≤100 m / pasos de las mismas horas y grupos ×100.000. Se limita al solape de años seleccionado con 2019–2025.
+- **Evidencia de exposición:** 2.112 celdas agregadas, 3.620.688 estación-horas completas y 4.914.914.337 pasos para 2019–2025. La suma reproduce el total del derivado diario. La fuente oficial define FSEN `-` como bloque 1:00–12:00 y `=` como 13:00–24:00; se alinea el accidente a su hora numérica, asignando 00:00 a hora 24 y mostrándola como 00:00.
+- **Evidencia de las matrices (selección 2019–2025):** En día de semana × hora, el máximo mostrado es sábado a las 05:00: 20 accidentes próximos / 7.564.521 pasos = 0,2644 por 100.000. En tipo de día × hora, sábado a las 05:00 suma 20 / 7.330.914 = 0,2728 por 100.000. Las dos matrices agregan de forma distinta: la primera agrupa por día de semana aunque la fecha sea festiva; la segunda por etiqueta del calendario.
+- **Mapa y filtros:** La leyenda del mapa se vuelve a ajustar sobre los tramos del mapa filtrado; cinco rangos para 2019–2025 son 1–3, 4–8, 9–18, 19–39 y 40–144; para 2019–2026 son 1–3, 4–9, 10–20, 21–44 y 45–153. El recuento filtrado se muestra en el panel de filtros en lugar de las tres KPI.
+- **Interpretación y límites:** La normalización describe los accidentes próximos a estaciones frente al tráfico detectado en la misma hora; no es riesgo de toda Madrid. Se asignaron 3.593 de 137.295 accidentes geocodificados a ≤100 m en 2019–2025 (2,62%). Los aforos no cubren 2026; seleccionar solo ese año produce una nota sin tasas. El denominador no distingue tipo de vehículo. Las categorías/los filtros de distrito, tipo de accidente, vehículo y clima no se aplican a las matrices, pues la exposición disponible no se puede restringir de forma equivalente. La asignación de 00:00 a HOR24 es una convención de borde diario documentada, a revisar si el portal define intervalos con mayor precisión.
+- **Artefactos:** `src/preparar_aforos_exposicion_horaria.py`; `src/dashboard_app.py`; `data/dashboard/aforos_exposicion_horaria.csv`; metadatos asociados; `data/dashboard/README.md`; `context/data_dictionary.md`.
+- **Estado:** Preparación, cálculo y visualización ejecutados; pendiente revisión del estudiante.
+
+### INS-023 — Porcentaje horario descriptivo y estaciones representadas en el mapa
+- **Fecha:** 2026-12-12
+- **Pregunta:** ¿Podemos mostrar accidentes por cada franja horaria como porcentaje del volumen detectado en esa misma franja y señalar qué zona de aforo se observa?
+- **Datos y método:** Se conserva el numerador y denominador horarios de INS-022 y se cambia la escala de `accidentes / pasos × 100.000` a `accidentes / pasos × 100`. Se añaden al mapa marcadores de las estaciones con días de aforo completos en 2019–2025. La leyenda usa `toggleothers` para aislar una clase al pulsarla; el selector anual usa marcas horizontales de 9 px.
+- **Evidencia verificada:** Para la selección 2019–2025, sábado 05:00 en la matriz por día de semana tiene 20 accidentes próximos y 7.564.521 pasos: 0,0002644%. La matriz de tipo de día tiene 20 / 7.330.914 en sábado 05:00: 0,0002728%. El denominador total del periodo es 4.914.914.337 pasos; 3.593 accidentes de 137.295 geocodificados están a ≤100 m (2,62%).
+- **Interpretación y límites:** El porcentaje comunica eventos registrados por volumen de pasos detectado, no el porcentaje de vehículos que sufren accidentes ni riesgo individual. Sensores cuentan pasos, no vehículos únicos; el accidente puede involucrar varios vehículos. El área observada está sesgada a ≤100 m de estaciones, solo cubre 2019–2025, no representa Madrid completa y no hereda filtros sin denominador compatible. La matriz por día de semana incluye festivos dentro del día semanal; la de calendario los separa.
+- **Estado:** Cambio de código/documentación aplicado; compilación Python y ejecución de humo de `update_dashboard()` verificadas.
+
+### INS-024 — Panel horario simplificado y métricas que siguen los filtros
+- **Fecha:** 2026-12-12
+- **Pregunta:** ¿Qué volumen de accidentes y pasos sostiene la matriz horaria, y qué tipo de accidente/vehículo encabeza la selección visible?
+- **Datos y método:** Se conserva una sola matriz día de semana × hora y se mueve al panel que ocupaba el resumen estático. El texto dinámico expone las sumas del numerador local y del denominador de aforos para el solape seleccionado con 2019–2025. En el bloque de filtros se calculan los máximos de tipo de accidente y tipo de vehículo a partir de los registros que cumplen el rango seleccionado (2019–2026) y todos los filtros activos. Se retiran puntos de estaciones del mapa. El hover vial usa `nombre_via` de `tramos_zbe.csv`, asociado por el tramo geométrico más cercano.
+- **Evidencia verificada:** Para 2019–2025 con todos los filtros categóricos vacíos, la matriz considera 3.593 accidentes a ≤100 m y 4.914.914.337 pasos; el máximo por accidente es sábado a las 05:00, 20 / 7.564.521 = 0,0002644%. El contador general devuelve 137.328 accidentes. En ese mismo periodo y selección, la categoría de accidente más frecuente es colisión fronto-lateral (31.720 accidentes) y la de vehículo es turismo (111.495 accidentes).
+- **Interpretación y límites:** El cociente normalizado aporta contexto de volumen de pasos frente al recuento, así que resulta más informativo temporalmente que el recuento solo. Sigue siendo agregado: no establece que esos vehículos concretos sufrieran los accidentes, ni estima probabilidad individual o causalidad. Solo cubre el entorno de sensores (2,62% de los geocodificados 2019–2025). El nombre de vía proviene del tramo más cercano, no necesariamente del campo de localización del parte; puede faltar en OSM. Las categorías de vehículo pueden solaparse y el orden puede cambiar al aplicar filtros.
+- **Visualización:** Una matriz de calor y un resumen superior con accidentes próximos, pasos detectados y rango temporal; mapa vial con nombre en hover y sin marcadores de estación. El gráfico por tipo de día se retiró al duplicar el máximo horario observado.
+- **Estado:** Cambio aplicado; compilación y ejecución de humo verificadas.
+
+### INS-025 — Radio de asociación de 100 m y capa cartográfica opcional
+- **Fecha:** 2026-12-12
+- **Pregunta:** ¿Los 100 m son el alcance del sensor o un umbral escogido para el análisis?
+- **Comprobación:** `src/preparar_aforos_permanentes.py` fija `ASSIGNMENT_RADIUS_M = 100.0` y conserva un accidente si la estación de aforo disponible más cercana está a esa distancia o menos. La tabla producida vincula como máximo una estación a cada accidente y aplica además la disponibilidad de aforo completo en esa fecha.
+- **Evidencia:** La documentación registra 3.593 accidentes asignados de 137.295 geocodificados de 2019–2025 (2,62%) y una mediana de distancia de 68,64 m. INS-017 ya señala que el radio explícito requiere una prueba de sensibilidad. No se encontró una especificación del fabricante o de la fuente de datos que defina 100 m como alcance físico.
+- **Conclusión / límite:** 100 m es un umbral analítico para crear una muestra local, no una propiedad del sensor ni una distancia de detección. El mapa ahora puede mostrar/ocultar estaciones y sus círculos de 100 m, apagados por defecto; los círculos visualizan esa regla, no cobertura real del detector. No se recalculó la asignación ni se compararon radios alternativos.
+- **Estado:** Código y documentación revisados; capa opcional implementada, análisis de sensibilidad pendiente.
+
+### INS-026 — Umbral espacial, clases dinámicas y rutas
+- **Fecha:** 2026-12-12
+- **Datos y fuentes:** `src/preparar_aforos_permanentes.py`, red OSM local y documentación del conjunto municipal de aforos. El Ayuntamiento describe conteos de vehículos que pasan por puntos/estaciones y publica coordenadas y sentido, pero no especifica un radio físico de detección ([ficha del dataset](https://datos.madrid.es/dataset/300233-0-aforo-trafico-permanentes/information), [estructura](https://datos.madrid.es/FWProjects/egob/Catalogo/Transporte/ficheros/Estructura_DS_AforosPermanentes.pdf)).
+- **Umbral:** 100 m es una regla programada (`ASSIGNMENT_RADIUS_M = 100.0`) que puede cambiarse, pero subirla podría incluir accidentes de calles distintas a la estación cuya intensidad se usa. A 100 m hay 3.593 accidentes asignados, 2,62% de 137.295 geocodificados 2019–2025; la mediana de distancia de asignados es 68,64 m. No se compararon otros radios; la cobertura no demuestra que 100 m sea óptimo.
+- **Rutas:** La red anterior conectaba solo extremos de geometrías nominalmente segmentadas. Al inspeccionarla tenía 30.900 componentes débilmente conexos; el constructor nuevo conecta vértices intermedios, y una nueva inspección encuentra 2.831 componentes con un componente principal de 255.088 nodos. Una prueba puntual centro de Madrid a Atocha calculó una ruta local de 2,34 km/3,8 min; no demuestra que toda pareja sea enrutable. El caché local pesa 121.669.792 bytes: en la prueba, la carga bajó a 4,76 s y el cálculo de ruta a 7,05 s. OpenRouteService se añadió como opción servidor-side con `OPENROUTESERVICE_API_KEY`; sus rutas Directions requieren una clave y tienen cuotas/limitaciones ([documentación de inicio](https://giscience.github.io/openrouteservice/getting-started), [restricciones](https://giscience.github.io/openrouteservice/hosted-api-restrictions), [FAQ de cuotas y uso seguro de claves](https://giscience.github.io/openrouteservice/v9.10.0/frequently-asked-questions)). Sin clave o si falla el servicio, se usa la red local.
+- **Mapa:** K se vuelve a estimar con los recuentos filtrados: particiones 1D-k-means contiguas y máximo silhouette ponderado en escala log1p, con K entre 1 y 8. Para 2019–2025 sin filtros categóricos, K=6. No se han revisado visualmente todas las selecciones. La capa de sensores es optativa, los marcadores rojos y los buffers de 100 m permanecen apagados por defecto.
+- **Estado:** Código y ayuda documental actualizados; prueba puntual del motor local ejecutada. Sin clave ORS, las solicitudes usan el fallback OSM local.

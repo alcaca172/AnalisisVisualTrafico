@@ -81,3 +81,37 @@ El PDF indica que el equipo descarta `cod_distrito` y `cod_lesividad` para prese
 El mapa municipal colorea los segmentos OSM de 100 m a los que se asignaron accidentes geocodificados desde 2019. La asignación usa el tramo geométrico más cercano en UTM 30N y una tolerancia de 30 m; para 150.616 de 151.676 accidentes modernos con coordenadas válidas (99,30%) se encontró tramo dentro del umbral. El color representa recuento de accidentes filtrados por el dashboard, no densidad kernel, tasa de riesgo ni exposición al tráfico. Los CSV de paneles permanecen en el modelo de datos, pero sus ubicaciones no se representan en esta vista.
 
 La pestaña de rutas ciudadanas compara la suma de accidentes históricos registrados en los tramos de una ruta con observaciones que coinciden en día de semana/tipo de día, hora y clima opcional. Los tiempos se estiman con `maxspeed` OSM cuando existe y una velocidad de referencia por clase vial en otro caso. No es navegación validada: los aforos permanentes no se enlazaron tramo a tramo, no hay tráfico actual, cierres ni restricciones de giro modeladas. Una ruta con menos recuentos brutos no equivale a una ruta más segura.
+
+### Alcance vigente del dashboard (2026-12-10)
+
+El filtro, mapa, vistas locales y rutas son 2019–2025; no se borran los años fuera de ese rango de las fuentes. La línea anual fija cubre 2010–2025 y no responde a filtros. El panel fijo de categorías resume tipo/vehículo 2010–2025 y clima 2019–2025. Las gráficas locales de accidente, vehículo y clima son recuentos sin normalizar por tráfico. Solo el indicador por tipo de día divide accidentes próximos entre pasos totales registrados en estaciones; no estima tasas por clase de vehículo ni condición meteorológica. El mapa de día × hora muestra accidentes 2019–2025 a ancho completo y no ajusta por exposición horaria.
+
+
+
+### Normalización visual por pasos totales (2026-12-10)
+
+Las gráficas locales de tipo de accidente y vehículo usan como numerador los expedientes próximos (≤100 m) a una estación y como denominador los pasos totales de estaciones-día completos en el rango de años seleccionado; se expresan por 100.000 pasos. En 2019–2025 el denominador suma 4.914.914.337 pasos y el numerador común de proximidad es 3.593 accidentes. El alcance es solo las áreas próximas a estaciones y el denominador suma la red de estaciones monitorizadas; no es una tasa de riesgo de toda la ciudad. Para vehículo, las categorías pueden solaparse y el denominador no distingue clases. La vista meteorológica es un recuento: no hay clima observado para los periodos de aforo sin accidente, de modo que no existe denominador por condición meteorológica.
+
+
+### Alcance de los gráficos antes de incorporar tasas horarias (2026-12-10; sustituido por la sección inferior)
+
+El mapa trabaja con accidentes enlazados a tramos entre 2019 y 2026; 2026 llega hasta agosto. Su leyenda fija cinco rangos de recuentos por tramo calculados con k-means 1D ponderado sobre toda la cobertura moderna: 1–3, 4–9, 10–20, 21–44 y 45–153. No se debe interpretar como clases de riesgo ni como tasa. El panel «Categorías más frecuentes» muestra los máximos de tipo de accidente y vehículo para 2010–2026, contando expedientes distintos; 2026 es parcial y los vehículos pueden solaparse.
+
+La matriz de hora por día de semana cuenta accidentes únicos 2010–2026 y usa la hora/franja armonizada en `hora_o_franja`; no ajusta por exposición y la comparación cruza un cambio de esquema en 2019. La matriz por tipo de día del calendario presenta promedio de accidentes por fecha y hora para laborable/festivo/sábado/domingo en fechas clasificadas entre 2013-01-01 y 2026-08-31. Incluye fechas con cero accidentes como denominador; no puede extenderse a 2010–2012 por falta de clasificación y el 2016-02-29 no figura en el calendario.
+
+
+### Exposición horaria de aforos y tasas locales (2026-12-10)
+
+`data/dashboard/aforos_exposicion_horaria.csv` tiene 2.112 filas agregadas por año, día ISO, tipo de día y hora de aforo (1–24). Suma 4.914.914.337 pasos y 3.620.688 estación-horas completas en 2019–2025. Se excluyen estación-fecha con alguna hora/sentido incompleto. HOR1–HOR12 representan horas 1–12 en FSEN `-` y 13–24 en FSEN `=` según la [ficha oficial de estructura](https://datos.madrid.es/FWProjects/egob/Catalogo/Transporte/ficheros/Estructura_DS_AforosPermanentes.pdf). Para graficar se asigna hora 00 del accidente a hora de aforo 24 y se muestra como 00:00; esta convención de cierre del día queda documentada.
+
+Las matrices actuales dividen accidentes enlazados a estación a ≤100 m entre pasos de la misma hora y día/tipo de día, por 100.000. El indicador está limitado a 2019–2025 y a zonas próximas a las estaciones; no representa riesgo de la ciudad ni exposición por clase vehicular. Solo responde al filtro de años. Los cortes de la leyenda del mapa se recalculan con los recuentos de tramos que cumplen los filtros vigentes mediante partición 1D-k-means; dejan de ser estables entre selecciones.
+
+### Actualización de interfaz (2026-12-12)
+
+La unidad visible de las matrices horarias cambió a porcentaje descriptivo: accidentes próximos a estación divididos por pasos detectados para la misma hora y grupo temporal, multiplicado por 100. Esto no es el porcentaje de vehículos accidentados ni una probabilidad individual; los sensores cuentan pasos, no vehículos únicos, y el accidente puede implicar varios vehículos. El numerador cubre accidentes a ≤100 m de estaciones; el selector se limita al solape con 2019–2025 y los demás filtros no se aplican. El mapa añade marcadores de las estaciones con cobertura válida y la leyenda permite aislar una clase con un clic. El selector de años muestra etiquetas horizontales pequeñas bajo la barra.
+
+### Revisión de paneles y mapa (2026-12-12)
+
+Se retiran los marcadores de estaciones. El hover de las vías muestra el campo OSM `nombre_via` del tramo vinculado por proximidad al accidente; cuando no existe nombre, se indica como no disponible. El nombre describe el tramo geográfico asociado y puede no coincidir con una dirección textual del parte. Se elimina la matriz de tipo de día y la matriz día × hora ocupa el lugar del resumen de categorías, mostrando también el total de accidentes próximos y pasos considerados en el periodo de años solapado. Los indicadores de tipo de accidente y vehículo más frecuentes se trasladan bajo el contador principal y usan los filtros activos en el rango seleccionado 2019–2026. El conteo vehicular es de accidentes con alguna persona registrada en la categoría, no un número de vehículos únicos.
+
+La capa de estaciones pasa a ser optativa, desactivada al cargar el mapa. El control muestra ubicaciones y círculos de radio 100 m cuando se activa. Ese radio solo visualiza el umbral analítico empleado para asignar el accidente a su estación más próxima; no representa el alcance físico del sensor. El código fija `ASSIGNMENT_RADIUS_M = 100.0`; no se ha documentado una validación empírica de ese valor y la sensibilidad a otros radios queda pendiente.

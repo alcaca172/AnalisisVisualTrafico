@@ -28,7 +28,10 @@ h2 { font-size: 19px; margin: 0 0 5px; }
 .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: end; padding: 20px; margin-bottom: 16px; }
 .filter-label { display: block; color: #475569; font-size: 12px; font-weight: 700; margin-bottom: 9px; }
 .filter-control { min-width: 0; }
-.year-slider { margin: 20px 8px 12px; }
+.filter-metrics { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; border-top: 1px solid var(--line); padding: 12px 2px 0; color: var(--muted); font-size: 13px; }
+.filter-metric { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; min-width: 0; }
+.filter-metric strong { color: var(--ink); font-family: 'Manrope', 'Segoe UI', sans-serif; font-size: 14px; text-align: right; }
+.year-slider { height: 32px; margin: 4px 10px 0; }
 .Select-control, .Select-menu-outer, .Select-value-label, .Select-placeholder { font-size: 13px; }
 .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
 .kpi { padding: 18px 20px; }
@@ -36,6 +39,9 @@ h2 { font-size: 19px; margin: 0 0 5px; }
 .kpi-label { color: var(--muted); font-size: 12px; margin-top: 3px; }
 .main-grid { margin-bottom: 16px; }
 .chart-card { padding: 20px 20px 8px; min-width: 0; }
+.map-card-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 5px; }
+.map-layer-toggle label { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #fecaca; border-radius: 999px; background: #fef2f2; color: #991b1b; font-size: 12px; font-weight: 700; cursor: pointer; }
+.map-layer-toggle input { accent-color: #dc2626; }
 .assistant-section { margin: 0 0 18px; }
 .assistant-card { padding: 22px; }
 .assistant-question { width: 100%; min-height: 100px; resize: vertical; border: 1px solid var(--line); border-radius: 9px; padding: 12px; color: var(--ink); font: inherit; line-height: 1.5; }
@@ -52,24 +58,29 @@ h2 { font-size: 19px; margin: 0 0 5px; }
 .chart-subtitle { color: var(--muted); font-size: 12px; margin: 0 0 10px; line-height: 1.45; }
 .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
 .single-column { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px; }
+.profile-summary-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.profile-tile { padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: #f8fafc; }
+.profile-label { color: var(--muted); font-size: 11px; font-weight: 700; }
+.profile-category { color: var(--ink); font-size: 19px; font-weight: 800; margin-top: 3px; }
+.profile-count { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.profile-footnote { color: var(--muted); font-size: 11px; line-height: 1.45; padding: 2px 3px; }
 .footer-note { color: var(--muted); font-size: 11px; line-height: 1.55; padding: 8px 2px 0; }
 @media (max-width: 1050px) { .filters { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 720px) {
   .page { padding: 18px 14px; }
   .hero { display: block; }
   .header-tag { display: inline-block; margin-top: 14px; }
-  .filters, .two-column, .single-column, .kpi-grid { grid-template-columns: 1fr; }
+  .map-card-header { align-items: flex-start; flex-direction: column; }
+  .filters, .two-column, .single-column, .kpi-grid, .filter-metrics { grid-template-columns: 1fr; }
   .filters { gap: 14px; }
   .assistant-controls { align-items: stretch; flex-direction: column; }
   .assistant-top-k { width: 100%; }
 }
-.year-slider { margin: 20px 10px 62px; }
-.year-slider .rc-slider-mark { top: 28px; }
+.year-slider { height: 32px; margin: 4px 10px 0; }
+.year-slider .rc-slider-mark { top: 18px; }
 .year-slider .rc-slider-mark-text {
-  transform: rotate(-90deg);
-  transform-origin: center top;
   white-space: nowrap;
-  margin-top: 30px;
+  margin-top: 5px;
   font-size: 9px;
 }
 .vehicle-chart-scroll { height: 290px; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }

@@ -151,6 +151,14 @@
         "data\\fuentes_externas\\aforos_permanentes\\ubicacion-estacion-permanenentes-y-sentido-calles.csv": "591d9f113e6ff929ddc0898a7a4fb0134073113afdaf2655e7a357589d9f8a73",
         "data\\fuentes_externas\\aforos_permanentes\\ubicacion-estacion-permanentes.csv": "bfddf4173564d751af987f52c274d78c37d7100e5f367eabb3d481039d380103"
       }
+    },
+    "aforos_exposicion_horaria": {
+      "periodo": [
+        "2019-01-01",
+        "2025-12-31"
+      ],
+      "granularidad": "Año, tipo de día, día de semana ISO y hora de aforo (1–24).",
+      "nota": "Solo estación-fecha con las 12 medidas horarias completas en todos los sentidos publicados."
     }
   },
   "salidas": {
@@ -271,7 +279,8 @@
       "archivo": "accidentes_tramos_osm.csv"
     },
     "aforos_estacion_dia": 168799,
-    "accidentes_estacion_100m": 3593
+    "accidentes_estacion_100m": 3593,
+    "aforos_exposicion_horaria": 2112
   },
   "relacion": "accidentes.accidente_id 1:N personas.accidente_id; paneles.panel_id 1:N fases_paneles.panel_id; calendario.fecha se une a accidentes.fecha",
   "nota": "Los CSV de origen no se modifican. accidente_id es un SHA-256 determinista del esquema, año y expediente para relacionar las tablas derivadas; no anonimiza los datos y cambia si cambia alguna clave fuente.",

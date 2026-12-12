@@ -1,6 +1,7 @@
 ﻿# Entornos virtuales y caché de Python
 .venv/
 venv/
+.cache/
 __pycache__/
 *.py[cod]
 *.class

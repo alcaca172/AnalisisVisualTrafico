@@ -41,6 +41,7 @@ CSV_TABLES = {
     "calendario": DATA / "calendario.csv",
     "imd_tramos": DATA / "imd_tramos.csv",
     "aforos_estacion_dia": DATA / "aforos_estacion_dia.csv",
+    "aforos_exposicion_horaria": DATA / "aforos_exposicion_horaria.csv",
     "accidentes_estacion_100m": DATA / "accidentes_estacion_100m.csv",
     "tramos_zbe": DATA / "tramos_zbe.csv",
     "restricciones_zbe": DATA / "restricciones_zbe.csv",
@@ -130,9 +131,17 @@ def normalizar_capitalizacion_figura(fig):
     return fig
 
 def options_for(column: str, table: str = "accidentes") -> list[dict]:
+    if table == "accidentes":
+        source = "accidentes"
+        temporal = " AND EXTRACT(YEAR FROM TRY_CAST(fecha AS DATE)) BETWEEN 2019 AND 2026"
+    elif table == "personas":
+        source = "personas p"
+        temporal = " AND EXISTS (SELECT 1 FROM accidentes a WHERE a.accidente_id=p.accidente_id AND EXTRACT(YEAR FROM TRY_CAST(a.fecha AS DATE)) BETWEEN 2019 AND 2026)"
+    else:
+        source, temporal = table, ""
     result = query_df(
-        f"SELECT DISTINCT {column} AS value FROM {table} "
-        f"WHERE {column} IS NOT NULL AND CAST({column} AS VARCHAR) <> '' ORDER BY value"
+        f"SELECT DISTINCT {column} AS value FROM {source} "
+        f"WHERE {column} IS NOT NULL AND CAST({column} AS VARCHAR) <> ''{temporal} ORDER BY value"
     )
     return [{"label": _cap_primera(str(value)), "value": str(value)} for value in result["value"].tolist()]
 
@@ -194,55 +203,164 @@ def utm30_to_lonlat(easting: np.ndarray, northing: np.ndarray) -> tuple[np.ndarr
 @lru_cache(maxsize=1)
 def load_road_geometry():
     geometry = np.load(ROAD_GEOMETRY_PATH)
-    roads = pd.read_csv(ROAD_META_PATH, usecols=["tramo_id"])
+    roads = pd.read_csv(ROAD_META_PATH, usecols=["tramo_id", "nombre_via"])
     if len(roads) != len(geometry["offsets"]) - 1:
         raise RuntimeError("La caché de geometrías viales y los metadatos no coinciden.")
-    return geometry["coords"], geometry["offsets"], roads["tramo_id"].astype(str).to_numpy()
+    return geometry["coords"], geometry["offsets"], roads["tramo_id"].astype(str).to_numpy(), roads["nombre_via"].fillna("Nombre no disponible").astype(str).to_numpy()
 
 
-def figure_road_heatmap(counts: pd.DataFrame) -> go.Figure:
-    """Dibuja los tramos OSM con accidentes, coloreados por volumen filtrado."""
-    coords, offsets, tramo_ids = load_road_geometry()
+def _cluster_partitions(values, max_k: int):
+    raw = np.asarray(values, dtype=np.int64)
+    raw = raw[raw > 0]
+    if not raw.size:
+        return {}, np.array([], dtype=int), np.array([], dtype=int)
+    unique, weights = np.unique(raw, return_counts=True)
+    n_groups = min(max_k, len(unique))
+    prefix_w = np.concatenate(([0.0], np.cumsum(weights, dtype=float)))
+    prefix_x = np.concatenate(([0.0], np.cumsum(unique * weights, dtype=float)))
+    prefix_x2 = np.concatenate(([0.0], np.cumsum(unique.astype(float) ** 2 * weights, dtype=float)))
+
+    def sse(left: int, right: int) -> float:
+        w = prefix_w[right + 1] - prefix_w[left]
+        x = prefix_x[right + 1] - prefix_x[left]
+        x2 = prefix_x2[right + 1] - prefix_x2[left]
+        return max(0.0, x2 - x * x / w)
+
+    dp = np.full((n_groups + 1, len(unique) + 1), np.inf)
+    parent = np.full((n_groups + 1, len(unique) + 1), -1, dtype=int)
+    dp[0, 0] = 0.0
+    for groups in range(1, n_groups + 1):
+        for stop in range(groups, len(unique) + 1):
+            for cut in range(groups - 1, stop):
+                candidate = dp[groups - 1, cut] + sse(cut, stop - 1)
+                if candidate < dp[groups, stop]:
+                    dp[groups, stop] = candidate
+                    parent[groups, stop] = cut
+    partitions = {}
+    for k in range(1, n_groups + 1):
+        ranges = []
+        stop = len(unique)
+        for groups in range(k, 0, -1):
+            cut = int(parent[groups, stop])
+            ranges.append((int(unique[cut]), int(unique[stop - 1])))
+            stop = cut
+        partitions[k] = list(reversed(ranges))
+    return partitions, unique, weights
+
+
+def cluster_count_ranges(values, k: int = 5) -> list[tuple[int, int]]:
+    """Particiona los recuentos positivos en k grupos óptimos de k-means 1D ponderado."""
+    partitions, _, _ = _cluster_partitions(values, k)
+    return partitions[max(partitions)] if partitions else []
+
+
+def optimal_cluster_count(values, max_k: int = 8) -> int:
+    """Elige K maximizando silhouette ponderado sobre log1p(recuento), en particiones 1D contiguas."""
+    partitions, unique, weights = _cluster_partitions(values, max_k)
+    if len(unique) == 0:
+        return 0
+    if len(unique) < 3:
+        return len(unique)
+    transformed = np.log1p(unique.astype(float))
+    best_k, best_score = 1, -1.0
+    best_ranges = partitions.get(1, [])
+    for k, ranges in partitions.items():
+        if k == 1:
+            continue
+        labels = np.zeros(len(unique), dtype=int)
+        for label, (low, high) in enumerate(ranges):
+            labels[(unique >= low) & (unique <= high)] = label
+        score_sum = 0.0
+        weight_sum = 0.0
+        for i, value in enumerate(transformed):
+            own = labels[i]
+            own_mask = labels == own
+            own_weight = int(weights[own_mask].sum())
+            if own_weight <= 1:
+                within = 0.0
+            else:
+                within = float(np.sum(weights[own_mask] * np.abs(transformed[own_mask] - value)) / (own_weight - 1))
+            between = min(
+                float(np.sum(weights[labels == other] * np.abs(transformed[labels == other] - value)) / weights[labels == other].sum())
+                for other in range(k) if other != own
+            )
+            silhouette = (between - within) / max(within, between) if max(within, between) > 0 else 0.0
+            score_sum += silhouette * int(weights[i])
+            weight_sum += int(weights[i])
+        score = score_sum / weight_sum if weight_sum else -1.0
+        if score > best_score:
+            best_k, best_score, best_ranges = k, score, ranges
+    return best_k if best_score > 0 else 1
+
+
+def figure_road_heatmap(counts: pd.DataFrame, show_station_zones: bool = False) -> go.Figure:
+    """Dibuja tramos OSM con K-means 1D y K elegido por silhouette ponderado."""
+    coords, offsets, tramo_ids, street_names = load_road_geometry()
     lookup = dict(zip(counts["tramo_id"].astype(str), counts["accidentes"].astype(int)))
     values = np.fromiter((lookup.get(value, 0) for value in tramo_ids), dtype=np.int32, count=len(tramo_ids))
     fig = go.Figure()
-    bins = [
-        (1, 1, "#bfdbfe", 2.2),
-        (2, 5, "#60a5fa", 2.6),
-        (6, 20, "#2563eb", 3.2),
-        (21, 35, "#1e40af", 3.6),
-        (36, np.inf, "#020617", 4.2),
-    ]
-    for low, high, color, width in bins:
+    optimal_k = optimal_cluster_count(values)
+    ranges = cluster_count_ranges(values, optimal_k)
+    palette = ["#dbeafe", "#bfdbfe", "#93c5fd", "#60a5fa", "#3b82f6", "#2563eb", "#1d4ed8", "#172554"]
+    widths = np.linspace(2.2, 4.2, len(ranges)).tolist()
+    for index, (low, high) in enumerate(ranges):
         indices = np.flatnonzero((values >= low) & (values <= high))
-        if not len(indices):
-            continue
         pieces, hover = [], []
         for idx in indices:
             line = coords[offsets[idx]:offsets[idx + 1]]
             pieces.append(np.vstack([line, [[np.nan, np.nan]]]))
-            hover.extend([int(values[idx])] * (len(line) + 1))
-        xy = np.concatenate(pieces)
-        lon, lat = utm30_to_lonlat(xy[:, 0], xy[:, 1])
-        label = f"{low} accidente" if high == 1 else (f">{int(high)} accidentes" if np.isfinite(high) else f">={low} accidentes")
-        if low == 2:
-            label = "2-5 accidentes"
-        elif low == 6:
-            label = "6-20 accidentes"
-        elif low == 21:
-            label = "21-35 accidentes"
-        elif low == 36:
-            label = ">35 accidentes"
+            street = street_names[idx].strip() or "Nombre no disponible"
+            hover.extend([[street, int(values[idx])] for _ in range(len(line) + 1)])
+        if pieces:
+            xy = np.concatenate(pieces)
+            lon, lat = utm30_to_lonlat(xy[:, 0], xy[:, 1])
+        else:
+            lon, lat, hover = [], [], []
+        unit = "accidente" if high == 1 else "accidentes"
+        label = f"{low} {unit}" if low == high else f"{low}–{high} accidentes"
         fig.add_trace(go.Scattermap(
-            lon=lon, lat=lat, mode="lines", name=label,
-            line={"color": color, "width": width}, customdata=hover,
-            hovertemplate="Tramo vial<br>%{customdata} accidentes registrados<extra></extra>",
+            lon=lon, lat=lat, mode="lines", name=label, showlegend=True,
+            line={"color": palette[index], "width": widths[index]}, customdata=hover,
+            hovertemplate="Calle: %{customdata[0]}<br>%{customdata[1]} accidentes registrados<extra></extra>",
         ))
-    if not fig.data:
+    if show_station_zones:
+        stations = query_df(
+            "SELECT estacion_id, AVG(TRY_CAST(latitud AS DOUBLE)) AS latitud, "
+            "AVG(TRY_CAST(longitud AS DOUBLE)) AS longitud "
+            "FROM aforos_estacion_dia "
+            "WHERE TRY_CAST(completo_12h_por_sentido AS BOOLEAN) IS TRUE "
+            "AND EXTRACT(YEAR FROM TRY_CAST(fecha AS DATE)) BETWEEN 2019 AND 2025 "
+            "AND TRY_CAST(latitud AS DOUBLE) IS NOT NULL AND TRY_CAST(longitud AS DOUBLE) IS NOT NULL "
+            "GROUP BY estacion_id ORDER BY estacion_id"
+        )
+        if not stations.empty:
+            ring_lat, ring_lon = [], []
+            bearings = np.linspace(0, 2 * np.pi, 49)
+            for station in stations.itertuples(index=False):
+                lat0, lon0 = float(station.latitud), float(station.longitud)
+                latitudes = lat0 + (100.0 / 111_320.0) * np.cos(bearings)
+                longitudes = lon0 + (100.0 / (111_320.0 * np.cos(np.radians(lat0)))) * np.sin(bearings)
+                ring_lat.extend(latitudes.tolist() + [None])
+                ring_lon.extend(longitudes.tolist() + [None])
+            fig.add_trace(go.Scattermap(
+                lon=ring_lon, lat=ring_lat, mode="lines", fill="toself",
+                fillcolor="rgba(220, 38, 38, 0.10)",
+                line={"color": "rgba(220, 38, 38, 0.65)", "width": 1.4},
+                name="Radio analítico de 100 m", showlegend=False, hoverinfo="skip",
+            ))
+            fig.add_trace(go.Scattermap(
+                lon=stations["longitud"], lat=stations["latitud"], mode="markers",
+                name="Estaciones de aforo", showlegend=False,
+                marker={"size": 9, "color": "#dc2626", "opacity": 0.98},
+                customdata=stations["estacion_id"],
+                hovertemplate="Estación de aforo %{customdata}<br>Área de análisis: radio 100 m<extra></extra>",
+            ))
+    if not np.any(values > 0):
         fig.add_annotation(text="No hay tramos con accidentes en los filtros elegidos.", showarrow=False)
     fig.update_layout(
         map={"style": "open-street-map", "center": {"lat": 40.4168, "lon": -3.7038}, "zoom": 10},
-        height=590, margin={"l": 0, "r": 0, "t": 5, "b": 0}, legend={"orientation": "h", "y": 1.02},
+        height=590, margin={"l": 0, "r": 0, "t": 5, "b": 0},
+        legend={"orientation": "h", "y": 1.02, "title": {"text": f"K óptimo: {optimal_k}"}, "itemclick": "toggleothers", "itemdoubleclick": "toggle"},
         uirevision="madrid-road-heat",
     )
     return fig
@@ -267,16 +385,15 @@ def highlight_max_bar(fig: go.Figure, values, base_color: str, hovertemplate: st
 
 ensure_database()
 
-YEARS = query_df(
-    "SELECT MIN(EXTRACT(YEAR FROM TRY_CAST(fecha AS DATE))) AS min_year, "
-    "MAX(EXTRACT(YEAR FROM TRY_CAST(fecha AS DATE))) AS max_year FROM accidentes"
-).iloc[0]
-YEAR_MIN, YEAR_MAX = int(YEARS.min_year), int(YEARS.max_year)
+# This dashboard intentionally focuses on years with coordinate and traffic coverage.
+YEAR_MIN, YEAR_MAX = 2019, 2026
+ANNUAL_MIN, ANNUAL_MAX = 2010, 2025
 ACCIDENT_COORD_EXTENT = query_df(
     "SELECT MIN(TRY_CAST(a.coordenada_x_utm AS DOUBLE)) min_x, MAX(TRY_CAST(a.coordenada_x_utm AS DOUBLE)) max_x, "
     "MIN(TRY_CAST(a.coordenada_y_utm AS DOUBLE)) min_y, MAX(TRY_CAST(a.coordenada_y_utm AS DOUBLE)) max_y "
     "FROM accidentes a JOIN accidente_tramo m USING (accidente_id) "
     "WHERE a.esquema = 'desde_2019' "
+    "AND EXTRACT(YEAR FROM TRY_CAST(a.fecha AS DATE)) BETWEEN 2019 AND 2026 "
     "AND TRY_CAST(a.coordenada_x_utm AS DOUBLE) BETWEEN 350000 AND 550000 "
     "AND TRY_CAST(a.coordenada_y_utm AS DOUBLE) BETWEEN 4400000 AND 4550000"
 ).iloc[0]
@@ -318,14 +435,10 @@ municipal_layout = html.Div([
         ]),
         html.Div("VISTA MUNICIPAL · EXPLORATORIA", className="header-tag"),
     ], className="hero"),
-    html.Div([
-        html.Strong("Cómo leer estos datos: "),
-        "son recuentos de accidentes registrados, no tasas de riesgo. La serie cambia de estructura en 2019; el mapa solo tiene coordenadas desde 2019 y llega hasta agosto de 2026.",
-    ], className="notice"),
     html.Section([
         filter_control("Años", dcc.RangeSlider(
-            id="years", min=YEAR_MIN, max=YEAR_MAX, step=1, value=[max(2019, YEAR_MIN), YEAR_MAX],
-            marks={y: {"label": str(y), "style": {"transform": "rotate(-90deg)", "transformOrigin": "center top", "whiteSpace": "nowrap"}} for y in range(YEAR_MIN, YEAR_MAX + 1)}, allowCross=False,
+            id="years", min=YEAR_MIN, max=YEAR_MAX, step=1, value=[YEAR_MIN, YEAR_MAX],
+            marks={y: {"label": str(y), "style": {"fontSize": "9px", "whiteSpace": "nowrap"}} for y in range(YEAR_MIN, YEAR_MAX + 1)}, allowCross=False,
             tooltip={"placement": "bottom", "always_visible": False}, className="year-slider",
         )),
         filter_control("Distrito", dcc.Dropdown(id="districts", options=DISTRICT_OPTIONS, multi=True, placeholder="Todos los distritos")),
@@ -333,34 +446,36 @@ municipal_layout = html.Div([
         filter_control("Tipo de vehículo implicado", dcc.Dropdown(id="vehicles", options=VEHICLE_OPTIONS, multi=True, placeholder="Todos los vehículos")),
         filter_control("Tipo de día", dcc.Dropdown(id="day-types", options=DAY_TYPE_OPTIONS, multi=True, placeholder="Todos los días clasificados")),
         filter_control("Estado meteorológico · desde 2019", dcc.Dropdown(id="weather", options=WEATHER_OPTIONS, multi=True, placeholder="Todos los estados disponibles")),
+        html.Div([
+            html.Div([html.Span("Accidentes registrados en la selección"), html.Strong(id="filtered-accident-count", children="—")], className="filter-metric"),
+            html.Div([html.Span("Tipo de accidente más frecuente"), html.Strong(id="filtered-top-type", children="—")], className="filter-metric"),
+            html.Div([html.Span("Vehículo más implicado"), html.Strong(id="filtered-top-vehicle", children="—")], className="filter-metric"),
+        ], className="filter-metrics"),
     ], className="filters card"),
-    html.Div(id="kpis", className="kpi-grid"),
     html.Section([
         html.Div([
-                    html.Div([
-                        html.H2("Concentración de accidentes en la red vial"),
-                        html.P(
-                            "Los tramos de calzada se colorean por accidentes registrados asociados al tramo. Tonos azules más intensos indican más registros; solo hay coordenadas utilizables desde 2019.",
-                            className="chart-subtitle",
-                        ),
-                    ]),
-                    dcc.Graph(id="map", config={"displaylogo": False, "scrollZoom": True}),
-                ], className="card chart-card map-card"),
+            html.Div([
+                html.H2("Concentración de accidentes en la red vial"),
+                dcc.Checklist(
+                    id="show-station-zones",
+                    options=[{"label": "Ver estaciones y zonas de análisis (100 m)", "value": "visible"}],
+                    value=[], className="map-layer-toggle",
+                ),
+            ], className="map-card-header"),
+            html.P(
+                "La leyenda agrupa los recuentos por tramo con k-means 1D; el número óptimo de clases y sus límites se recalculan con los filtros actuales. Haz clic en una clase para aislarla. El nombre de calle corresponde al tramo más cercano. El radio de 100 m es una regla de análisis, no el alcance físico del sensor.",
+                className="chart-subtitle",
+            ),
+            dcc.Graph(id="map", config={"displaylogo": False, "scrollZoom": True}),
+        ], className="card chart-card map-card"),
     ], className="main-grid"),
     html.Section([
-        html.Div([html.H2("Evolución anual"), html.P("Un expediente agrupado cuenta como un accidente. El formato cambia en 2019; compara ambos periodos con cautela. 2026 está incompleto.", className="chart-subtitle"), dcc.Graph(id="annual")], className="card chart-card"),
-        html.Div([html.H2("Accidentes por tipo"), html.P("Recuento por expediente; las etiquetas y el cursor muestran los valores.", className="chart-subtitle"), dcc.Graph(id="types")], className="card chart-card"),
-    ], className="two-column"),
-    html.Section([
-        html.Div([html.H2("Vehículos implicados"), html.P("Accidentes distintos con al menos un registro de cada tipo; las categorías pueden solaparse. Activa Turismo para incluirlo en la escala.", className="chart-subtitle"), dcc.Checklist(id="vehicle-inclusion", options=[{"label": "Incluir Turismo", "value": "mostrar"}], value=["mostrar"], className="vehicle-toggle"), html.Div(dcc.Graph(id="vehicle-chart"), className="vehicle-chart-scroll")], className="card chart-card"),
-        html.Div([html.H2("Accidentes medios por día en toda Madrid"), html.P("Media de accidentes por día clasificado, incluidos los días sin accidentes. No está ajustada por tráfico; la gráfica siguiente ofrece una tasa local solo cerca de estaciones monitorizadas.", className="chart-subtitle"), dcc.Graph(id="calendar-chart")], className="card chart-card"),
-    ], className="two-column"),
-    html.Section([
-        html.Div([html.H2("Accidentes próximos a estaciones según el tráfico contado"), html.P("Accidentes a ≤100 m de la estación más cercana por cada 100.000 pasos detectados. Solo incluye años con coordenadas y aforos coincidentes (2019–2025); el filtro de años se aplica, los otros filtros no. Describe únicamente las ubicaciones monitorizadas, no el riesgo de toda Madrid.", className="chart-subtitle"), dcc.Graph(id="traffic-exposure-chart")], className="card chart-card"),
-    ], className="single-column"),
-    html.Section([
-        html.Div([html.H2("Estado meteorológico registrado"), html.P("El campo está disponible desde 2019; categorías observadas, sin interpretación causal.", className="chart-subtitle"), dcc.Graph(id="weather-chart")], className="card chart-card"),
-        html.Div([html.H2("Día de la semana y hora"), html.P("La hora es la franja registrada; el resultado cuenta accidentes, no exposición horaria.", className="chart-subtitle"), dcc.Graph(id="hourly-chart")], className="card chart-card"),
+        html.Div([html.H2("Evolución anual"), html.P("Serie total fija 2010–2025; no cambia con los filtros. Un expediente cuenta como un accidente.", className="chart-subtitle"), dcc.Graph(id="annual")], className="card chart-card"),
+        html.Div([
+            html.H2("Accidentes por día de semana y hora · cerca de estaciones"),
+            html.P(id="hourly-summary", className="chart-subtitle"),
+            dcc.Graph(id="hourly-chart", style={"height": "560px"}),
+        ], className="card chart-card"),
     ], className="two-column"),
     html.Section([
         html.Div([
@@ -446,7 +561,7 @@ route_layout = html.Div([
     ], className="hero"),
     html.Div([
         html.Strong("Uso exploratorio: "),
-        "los registros no miden riesgo por vehículo ni prueban que una ruta sea más segura. No hay IMD enlazada a la red vial, datos de tráfico actual ni cierres; la duración es aproximada y no sustituye un navegador.",
+        "los registros no miden riesgo por vehículo ni prueban que una ruta sea más segura. No hay aforos enlazados a cada tramo de ruta, datos de tráfico actual ni cierres; la duración es aproximada y no sustituye un navegador.",
     ], className="notice"),
     html.Div([
         html.H2("Selecciona los puntos en el mapa"),
@@ -471,13 +586,13 @@ route_layout = html.Div([
     html.Section([
         html.Div([
             html.H2("Puntos de la ruta"),
-            html.P("Elige origen y destino haciendo clic en el mapa. Las coordenadas aparecen aquí y se ajustan al nodo vial más cercano (hasta 300 m).", className="chart-subtitle"),
+            html.P("Elige origen y destino haciendo clic en el mapa. El motor de rutas los ajusta a la red vial disponible; la red local admite hasta 300 m de ajuste.", className="chart-subtitle"),
             html.Div([
                 filter_control("Origen · longitud", dcc.Input(id="route-origin-lon", type="number", value=None, step=0.0001, readOnly=True)),
                 filter_control("Origen · latitud", dcc.Input(id="route-origin-lat", type="number", value=None, step=0.0001, readOnly=True)),
                 filter_control("Destino · longitud", dcc.Input(id="route-destination-lon", type="number", value=None, step=0.0001, readOnly=True)),
                 filter_control("Destino · latitud", dcc.Input(id="route-destination-lat", type="number", value=None, step=0.0001, readOnly=True)),
-                filter_control("Fecha", dcc.DatePickerSingle(id="route-date", date=date.today().isoformat(), min_date_allowed="2013-01-01", max_date_allowed="2027-12-31", display_format="DD/MM/YYYY")),
+                filter_control("Fecha", dcc.DatePickerSingle(id="route-date", date="2025-12-31", min_date_allowed="2019-01-01", max_date_allowed="2025-12-31", display_format="DD/MM/YYYY")),
                 filter_control("Hora", dcc.Dropdown(id="route-hour", options=route_day_options, value=8, clearable=False)),
                 filter_control("Clima observado", dcc.Dropdown(id="route-weather", options=route_weather_options, value="", clearable=False)),
             ], className="route-controls"),
@@ -508,13 +623,12 @@ app.layout = dcc.Tabs(
 
 
 @app.callback(
-    Output("kpis", "children"),
+    Output("filtered-accident-count", "children"),
+    Output("filtered-top-type", "children"),
+    Output("filtered-top-vehicle", "children"),
     Output("map", "figure"),
     Output("annual", "figure"),
-    Output("types", "figure"),
-    Output("vehicle-chart", "figure"),
-    Output("calendar-chart", "figure"),
-    Output("weather-chart", "figure"),
+    Output("hourly-summary", "children"),
     Output("hourly-chart", "figure"),
     Input("years", "value"),
     Input("districts", "value"),
@@ -522,183 +636,159 @@ app.layout = dcc.Tabs(
     Input("vehicles", "value"),
     Input("day-types", "value"),
     Input("weather", "value"),
-    Input("vehicle-inclusion", "value"),
+    Input("show-station-zones", "value"),
 )
-def update_dashboard(years, districts, accident_types, vehicles, day_types, weather, vehicle_inclusion):
+def update_dashboard(years, districts, accident_types, vehicles, day_types, weather, show_station_zones=None):
+    years = years or [YEAR_MIN, YEAR_MAX]
     where, params = make_filter(years, districts, accident_types, vehicles, day_types, weather)
     base = f"FROM accidentes a WHERE {where}"
     summary = query_df(
-        "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE TRY_CAST(coordenada_x_utm AS DOUBLE) IS NOT NULL AND TRY_CAST(coordenada_y_utm AS DOUBLE) IS NOT NULL) AS mapped " + base,
+        "SELECT COUNT(DISTINCT a.accidente_id) AS total " + base,
         params,
     ).iloc[0]
-    percent_mapped = (100 * summary.mapped / summary.total) if summary.total else 0
-    kpis = [
-        html.Div([html.Div(f"{int(summary.total):,}", className="kpi-value"), html.Div("accidentes registrados", className="kpi-label")], className="card kpi"),
-        html.Div([html.Div(f"{percent_mapped:.1f}%", className="kpi-value"), html.Div("con coordenadas en el filtro", className="kpi-label")], className="card kpi"),
-        html.Div([html.Div(f"{years[0]}–{years[1]}", className="kpi-value"), html.Div("periodo seleccionado", className="kpi-label")], className="card kpi"),
-    ]
+    filtered_accident_count = f"{int(summary.total):,}"
+
+    filtered_type = query_df(
+        "SELECT COALESCE(NULLIF(TRIM(a.tipo_accidente),''),'Sin dato') AS categoria, "
+        "COUNT(DISTINCT a.accidente_id) AS n " + base +
+        " GROUP BY categoria ORDER BY n DESC, categoria LIMIT 1",
+        params,
+    )
+    filtered_vehicle = query_df(
+        "SELECT COALESCE(NULLIF(TRIM(p.tipo_vehiculo),''),'Sin dato') AS categoria, "
+        "COUNT(DISTINCT a.accidente_id) AS n FROM accidentes a JOIN personas p USING(accidente_id) "
+        "WHERE " + where + " GROUP BY categoria ORDER BY n DESC, categoria LIMIT 1",
+        params,
+    )
+
+    def format_top(data: pd.DataFrame) -> str:
+        if data.empty:
+            return "Sin resultados"
+        row = data.iloc[0]
+        return f"{_cap_primera(str(row.categoria))} · {int(row.n):,} accidentes"
+
+    filtered_top_type = format_top(filtered_type)
+    filtered_top_vehicle = format_top(filtered_vehicle)
 
     road_counts = query_df(
         "SELECT m.tramo_id, COUNT(DISTINCT a.accidente_id) AS accidentes "
         "FROM accidentes a JOIN accidente_tramo m USING (accidente_id) WHERE " + where + " GROUP BY m.tramo_id",
         params,
     )
-    map_figure = figure_road_heatmap(road_counts)
+    map_figure = figure_road_heatmap(road_counts, show_station_zones="visible" in (show_station_zones or []))
 
-    annual = query_df(
-        "SELECT EXTRACT(YEAR FROM TRY_CAST(a.fecha AS DATE))::INT AS anio, COUNT(*) AS accidentes "
-        + base + " GROUP BY anio ORDER BY anio", params,
+    # La serie anual es el contexto fijo completo y no se altera con los filtros.
+    annual_observed = query_df(
+        "SELECT EXTRACT(YEAR FROM TRY_CAST(a.fecha AS DATE))::INT AS anio, COUNT(DISTINCT a.accidente_id) AS accidentes "
+        "FROM accidentes a WHERE EXTRACT(YEAR FROM TRY_CAST(a.fecha AS DATE)) BETWEEN ? AND ? "
+        "GROUP BY anio ORDER BY anio", [ANNUAL_MIN, ANNUAL_MAX],
     )
-    annual_fig = px.bar(annual, x="anio", y="accidentes", color_discrete_sequence=[COLORS["blue"]])
-    annual_fig.update_layout(xaxis_title="Año", yaxis_title="Accidentes agrupados", margin={"l": 10, "r": 10, "t": 10, "b": 20})
-    highlight_max_bar(annual_fig, annual["accidentes"], COLORS["blue"], "Año %{x}<br>Accidentes agrupados: %{y:,}<extra></extra>")
-
-    types = query_df(
-        "SELECT COALESCE(a.tipo_accidente, 'Sin dato') AS tipo, COUNT(*) AS accidentes "
-        + base + " GROUP BY tipo ORDER BY accidentes DESC", params,
-    )
-    types["tipo"] = types["tipo"].map(_cap_primera)
-    types_fig = px.bar(
-        types.sort_values("accidentes"),
-        x="accidentes",
-        y="tipo",
-        orientation="h",
-        color_discrete_sequence=[COLORS["orange"]],
-    )
-    types_fig.update_layout(xaxis_title="Accidentes", yaxis_title="", margin={"l": 10, "r": 10, "t": 10, "b": 20})
-    highlight_max_bar(types_fig, types.sort_values("accidentes")["accidentes"], COLORS["orange"], "Tipo: %{y}<br>Accidentes: %{x:,}<extra></extra>")
-
-    vehicles_data = query_df(
-        "SELECT COALESCE(p.tipo_vehiculo, 'Sin dato') AS vehiculo, COUNT(DISTINCT p.accidente_id) AS accidentes "
-        "FROM personas p JOIN (SELECT a.accidente_id " + base + ") f USING (accidente_id) "
-        "GROUP BY vehiculo ORDER BY accidentes DESC", params,
-    )
-    if "mostrar" not in (vehicle_inclusion or []):
-        vehicles_data = vehicles_data.loc[vehicles_data.vehiculo.str.casefold().ne("turismo")]
-    vehicles_data = vehicles_data.sort_values("accidentes")
-    vehicles_fig = px.bar(vehicles_data, x="accidentes", y="vehiculo", orientation="h", color_discrete_sequence=[COLORS["cyan"]])
-    vehicles_fig.update_layout(xaxis_title="Accidentes con este tipo de vehículo", yaxis_title="", height=max(340, 26 * len(vehicles_data) + 90), margin={"l": 10, "r": 35, "t": 10, "b": 20})
-    highlight_max_bar(vehicles_fig, vehicles_data["accidentes"], COLORS["cyan"], "Vehículo: %{y}<br>Accidentes distintos: %{x:,}<extra></extra>")
-
-    calendar_where, calendar_params = make_filter(years, districts, accident_types, vehicles, day_types, weather)
-    calendar_extra = ""
-    calendar_extra_params: list = []
-    if day_types:
-        calendar_extra = " AND c.tipo_dia IN (" + ", ".join("?" for _ in day_types) + ")"
-        calendar_extra_params = day_types
-    calendar_sql = (
-        "WITH filtrados AS (SELECT a.accidente_id, CAST(a.fecha AS DATE) AS fecha FROM accidentes a WHERE " + calendar_where + "), "
-        "dias AS (SELECT CAST(c.fecha AS DATE) AS fecha, c.tipo_dia FROM calendario c "
-        "WHERE EXTRACT(YEAR FROM CAST(c.fecha AS DATE)) BETWEEN ? AND ? "
-        "AND CAST(c.fecha AS DATE) <= (SELECT MAX(CAST(fecha AS DATE)) FROM accidentes)" + calendar_extra + ") "
-        "SELECT d.tipo_dia, COUNT(DISTINCT d.fecha) AS dias, COUNT(DISTINCT f.accidente_id) AS accidentes, "
-        "COUNT(DISTINCT f.accidente_id) * 1.0 / NULLIF(COUNT(DISTINCT d.fecha), 0) AS media_diaria "
-        "FROM dias d LEFT JOIN filtrados f USING (fecha) GROUP BY d.tipo_dia ORDER BY media_diaria DESC"
-    )
-    calendar_result = query_df(calendar_sql, params + [int(years[0]), int(years[1])] + calendar_extra_params)
-    calendar_result["tipo_dia"] = calendar_result["tipo_dia"].map(_cap_primera)
-    calendar_fig = px.bar(
-        calendar_result.sort_values("media_diaria"),
-        x="media_diaria",
-        y="tipo_dia",
-        orientation="h",
-        color_discrete_sequence=[COLORS["blue"]],
-        custom_data=["dias", "accidentes"],
-    )
-    calendar_fig.update_layout(xaxis_title="Accidentes registrados por día", yaxis_title="Tipo de día", margin={"l": 10, "r": 10, "t": 10, "b": 20})
-    highlight_max_bar(calendar_fig, calendar_result.sort_values("media_diaria")["media_diaria"], COLORS["blue"], "Tipo de día: %{y}<br>Media diaria: %{x:.2f}<br>Días del tipo: %{customdata[0]:,}<br>Accidentes: %{customdata[1]:,}<extra></extra>")
-
-    weather_data = query_df(
-        "SELECT a.estado_meteorologico AS estado, COUNT(*) AS accidentes "
-        + base + " AND a.esquema = 'desde_2019' AND COALESCE(a.estado_meteorologico, '') <> '' "
-        "GROUP BY estado ORDER BY accidentes DESC", params,
-    )
-    weather_data = weather_data.sort_values("accidentes")
-    weather_fig = px.bar(weather_data, x="accidentes", y="estado", orientation="h", color_discrete_sequence=[COLORS["orange"]])
-    weather_fig.update_layout(xaxis_title="Accidentes con estado registrado", yaxis_title="", margin={"l": 10, "r": 10, "t": 10, "b": 20})
-    highlight_max_bar(weather_fig, weather_data["accidentes"], COLORS["orange"], "Estado: %{y}<br>Accidentes: %{x:,}<extra></extra>")
-
-    hourly_data = query_df(
-        "SELECT DAYOFWEEK(TRY_CAST(a.fecha AS DATE)) AS dow, "
-        "TRY_CAST(REGEXP_EXTRACT(a.hora_o_franja, '([0-9]{1,2}):[0-9]{2}', 1) AS INTEGER) AS hora, COUNT(*) AS accidentes "
-        + base + " GROUP BY dow, hora HAVING hora BETWEEN 0 AND 23",
-        params,
-    )
-    weekday_order = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
-    matrix = np.zeros((7, 24), dtype=int)
-    for row in hourly_data.itertuples(index=False):
-        if pd.notna(row.dow) and pd.notna(row.hora):
-            weekday_index = (int(row.dow) - 1) % 7
-            matrix[weekday_index, int(row.hora)] = int(row.accidentes)
-    hourly_fig = go.Figure(go.Heatmap(
-        z=matrix, x=list(range(24)), y=weekday_order,
-        colorscale=[[0, "#eff6ff"], [0.45, "#60a5fa"], [1, "#1d4ed8"]],
-        colorbar={"title": "Accidentes"}, hovertemplate="%{y}, %{x}:00<br>%{z} accidentes<extra></extra>",
+    annual = pd.DataFrame({"anio": list(range(ANNUAL_MIN, ANNUAL_MAX + 1))}).merge(annual_observed, on="anio", how="left").fillna({"accidentes": 0})
+    annual["accidentes"] = annual["accidentes"].astype(int)
+    annual_fig = go.Figure(go.Scatter(
+        x=annual.anio, y=annual.accidentes, mode="lines+markers",
+        line={"color": COLORS["blue"], "width": 3}, marker={"size": 8},
+        hovertemplate="Año %{x}<br>Accidentes: %{y:,}<extra></extra>",
     ))
-    hourly_fig.update_layout(xaxis_title="Hora", yaxis_title="", margin={"l": 10, "r": 10, "t": 10, "b": 20})
+    annual_fig.update_layout(
+        xaxis={"title": "Año", "tickmode": "array", "tickvals": list(range(ANNUAL_MIN, ANNUAL_MAX + 1)), "range": [ANNUAL_MIN - .2, ANNUAL_MAX + .2], "tickangle": -45, "automargin": True},
+        yaxis={"title": "Accidentes agrupados", "range": [0, max(annual.accidentes.max() * 1.16, 1)]},
+        margin={"l": 10, "r": 10, "t": 30, "b": 20},
+    )
 
-    for figure in [annual_fig, types_fig, vehicles_fig, calendar_fig, weather_fig, hourly_fig]:
+    traffic_years = [max(2019, int(years[0])), min(2025, int(years[1]))]
+    weekday_order = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
+    hours = list(range(24))
+
+    if traffic_years[0] > traffic_years[1]:
+        hourly_fig = go.Figure()
+        empty_note = "No hay años comunes entre la selección y la cobertura de aforos (2019–2025)."
+        hourly_fig.add_annotation(text=empty_note, showarrow=False)
+        hourly_fig.update_layout(template="plotly_white", xaxis={"visible": False}, yaxis={"visible": False})
+        hourly_summary = empty_note
+    else:
+        start_hourly, end_hourly = traffic_years
+        traffic_cells = query_df(
+            "SELECT TRY_CAST(dia_semana_iso AS INTEGER) AS dia_semana_iso, LOWER(tipo_dia) AS tipo_dia, "
+            "TRY_CAST(hora_aforo AS INTEGER) AS hora_aforo, SUM(TRY_CAST(pasos_detectados AS DOUBLE)) AS pasos, "
+            "SUM(TRY_CAST(estacion_horas_completas AS BIGINT)) AS estaciones_hora "
+            "FROM aforos_exposicion_horaria WHERE TRY_CAST(anio AS INTEGER) BETWEEN ? AND ? "
+            "GROUP BY 1, 2, 3",
+            [start_hourly, end_hourly],
+        )
+        accident_cells = query_df(
+            "WITH local AS ("
+            " SELECT EXTRACT(YEAR FROM TRY_CAST(a.fecha AS DATE))::INT AS anio, "
+            " CASE WHEN DAYOFWEEK(TRY_CAST(a.fecha AS DATE))=0 THEN 7 ELSE DAYOFWEEK(TRY_CAST(a.fecha AS DATE)) END AS dia_semana_iso, "
+            " LOWER(TRIM(a.tipo_dia_calendario)) AS tipo_dia, "
+            " TRY_CAST(REGEXP_EXTRACT(a.hora_o_franja, '([0-9]{1,2}):[0-9]{2}', 1) AS INTEGER) AS hora_accidente, "
+            " a.accidente_id FROM accidentes a JOIN accidentes_estacion_100m m USING(accidente_id) "
+            " WHERE EXTRACT(YEAR FROM TRY_CAST(a.fecha AS DATE)) BETWEEN ? AND ? "
+            " AND COALESCE(TRIM(a.tipo_dia_calendario),'') <> '') "
+            "SELECT anio, dia_semana_iso, tipo_dia, "
+            "CASE WHEN hora_accidente=0 THEN 24 ELSE hora_accidente END AS hora_aforo, "
+            "COUNT(DISTINCT accidente_id) AS accidentes "
+            "FROM local WHERE hora_accidente BETWEEN 0 AND 23 "
+            "GROUP BY anio, dia_semana_iso, tipo_dia, hora_aforo",
+            [start_hourly, end_hourly],
+        )
+        exposure = traffic_cells.merge(
+            accident_cells.groupby(["dia_semana_iso", "tipo_dia", "hora_aforo"], as_index=False)["accidentes"].sum(),
+            on=["dia_semana_iso", "tipo_dia", "hora_aforo"], how="left",
+        )
+        exposure["accidentes"] = exposure["accidentes"].fillna(0)
+        exposure["hora_grafica"] = exposure["hora_aforo"] % 24
+        exposure["porcentaje"] = np.where(exposure["pasos"] > 0, exposure["accidentes"] * 100.0 / exposure["pasos"], np.nan)
+        common_zmax = float(exposure["porcentaje"].max()) if exposure["porcentaje"].notna().any() else 1.0
+        total_hourly_accidents = int(accident_cells["accidentes"].sum())
+        total_hourly_steps = int(traffic_cells["pasos"].sum())
+        hourly_summary = (
+            f"En las franjas mostradas: {total_hourly_accidents:,} accidentes a ≤100 m de estaciones "
+            f"y {total_hourly_steps:,} pasos detectados. Periodo: {start_hourly}–{end_hourly}; "
+            "cada celda usa sus propios recuentos de accidentes y pasos. Los demás filtros no se aplican. "
+            "Es una relación agregada: los sensores cuentan pasos de vehículos y no permiten saber qué vehículos concretos sufrieron un accidente."
+        )
+
+        def rate_matrix(group_column: str, categories: list, labels: list) -> tuple[np.ndarray, np.ndarray]:
+            values = np.full((len(categories), 24), np.nan, dtype=float)
+            hover = np.zeros((len(categories), 24, 3), dtype=float)
+            grouped = exposure.groupby([group_column, "hora_grafica"], as_index=False).agg(
+                accidentes=("accidentes", "sum"), pasos=("pasos", "sum"), estaciones_hora=("estaciones_hora", "sum"),
+            )
+            for idx, category in enumerate(categories):
+                for hour in hours:
+                    match = grouped.loc[(grouped[group_column] == category) & (grouped.hora_grafica == hour)]
+                    if match.empty:
+                        continue
+                    row = match.iloc[0]
+                    if row.pasos > 0:
+                        values[idx, hour] = float(row.accidentes) * 100.0 / float(row.pasos)
+                    hover[idx, hour] = [float(row.accidentes), float(row.pasos), float(row.estaciones_hora)]
+            return values, hover
+
+        weekday_values, weekday_hover = rate_matrix("dia_semana_iso", list(range(1, 8)), weekday_order)
+        colorscale = [[0, "#eff6ff"], [0.45, "#60a5fa"], [1, "#1d4ed8"]]
+        hovertemplate = (
+            "%{y}, %{x}:00<br>Accidentes cercanos: %{customdata[0]:,.0f}"
+            "<br>Pasos detectados: %{customdata[1]:,.0f}"
+            "<br>Estación-horas completas: %{customdata[2]:,.0f}"
+            "<br>Accidentes/pasos detectados: %{z:.7f}%<extra></extra>"
+        )
+        hourly_fig = go.Figure(go.Heatmap(
+            z=weekday_values, x=hours, y=weekday_order, customdata=weekday_hover,
+            zmin=0, zmax=common_zmax, colorscale=colorscale,
+            colorbar={"title": "Accidentes / pasos (%)"}, hovertemplate=hovertemplate,
+        ))
+        hourly_fig.update_layout(xaxis_title="Hora del accidente", yaxis_title="Día de la semana", margin={"l": 10, "r": 10, "t": 10, "b": 20})
+    for figure in [annual_fig, hourly_fig]:
         normalizar_capitalizacion_figura(figure)
         figure.update_layout(
             template="plotly_white",
             font={"family": "Inter, Segoe UI, sans-serif", "color": COLORS["ink"]},
             hoverlabel={"font_size": 13},
         )
-    return kpis, map_figure, annual_fig, types_fig, vehicles_fig, calendar_fig, weather_fig, hourly_fig
+    return filtered_accident_count, filtered_top_type, filtered_top_vehicle, map_figure, annual_fig, hourly_summary, hourly_fig
 
-
-@app.callback(
-    Output("traffic-exposure-chart", "figure"),
-    Input("years", "value"),
-)
-def update_traffic_exposure(years):
-    start, end = (years or [2019, 2026])
-    start, end = max(int(start), 2019), min(int(end), 2025)
-    if start > end:
-        fig = go.Figure()
-        fig.add_annotation(text="No hay años comunes entre el rango seleccionado y la cobertura de aforos con coordenadas (2019–2025).", showarrow=False)
-        fig.update_layout(template="plotly_white", xaxis={"visible": False}, yaxis={"visible": False})
-        return fig
-    result = query_df(
-        "WITH trafico AS ("
-        " SELECT CAST(t.fecha AS DATE) AS fecha, t.estacion_id, CAST(t.aforo_pasajes AS DOUBLE) AS pasos, c.tipo_dia "
-        " FROM aforos_estacion_dia t JOIN calendario c ON CAST(c.fecha AS DATE)=CAST(t.fecha AS DATE) "
-        " WHERE EXTRACT(YEAR FROM CAST(t.fecha AS DATE)) BETWEEN ? AND ? "
-        " AND CAST(t.completo_12h_por_sentido AS BOOLEAN) IS TRUE), "
-        "acc_cerca AS ("
-        " SELECT m.estacion_id, CAST(m.fecha AS DATE) AS fecha, COUNT(DISTINCT a.accidente_id) AS accidentes "
-        " FROM accidentes a JOIN accidentes_estacion_100m m USING (accidente_id) "
-        " WHERE EXTRACT(YEAR FROM CAST(a.fecha AS DATE)) BETWEEN ? AND ? "
-        " GROUP BY m.estacion_id, CAST(m.fecha AS DATE)) "
-        "SELECT t.tipo_dia, SUM(COALESCE(a.accidentes,0)) AS accidentes, SUM(t.pasos) AS pasos, "
-        "COUNT(*) AS estacion_dias, SUM(COALESCE(a.accidentes,0))*100000.0/NULLIF(SUM(t.pasos),0) AS accidentes_por_100k_pasos "
-        "FROM trafico t LEFT JOIN acc_cerca a USING (estacion_id,fecha) "
-        "GROUP BY t.tipo_dia ORDER BY accidentes_por_100k_pasos", [start, end, start, end],
-    )
-    if result.empty:
-        fig = go.Figure()
-        fig.add_annotation(text="No hay aforos completos coincidentes con el periodo seleccionado.", showarrow=False)
-        fig.update_layout(template="plotly_white", xaxis={"visible": False}, yaxis={"visible": False})
-        return fig
-    result["tipo_dia"] = result["tipo_dia"].map(_cap_primera)
-    ordered = result.sort_values("accidentes_por_100k_pasos")
-    fig = px.bar(
-        ordered, x="accidentes_por_100k_pasos", y="tipo_dia", orientation="h",
-        color_discrete_sequence=[COLORS["blue"]],
-        custom_data=["accidentes", "pasos", "estacion_dias"],
-    )
-    fig.update_layout(
-        xaxis_title="Accidentes cercanos por 100.000 pasos detectados",
-        yaxis_title="Tipo de día",
-        margin={"l": 10, "r": 20, "t": 10, "b": 20},
-    )
-    highlight_max_bar(
-        fig, ordered["accidentes_por_100k_pasos"], COLORS["blue"],
-        "Tipo de día: %{y}<br>Accidentes cercanos: %{customdata[0]:,}<br>Pasos detectados: %{customdata[1]:,.0f}<br>Días-estación: %{customdata[2]:,}<br>Accidentes/100.000 pasos: %{x:.3f}<extra></extra>",
-    )
-    normalizar_capitalizacion_figura(fig)
-    fig.update_layout(template="plotly_white", font={"family": "Inter, Segoe UI, sans-serif", "color": COLORS["ink"]}, hoverlabel={"font_size": 13})
-    return fig
 
 
 def route_condition_sample(selected_date: str, selected_hour: int, selected_weather: str | None):
@@ -729,18 +819,23 @@ def route_condition_sample(selected_date: str, selected_hour: int, selected_weat
 
 
 def route_layers(route_data: dict) -> list:
-    _, _, _, lines, _, _, _, _, _ = load_network()
+    lines=route_data.get("lines")
+    if lines is None and any(not route.get("path_coordinates") for route in route_data["routes"]):
+        _, _, _, lines, _, _, _, _, _ = load_network()
     layers = []
     for route in route_data["routes"]:
         positions=[]
-        for idx in route["segments"]:
-            line=lines[idx]
-            lon,lat=utm30_to_lonlat(line[:,0],line[:,1])
-            segment_positions=[[float(y),float(x)] for x,y in zip(lon,lat)]
-            if positions and segment_positions and positions[-1] == segment_positions[0]:
-                positions.extend(segment_positions[1:])
-            else:
-                positions.extend(segment_positions)
+        if route.get("path_coordinates"):
+            positions=[[float(point[1]),float(point[0])] for point in route["path_coordinates"]]
+        else:
+            for idx in route["segments"]:
+                line=lines[idx]
+                lon,lat=utm30_to_lonlat(line[:,0],line[:,1])
+                segment_positions=[[float(y),float(x)] for x,y in zip(lon,lat)]
+                if positions and segment_positions and positions[-1] == segment_positions[0]:
+                    positions.extend(segment_positions[1:])
+                else:
+                    positions.extend(segment_positions)
         if not positions:
             continue
         is_base=route["kind"]=="base"
@@ -833,8 +928,11 @@ def calculate_citizen_routes(n_clicks, origin_lon, origin_lat, destination_lon, 
         weather_text=f", clima {selected_weather}" if selected_weather else ", cualquier clima registrado"
         status=(f"Muestra: {sample_size:,} accidentes históricos coincidentes con la fecha elegida ({tipo_dia}), "
                 f"las {int(selected_hour):02d}:00-{int(selected_hour):02d}:59{weather_text}. "
+                f"Motor de ruta: {route_data.get('provider','red local OSM')}. "
                 f"Ajuste al tramo más cercano: origen {route_data['origin_snap_m']:.0f} m, destino {route_data['destination_snap_m']:.0f} m. "
                 "Las alternativas con menos recuentos no equivalen a rutas más seguras: no hay denominador de tráfico ni cálculo de riesgo.")
+        if route_data.get("provider_notice"):
+            status += " " + route_data["provider_notice"]
         if len(route_data["routes"])==1:
             status += " No se encontró una alternativa que fuera más larga y tuviera menos registros en la muestra seleccionada."
         return status,layers,[{"name":key,"id":key} for key in rows[0]],rows
