@@ -1,0 +1,40 @@
+{
+  "fecha_ejecucion_utc": "2026-12-12T14:27:52+00:00",
+  "periodo": [
+    "2019-01-01",
+    "2025-12-31"
+  ],
+  "radios_evaluados_m": [
+    50.0,
+    75.0,
+    100.0,
+    150.0,
+    200.0
+  ],
+  "radio_referencia_m": 100.0,
+  "accidentes_geocodificados_periodo": 137295,
+  "estaciones_activas": 59,
+  "metodo_asignacion": "Distancia euclídea UTM 30N al sensor activo más cercano; asignación única si distancia <= radio. Igual que producción, se conserva la asignación solo cuando ese sensor tiene aforo de 12 horas completo en la fecha del accidente; no se reasigna a la segunda estación.",
+  "metodo_solapamiento": "Porcentaje sobre los accidentes geocodificados del periodo que están a <= radio de dos o más de las 59 estaciones activas, sin condición de disponibilidad de aforo para esa fecha.",
+  "metodo_matriz": "Suma de accidentes cercanos distintos y pasos detectados de 2019–2025 por día ISO de semana y hora, agregando los tipos de día; porcentaje = accidentes / pasos * 100. La hora de accidente 00 se alinea con la hora de aforo 24. Las 168 celdas se correlacionan mediante Spearman.",
+  "validacion_referencia_produccion": {
+    "coincide_con_csv_produccion": true,
+    "accidentes": 3593,
+    "estaciones": 58
+  },
+  "metodo_percentiles_distancia": "Percentiles calculados sobre distancias de asignaciones válidas redondeadas a 2 decimales, como la tabla de asignación de producción.",
+  "fuentes_sha256": {
+    "data\\dashboard\\accidentes.csv": "23bcaf58bfe64c03420d0a276e530cf80eab27c4ca7ffd2a385fe0128d3e4ba2",
+    "data\\dashboard\\aforos_estacion_dia.csv": "22a3de09d837c60c838659f69ac6d8af332a64924277a84a7b9b828bb707d387",
+    "data\\dashboard\\aforos_exposicion_horaria.csv": "b58885e8c4fe3d9ce8699fc4f56008404eeacf1c874bc663e14e5605e1996f58",
+    "data\\dashboard\\accidentes_estacion_100m.csv": "71f048a5a4b91459296cd8d26505becb08b1ade54210fc372e393c2050ab33d5"
+  },
+  "script_sha256": "4e1ea9bdf83b3b11520c23dc97b3c48e15b98f353ecdb366f25778b0abd4adb3",
+  "salida_csv_sha256": "440b14927d47677f72a5fbad83be0f2d7c87c708f90c38c288923282cbdf8948",
+  "versiones": {
+    "python": "3.13.6",
+    "pandas": "2.2.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  }
+}

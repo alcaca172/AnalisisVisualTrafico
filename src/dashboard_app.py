@@ -304,6 +304,8 @@ def figure_road_heatmap(counts: pd.DataFrame, show_station_zones: bool = False) 
     palette = ["#dbeafe", "#bfdbfe", "#93c5fd", "#60a5fa", "#3b82f6", "#2563eb", "#1d4ed8", "#172554"]
     widths = np.linspace(2.2, 4.2, len(ranges)).tolist()
     for index, (low, high) in enumerate(ranges):
+        is_last = (index == len(ranges) - 1) and (len(ranges) > 1)
+        color = "#000000" if is_last else palette[index]
         indices = np.flatnonzero((values >= low) & (values <= high))
         pieces, hover = [], []
         for idx in indices:
@@ -320,7 +322,7 @@ def figure_road_heatmap(counts: pd.DataFrame, show_station_zones: bool = False) 
         label = f"{low} {unit}" if low == high else f"{low}–{high} accidentes"
         fig.add_trace(go.Scattermap(
             lon=lon, lat=lat, mode="lines", name=label, showlegend=True,
-            line={"color": palette[index], "width": widths[index]}, customdata=hover,
+            line={"color": color, "width": widths[index]}, customdata=hover,
             hovertemplate="Calle: %{customdata[0]}<br>%{customdata[1]} accidentes registrados<extra></extra>",
         ))
     if show_station_zones:
@@ -360,7 +362,7 @@ def figure_road_heatmap(counts: pd.DataFrame, show_station_zones: bool = False) 
     fig.update_layout(
         map={"style": "open-street-map", "center": {"lat": 40.4168, "lon": -3.7038}, "zoom": 10},
         height=590, margin={"l": 0, "r": 0, "t": 5, "b": 0},
-        legend={"orientation": "h", "y": 1.02, "title": {"text": f"K óptimo: {optimal_k}"}, "itemclick": "toggleothers", "itemdoubleclick": "toggle"},
+        legend={"orientation": "h", "y": 1.02, "itemclick": "toggleothers", "itemdoubleclick": "toggle"},
         uirevision="madrid-road-heat",
     )
     return fig
@@ -426,6 +428,36 @@ def filter_control(label: str, component):
     return html.Div([html.Label(label, className="filter-label"), component], className="filter-control")
 
 
+def methodology_disclosure():
+    return html.Details([
+        html.Summary("Metodología y alcance"),
+        html.Div([
+            html.P(
+                "La evolución anual (2010–2025) es fija y cuenta accidentes agrupados por expediente. "
+                "El esquema de registro cambia en 2019, por lo que la comparación entre periodos requiere cautela. "
+                "El descenso coincide con el contexto de restricciones por COVID-19, pero el dataset no incluye series de tráfico de 2020 "
+                "para cuantificar el peso exacto de cada factor.",
+            ),
+            html.P(
+                "El mapa muestra recuentos de accidentes asociados por proximidad a tramos viales OSM; "
+                "el nombre de calle procede del tramo más cercano y las clases de la leyenda se recalculan con los filtros. "
+                "Los círculos de 100 m visualizan un umbral analítico de asociación a estaciones, no el alcance del sensor.",
+            ),
+            html.P(
+                "La matriz horaria compara accidentes registrados a ≤100 m de estaciones con pasos detectados agregados "
+                "por día y hora (cobertura 2019–2025); sigue el rango de años elegido, pero no los demás filtros categóricos. "
+                "No identifica qué vehículos sufrieron accidentes ni estima riesgo individual; solo cubre el entorno de las estaciones disponibles.",
+            ),
+            html.P(
+                "Las rutas usan condiciones históricas y el valor maxspeed de OSM cuando existe, con una velocidad de referencia por clase vial en otro caso; "
+                "la red local puede ajustar hasta 300 m. No incorporan tráfico actual, cierres ni todas las restricciones de giro: "
+                "son exploratorias, no navegación ni una medida de seguridad. "
+                "Fuentes: archivos del proyecto, calendario integrado, aforos municipales y red vial OSM.",
+            ),
+        ], className="methodology-content"),
+    ], className="methodology-details")
+
+
 municipal_layout = html.Div([
     html.Header([
         html.Div([
@@ -454,29 +486,32 @@ municipal_layout = html.Div([
     ], className="filters card"),
     html.Section([
         html.Div([
+            html.H2("Evolución anual"),
+            html.P("¿Cómo cambia el volumen de accidentes registrados entre 2010 y 2025?", className="chart-subtitle"),
+            dcc.Graph(id="annual", style={"height": "270px"}),
+        ], className="card chart-card annual-card"),
+    ], className="single-column annual-section"),
+    html.Section([
+        html.Div([
             html.Div([
-                html.H2("Concentración de accidentes en la red vial"),
+                html.H2("¿Dónde se concentran los registros?"),
                 dcc.Checklist(
                     id="show-station-zones",
-                    options=[{"label": "Ver estaciones y zonas de análisis (100 m)", "value": "visible"}],
+                    options=[{"label": "Ver estaciones y radios de análisis (100 m)", "value": "visible"}],
                     value=[], className="map-layer-toggle",
                 ),
             ], className="map-card-header"),
-            html.P(
-                "La leyenda agrupa los recuentos por tramo con k-means 1D; el número óptimo de clases y sus límites se recalculan con los filtros actuales. Haz clic en una clase para aislarla. El nombre de calle corresponde al tramo más cercano. El radio de 100 m es una regla de análisis, no el alcance físico del sensor.",
-                className="chart-subtitle",
-            ),
+            html.P("El color agrupa los recuentos por tramo; activa la capa opcional para situar las estaciones.", className="chart-subtitle"),
             dcc.Graph(id="map", config={"displaylogo": False, "scrollZoom": True}),
         ], className="card chart-card map-card"),
     ], className="main-grid"),
     html.Section([
-        html.Div([html.H2("Evolución anual"), html.P("Serie total fija 2010–2025; no cambia con los filtros. Un expediente cuenta como un accidente.", className="chart-subtitle"), dcc.Graph(id="annual")], className="card chart-card"),
         html.Div([
-            html.H2("Accidentes por día de semana y hora · cerca de estaciones"),
+            html.H2("¿En qué día y hora es mayor la relación accidentes/pasos?"),
             html.P(id="hourly-summary", className="chart-subtitle"),
             dcc.Graph(id="hourly-chart", style={"height": "560px"}),
         ], className="card chart-card"),
-    ], className="two-column"),
+    ], className="single-column"),
     html.Section([
         html.Div([
             html.H2("Pregunta al dashboard"),
@@ -540,10 +575,7 @@ municipal_layout = html.Div([
             ),
         ], className="card assistant-card")
     ], className="assistant-section"),
-    html.Footer([
-        "Fuente: archivos de accidentes del proyecto y calendario laboral integrado. ",
-        "Los colores espaciales muestran recuentos históricos asociados por proximidad a tramos viales, no riesgo por vehículo. Hay una tasa exploratoria por pasos detectados cerca de 59 estaciones permanentes, pero solo cubre accidentes a menos de 100 m de esos sensores y no representa toda Madrid. La IMD anual 2019-2020 no tiene geometría para unirla a tramos.",
-    ], className="footer-note"),
+    methodology_disclosure(),
 ], className="page")
 
 route_weather_options = [{"label": "Cualquier estado meteorológico", "value": ""}] + WEATHER_OPTIONS
@@ -560,13 +592,14 @@ route_layout = html.Div([
         ]),
     ], className="hero"),
     html.Div([
-        html.Strong("Uso exploratorio: "),
-        "los registros no miden riesgo por vehículo ni prueban que una ruta sea más segura. No hay aforos enlazados a cada tramo de ruta, datos de tráfico actual ni cierres; la duración es aproximada y no sustituye un navegador.",
+        html.Strong("Comparación histórica exploratoria: "),
+        "no mide riesgo individual ni sustituye un navegador.",
     ], className="notice"),
     html.Div([
         html.H2("Selecciona los puntos en el mapa"),
-        html.P("Primer clic: origen. Segundo clic: destino. Un tercer clic inicia una nueva selección. El mapa muestra el área cuadrada que cubren las coordenadas válidas de los accidentes.", className="chart-subtitle"),
+        html.P("Haz clic una vez para el origen y otra para el destino; un tercer clic inicia una nueva selección.", className="chart-subtitle"),
         dcc.Store(id="route-point-count", data=0),
+        dcc.Store(id="route-coordinates", data={"origin": None, "destination": None}),
         dl.Map(
             id="route-map",
             bounds=ROUTE_MAP_BOUNDS,
@@ -585,13 +618,12 @@ route_layout = html.Div([
     ], className="card route-map-card"),
     html.Section([
         html.Div([
-            html.H2("Puntos de la ruta"),
-            html.P("Elige origen y destino haciendo clic en el mapa. El motor de rutas los ajusta a la red vial disponible; la red local admite hasta 300 m de ajuste.", className="chart-subtitle"),
+            html.H2("Condiciones históricas"),
             html.Div([
-                filter_control("Origen · longitud", dcc.Input(id="route-origin-lon", type="number", value=None, step=0.0001, readOnly=True)),
-                filter_control("Origen · latitud", dcc.Input(id="route-origin-lat", type="number", value=None, step=0.0001, readOnly=True)),
-                filter_control("Destino · longitud", dcc.Input(id="route-destination-lon", type="number", value=None, step=0.0001, readOnly=True)),
-                filter_control("Destino · latitud", dcc.Input(id="route-destination-lat", type="number", value=None, step=0.0001, readOnly=True)),
+                filter_control("Origen · longitud", dcc.Input(id="route-origin-lon", type="text", value="", readOnly=True)),
+                filter_control("Origen · latitud", dcc.Input(id="route-origin-lat", type="text", value="", readOnly=True)),
+                filter_control("Destino · longitud", dcc.Input(id="route-destination-lon", type="text", value="", readOnly=True)),
+                filter_control("Destino · latitud", dcc.Input(id="route-destination-lat", type="text", value="", readOnly=True)),
                 filter_control("Fecha", dcc.DatePickerSingle(id="route-date", date="2025-12-31", min_date_allowed="2019-01-01", max_date_allowed="2025-12-31", display_format="DD/MM/YYYY")),
                 filter_control("Hora", dcc.Dropdown(id="route-hour", options=route_day_options, value=8, clearable=False)),
                 filter_control("Clima observado", dcc.Dropdown(id="route-weather", options=route_weather_options, value="", clearable=False)),
@@ -600,7 +632,6 @@ route_layout = html.Div([
                 html.Button("Calcular rutas históricas", id="route-submit", n_clicks=0, className="assistant-submit"),
                 html.Button("Borrar puntos", id="route-clear", n_clicks=0, className="route-clear"),
             ], className="route-actions"),
-            html.P("El día de semana y la condición de festivo se determinan automáticamente con el calendario del proyecto. El clima es opcional; se compara con su categoría histórica registrada.", className="chart-subtitle route-note"),
         ], className="card route-form"),
     ]),
     html.Div(id="route-status", className="route-status", role="status"),
@@ -610,6 +641,7 @@ route_layout = html.Div([
         style_cell={"padding": "9px", "textAlign": "left", "whiteSpace": "normal"},
         style_header={"fontWeight": "700", "backgroundColor": "#f3f6fa"},
     ),
+    methodology_disclosure(),
 ], className="page route-page")
 
 app.layout = dcc.Tabs(
@@ -691,9 +723,31 @@ def update_dashboard(years, districts, accident_types, vehicles, day_types, weat
         hovertemplate="Año %{x}<br>Accidentes: %{y:,}<extra></extra>",
     ))
     annual_fig.update_layout(
-        xaxis={"title": "Año", "tickmode": "array", "tickvals": list(range(ANNUAL_MIN, ANNUAL_MAX + 1)), "range": [ANNUAL_MIN - .2, ANNUAL_MAX + .2], "tickangle": -45, "automargin": True},
+        xaxis={"title": "Año", "tickmode": "array", "tickvals": list(range(ANNUAL_MIN, ANNUAL_MAX + 1, 2)) + [ANNUAL_MAX], "range": [ANNUAL_MIN - .2, ANNUAL_MAX + .2], "automargin": True},
         yaxis={"title": "Accidentes agrupados", "range": [0, max(annual.accidentes.max() * 1.16, 1)]},
-        margin={"l": 10, "r": 10, "t": 30, "b": 20},
+        height=270,
+        margin={"l": 56, "r": 12, "t": 46, "b": 38},
+    )
+    annual_fig.add_shape(
+        type="line", x0=2019, x1=2019, y0=0, y1=1,
+        xref="x", yref="paper", line={"color": "#64748b", "width": 1.5, "dash": "dash"},
+    )
+    annual_fig.add_annotation(
+        x=2019, y=1.08, xref="x", yref="paper",
+        text="2019 · cambio de esquema", showarrow=False,
+        xanchor="left", yanchor="bottom",
+        font={"size": 10, "color": "#475569"},
+        bgcolor="rgba(255,255,255,0.9)",
+    )
+    count_2020 = int(annual.loc[annual.anio.eq(2020), "accidentes"].iloc[0])
+    annual_fig.add_annotation(
+        x=2020, y=count_2020, xref="x", yref="y",
+        text="Descenso en 2020 (COVID-19)",
+        showarrow=True, arrowhead=2, ax=0, ay=36,
+        xanchor="center", align="center",
+        font={"size": 10, "color": "#475569"},
+        bgcolor="rgba(255,255,255,0.9)",
+        bordercolor="#cbd5e1", borderwidth=1,
     )
 
     traffic_years = [max(2019, int(years[0])), min(2025, int(years[1]))]
@@ -743,10 +797,8 @@ def update_dashboard(years, districts, accident_types, vehicles, day_types, weat
         total_hourly_accidents = int(accident_cells["accidentes"].sum())
         total_hourly_steps = int(traffic_cells["pasos"].sum())
         hourly_summary = (
-            f"En las franjas mostradas: {total_hourly_accidents:,} accidentes a ≤100 m de estaciones "
-            f"y {total_hourly_steps:,} pasos detectados. Periodo: {start_hourly}–{end_hourly}; "
-            "cada celda usa sus propios recuentos de accidentes y pasos. Los demás filtros no se aplican. "
-            "Es una relación agregada: los sensores cuentan pasos de vehículos y no permiten saber qué vehículos concretos sufrieron un accidente."
+            f"Periodo {start_hourly}–{end_hourly}: {total_hourly_accidents:,} accidentes registrados a ≤100 m de estaciones "
+            f"frente a {total_hourly_steps:,} pasos detectados."
         )
 
         def rate_matrix(group_column: str, categories: list, labels: list) -> tuple[np.ndarray, np.ndarray]:
@@ -767,6 +819,10 @@ def update_dashboard(years, districts, accident_types, vehicles, day_types, weat
             return values, hover
 
         weekday_values, weekday_hover = rate_matrix("dia_semana_iso", list(range(1, 8)), weekday_order)
+        has_peak = np.isfinite(weekday_values).any()
+        if has_peak:
+            peak_day_index, peak_hour = np.unravel_index(np.nanargmax(weekday_values), weekday_values.shape)
+            peak_day = weekday_order[peak_day_index]
         colorscale = [[0, "#eff6ff"], [0.45, "#60a5fa"], [1, "#1d4ed8"]]
         hovertemplate = (
             "%{y}, %{x}:00<br>Accidentes cercanos: %{customdata[0]:,.0f}"
@@ -777,8 +833,26 @@ def update_dashboard(years, districts, accident_types, vehicles, day_types, weat
         hourly_fig = go.Figure(go.Heatmap(
             z=weekday_values, x=hours, y=weekday_order, customdata=weekday_hover,
             zmin=0, zmax=common_zmax, colorscale=colorscale,
-            colorbar={"title": "Accidentes / pasos (%)"}, hovertemplate=hovertemplate,
+            colorbar={"title": "Accidentes / pasos (%)", "tickformat": ".5f"},
+            hovertemplate=hovertemplate,
         ))
+        if has_peak:
+            hourly_fig.add_trace(go.Scatter(
+                x=[int(peak_hour)], y=[peak_day], mode="markers",
+                marker={
+                    "symbol": "circle-open", "size": 18, "color": "#f97316",
+                    "line": {"width": 3},
+                },
+                hoverinfo="skip", showlegend=False,
+            ))
+            hourly_fig.add_annotation(
+                x=int(peak_hour), y=peak_day,
+                text=f"Máximo · {peak_day} {int(peak_hour):02d}:00",
+                showarrow=True, arrowhead=2, ax=54, ay=-30,
+                xanchor="left", font={"size": 10, "color": "#7c2d12"},
+                bgcolor="rgba(255,255,255,0.92)",
+                bordercolor="#fed7aa", borderwidth=1,
+            )
         hourly_fig.update_layout(xaxis_title="Hora del accidente", yaxis_title="Día de la semana", margin={"l": 10, "r": 10, "t": 10, "b": 20})
     for figure in [annual_fig, hourly_fig]:
         normalizar_capitalizacion_figura(figure)
@@ -855,35 +929,52 @@ def route_layers(route_data: dict) -> list:
     Output("route-selection-status", "children"),
     Output("route-selection-markers", "children"),
     Output("route-point-count", "data"),
+    Output("route-coordinates", "data"),
     Input("route-map", "clickData"),
     Input("route-clear", "n_clicks"),
-    State("route-origin-lon", "value"),
-    State("route-origin-lat", "value"),
-    State("route-destination-lon", "value"),
-    State("route-destination-lat", "value"),
+    State("route-coordinates", "data"),
     State("route-point-count", "data"),
     prevent_initial_call=True,
 )
-def select_route_points(click_data, clear_clicks, origin_lon, origin_lat, destination_lon, destination_lat, point_count):
+def select_route_points(click_data, clear_clicks, route_coordinates, point_count):
     if ctx.triggered_id == "route-clear":
-        return None,None,None,None,"Haz clic una vez para el origen y otra para el destino.",[],0
+        empty_coordinates = {"origin": None, "destination": None}
+        return "","","","","Haz clic una vez para el origen y otra para el destino.",[],0,empty_coordinates
+    route_coordinates = route_coordinates or {"origin": None, "destination": None}
+    origin = route_coordinates.get("origin")
+    destination = route_coordinates.get("destination")
     latlng=(click_data or {}).get("latlng")
     if not latlng:
-        return origin_lon,origin_lat,destination_lon,destination_lat,"No se pudo leer el punto. Vuelve a hacer clic en el mapa.",[],point_count or 0
+        return (
+            f"{origin[0]:.5f}" if origin else "",
+            f"{origin[1]:.5f}" if origin else "",
+            f"{destination[0]:.5f}" if destination else "",
+            f"{destination[1]:.5f}" if destination else "",
+            "No se pudo leer el punto. Vuelve a hacer clic en el mapa.",
+            [], point_count or 0, route_coordinates,
+        )
     if isinstance(latlng, dict):
         lat,lon=float(latlng["lat"]),float(latlng["lng"])
     else:
         lat,lon=map(float,latlng[:2])
     if not (-3.95 <= lon <= -3.35 and 40.15 <= lat <= 40.8):
-        return origin_lon,origin_lat,destination_lon,destination_lat,"Elige un punto dentro de la cobertura vial de Madrid.",[],point_count or 0
+        return (
+            f"{origin[0]:.5f}" if origin else "",
+            f"{origin[1]:.5f}" if origin else "",
+            f"{destination[0]:.5f}" if destination else "",
+            f"{destination[1]:.5f}" if destination else "",
+            "Elige un punto dentro de la cobertura vial de Madrid.",
+            [], point_count or 0, route_coordinates,
+        )
 
-    origin_marker=lambda: dl.CircleMarker(center=[origin_lat,origin_lon],radius=8,color="#166534",fillColor="#166534",fillOpacity=1,children=dl.Tooltip("Origen"))
-    destination_marker=lambda: dl.CircleMarker(center=[destination_lat,destination_lon],radius=8,color="#b91c1c",fillColor="#b91c1c",fillOpacity=1,children=dl.Tooltip("Destino"))
-    if origin_lon is None or origin_lat is None or (destination_lon is not None and destination_lat is not None):
+    origin_marker=lambda: dl.CircleMarker(center=[origin[1],origin[0]],radius=8,color="#166534",fillColor="#166534",fillOpacity=1,children=dl.Tooltip("Origen"))
+    if origin is None or destination is not None:
         markers=[dl.CircleMarker(center=[lat,lon],radius=8,color="#166534",fillColor="#166534",fillOpacity=1,children=dl.Tooltip("Origen"))]
-        return lon,lat,None,None,"Origen marcado. Haz clic de nuevo para elegir el destino.",markers,1
+        next_coordinates = {"origin": [lon,lat], "destination": None}
+        return f"{lon:.5f}",f"{lat:.5f}","","","Origen marcado. Haz clic de nuevo para elegir el destino.",markers,1,next_coordinates
     markers=[origin_marker(),dl.CircleMarker(center=[lat,lon],radius=8,color="#b91c1c",fillColor="#b91c1c",fillOpacity=1,children=dl.Tooltip("Destino"))]
-    return origin_lon,origin_lat,lon,lat,"Origen y destino marcados. Ya puedes calcular la ruta.",markers,2
+    next_coordinates = {"origin": origin, "destination": [lon,lat]}
+    return f"{origin[0]:.5f}",f"{origin[1]:.5f}",f"{lon:.5f}",f"{lat:.5f}","Origen y destino marcados. Ya puedes calcular la ruta.",markers,2,next_coordinates
 
 
 @app.callback(
@@ -892,22 +983,30 @@ def select_route_points(click_data, clear_clicks, origin_lon, origin_lat, destin
     Output("route-results", "columns"),
     Output("route-results", "data"),
     Input("route-submit", "n_clicks"),
-    State("route-origin-lon", "value"),
-    State("route-origin-lat", "value"),
-    State("route-destination-lon", "value"),
-    State("route-destination-lat", "value"),
+    State("route-coordinates", "data"),
     State("route-date", "date"),
     State("route-hour", "value"),
     State("route-weather", "value"),
     prevent_initial_call=True,
 )
-def calculate_citizen_routes(n_clicks, origin_lon, origin_lat, destination_lon, destination_lat, selected_date, selected_hour, selected_weather):
+def calculate_citizen_routes(n_clicks, route_coordinates, selected_date, selected_hour, selected_weather):
     if not n_clicks:
         return "", [], [], []
     try:
-        values=[origin_lon,origin_lat,destination_lon,destination_lat]
-        if any(value is None for value in values) or not selected_date or selected_hour is None:
+        route_coordinates = route_coordinates or {}
+        origin = route_coordinates.get("origin")
+        destination = route_coordinates.get("destination")
+        if (
+            not isinstance(origin, (list, tuple)) or len(origin) != 2
+            or not isinstance(destination, (list, tuple)) or len(destination) != 2
+            or not selected_date or selected_hour is None
+        ):
             raise ValueError("Completa ambos puntos, la fecha y la hora.")
+        try:
+            origin_lon, origin_lat = map(float, origin)
+            destination_lon, destination_lat = map(float, destination)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("Selecciona de nuevo el origen y el destino en el mapa.") from exc
         for lon,lat in [(origin_lon,origin_lat),(destination_lon,destination_lat)]:
             if not (-3.95 <= float(lon) <= -3.35 and 40.15 <= float(lat) <= 40.8):
                 raise ValueError("Las coordenadas deben quedar dentro de la cobertura vial disponible en Madrid.")
@@ -926,15 +1025,14 @@ def calculate_citizen_routes(n_clicks, origin_lon, origin_lat, destination_lon, 
                 "Accidentes históricos en tramos":int(route["counts"]),
             })
         weather_text=f", clima {selected_weather}" if selected_weather else ", cualquier clima registrado"
-        status=(f"Muestra: {sample_size:,} accidentes históricos coincidentes con la fecha elegida ({tipo_dia}), "
-                f"las {int(selected_hour):02d}:00-{int(selected_hour):02d}:59{weather_text}. "
-                f"Motor de ruta: {route_data.get('provider','red local OSM')}. "
-                f"Ajuste al tramo más cercano: origen {route_data['origin_snap_m']:.0f} m, destino {route_data['destination_snap_m']:.0f} m. "
-                "Las alternativas con menos recuentos no equivalen a rutas más seguras: no hay denominador de tráfico ni cálculo de riesgo.")
+        status=(f"{sample_size:,} accidentes históricos coincidentes con {dia_semana} {selected_date}, "
+                f"{int(selected_hour):02d}:00–{int(selected_hour):02d}:59{weather_text}.")
         if route_data.get("provider_notice"):
             status += " " + route_data["provider_notice"]
+        else:
+            status += f" Motor: {route_data.get('provider','Red local OSM')}."
         if len(route_data["routes"])==1:
-            status += " No se encontró una alternativa que fuera más larga y tuviera menos registros en la muestra seleccionada."
+            status += " No se encontró una alternativa con menos registros en la muestra seleccionada."
         return status,layers,[{"name":key,"id":key} for key in rows[0]],rows
     except Exception as exc:
         return f"No se pudieron calcular las rutas: {exc}",[],[],[]

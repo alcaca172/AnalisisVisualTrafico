@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import sqlite3
 import json
+import logging
 import os
 import pickle
 import urllib.error
@@ -21,6 +22,7 @@ from shapely.geometry import LineString, Point
 from shapely.strtree import STRtree
 from scipy.spatial import cKDTree
 
+LOGGER = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[1]
 GEO_PATH = ROOT / 'reports/lesividad_horaria_mapa/tramos_osm_geometry.npz'
 ROAD_META_PATH = ROOT / 'data/dashboard/tramos_zbe.csv'
@@ -255,7 +257,10 @@ def _find_routes_ors(origin_lon,origin_lat,dest_lon,dest_lat,counts_by_tramo,api
         'alternative_routes':{'target_count':min(3,max_alternatives+1),'weight_factor':1.4,'share_factor':0.6},
     }
     request=urllib.request.Request(url,data=json.dumps(body).encode('utf-8'),headers={
-        'Authorization':api_key,'Content-Type':'application/json','Accept':'application/geo+json',
+        'Authorization':api_key,
+        'Content-Type':'application/json',
+        'Accept':'application/geo+json, application/json',
+        'User-Agent':'AnalisisVisualTrafico-Dashboard/1.0 (educational traffic-analysis project)',
     },method='POST')
     try:
         with urllib.request.urlopen(request,timeout=25) as response:
@@ -301,11 +306,15 @@ def find_routes(origin_lon,origin_lat,dest_lon,dest_lat,counts_by_tramo:dict[str
         try:
             return _find_routes_ors(origin_lon,origin_lat,dest_lon,dest_lat,counts_by_tramo,api_key,max_alternatives)
         except Exception as exc:
+            LOGGER.warning(
+                "OpenRouteService failed; falling back to the local OSM network: %s",
+                exc,
+                exc_info=True,
+            )
             fallback=_find_routes_local(origin_lon,origin_lat,dest_lon,dest_lat,counts_by_tramo,max_alternatives)
             fallback['provider']='Red local OSM'
-            fallback['provider_notice']=f'OpenRouteService no respondió; se usó la red local. Motivo: {exc}'
+            fallback['provider_notice']='OpenRouteService no disponible; se usó la red local OSM.'
             return fallback
     fallback=_find_routes_local(origin_lon,origin_lat,dest_lon,dest_lat,counts_by_tramo,max_alternatives)
     fallback['provider']='Red local OSM'
-    fallback['provider_notice']='Para usar OpenRouteService configura OPENROUTESERVICE_API_KEY en el entorno.'
     return fallback

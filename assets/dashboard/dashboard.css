@@ -24,6 +24,10 @@ h2 { font-size: 19px; margin: 0 0 5px; }
 .subtitle { color: var(--muted); font-size: 15px; margin: 0; }
 .header-tag { border: 1px solid #bfdbfe; color: #1d4ed8; background: #eff6ff; border-radius: 999px; padding: 9px 13px; font-size: 10px; font-weight: 700; letter-spacing: .07em; white-space: nowrap; }
 .notice { border: 1px solid #bfdbfe; background: #eff6ff; color: #27446f; border-radius: 12px; padding: 13px 16px; font-size: 13px; line-height: 1.5; margin-bottom: 16px; }
+.methodology-details { margin-top: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--muted); font-size: 12px; }
+.methodology-details summary { padding: 10px 14px; color: var(--ink); font-weight: 700; cursor: pointer; }
+.methodology-content { padding: 0 14px 8px; line-height: 1.5; }
+.methodology-content p { margin: 0 0 8px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 3px 12px rgba(23,32,51,.035); }
 .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: end; padding: 20px; margin-bottom: 16px; }
 .filter-label { display: block; color: #475569; font-size: 12px; font-weight: 700; margin-bottom: 9px; }
@@ -38,6 +42,8 @@ h2 { font-size: 19px; margin: 0 0 5px; }
 .kpi-value { font-family: 'Manrope', sans-serif; font-size: 27px; font-weight: 800; letter-spacing: -.04em; }
 .kpi-label { color: var(--muted); font-size: 12px; margin-top: 3px; }
 .main-grid { margin-bottom: 16px; }
+.annual-card { padding-bottom: 4px; }
+.annual-section { margin-bottom: 16px; }
 .chart-card { padding: 20px 20px 8px; min-width: 0; }
 .map-card-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 5px; }
 .map-layer-toggle label { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #fecaca; border-radius: 999px; background: #fef2f2; color: #991b1b; font-size: 12px; font-weight: 700; cursor: pointer; }
@@ -64,7 +70,6 @@ h2 { font-size: 19px; margin: 0 0 5px; }
 .profile-category { color: var(--ink); font-size: 19px; font-weight: 800; margin-top: 3px; }
 .profile-count { color: var(--muted); font-size: 12px; margin-top: 2px; }
 .profile-footnote { color: var(--muted); font-size: 11px; line-height: 1.45; padding: 2px 3px; }
-.footer-note { color: var(--muted); font-size: 11px; line-height: 1.55; padding: 8px 2px 0; }
 @media (max-width: 1050px) { .filters { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 720px) {
   .page { padding: 18px 14px; }
@@ -110,7 +115,6 @@ h2 { font-size: 19px; margin: 0 0 5px; }
   padding: 8px 10px; color: var(--ink); font: inherit;
 }
 .route-controls .DatePickerSingle, .route-controls .SingleDatePicker { width: 100%; }
-.route-note { margin-top: 12px; }
 .route-status { margin: 14px 0; padding: 14px 16px; border: 1px solid #bfdbfe; border-radius: 10px; background: #eff6ff; color: #27446f; font-size: 13px; line-height: 1.5; }
 .route-page .assistant-submit { margin: 2px 0; }
 @media (max-width: 950px) { .route-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
