@@ -37,3 +37,9 @@ tmp/
 *.gpkg
 *.gpkg.zip
 visual-eda-copilot/
+
+# Copias de seguridad, secretos, reportes HTML masivos y ZIP de entrega
+*.bak
+.env
+reports/lesividad_horaria_*
+entrega_proyecto_ligero.zip
