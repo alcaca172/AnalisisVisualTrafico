@@ -63,6 +63,55 @@ COLORS = {
     "white": "#ffffff",
 }
 
+ASSISTANT_DEMO_QUESTIONS = (
+    {
+        "label": "¿Cuántos accidentes hubo por mes en 2025?",
+        "question": (
+            "¿Cuántos accidentes hubo en cada mes de 2025? "
+            "Muestra los meses en orden cronológico."
+        ),
+    },
+    {
+        "label": "¿Qué vehículos y roles aparecen más en 2025?",
+        "question": (
+            "Entre los accidentes con fecha en 2025, agrupa las filas de personas por "
+            "personas.tipo_vehiculo y personas.tipo_persona: ¿qué cinco combinaciones son más "
+            "frecuentes? Cuenta filas, no accidentes."
+        ),
+    },
+    {
+        "label": "¿Cuál fue el promedio diario por tipo de día en 2025?",
+        "question": (
+            "Para cada tipo de día del calendario durante 2025, ¿cuál fue el promedio diario de "
+            "accidentes, incluyendo las fechas sin accidentes?"
+        ),
+    },
+    {
+        "label": "¿Cuántos accidentes se asocian a vías ZBEDEP?",
+        "question": (
+            "Entre 2019 y 2025, une accidente_tramo con tramos_zbe por tramo_id y con accidentes "
+            "por accidente_id para filtrar accidentes.fecha. En una sola fila, devuelve dos "
+            "columnas: cuenta accidente_tramo.accidente_id distintos con tramos_zbe."
+            "centro_vias_intersecta='True' y, separadamente, con "
+            "tramos_zbe.eliptica_vias_intersecta='True'. Evalúa cada zona por separado, no "
+            "exijas ambas banderas a la vez; son cruces geométricos, no reglas de acceso."
+        ),
+    },
+    {
+        "label": "¿Cuál es la distancia media dentro del umbral de 100 m?",
+        "question": (
+            "En accidentes_estacion_100m, entre 2019 y 2025, ¿cuántos accidente_id distintos "
+            "aparecen asignados a una estación dentro del umbral de asociación de 100 m y cuál "
+            "es la media de distancia_estacion_m convertida a número, en metros? Es una muestra "
+            "local, no una tasa de riesgo."
+        ),
+    },
+)
+ASSISTANT_DEMO_QUESTION_BY_ID = {
+    f"assistant-example-{index}": example["question"]
+    for index, example in enumerate(ASSISTANT_DEMO_QUESTIONS, start=1)
+}
+
 
 def ensure_database() -> None:
     """Create/update a local DuckDB file when the prepared data has changed."""
@@ -516,49 +565,70 @@ municipal_layout = html.Div([
         html.Div([
             html.H2("Pregunta al dashboard"),
             html.P(
-                "Consulta los datos con lenguaje natural. El asistente recupera documentación del proyecto, "
-                "propone SQL y solo muestra resultados de consultas agregadas validadas. No hereda los filtros "
-                "seleccionados en el resto del dashboard.",
+                "Consulta los datos en lenguaje natural o elige una pregunta de ejemplo (consulta toda la base sin filtros).",
                 className="chart-subtitle",
             ),
-            dcc.Textarea(
-                id="assistant-question",
-                placeholder="Ejemplo: ¿Cuántos accidentes registrados hubo por año?",
-                maxLength=1200,
-                className="assistant-question",
-            ),
             html.Div([
-                html.Div([
-                    html.Label("Documentos de contexto", className="filter-label"),
-                    dcc.Dropdown(
-                        id="assistant-top-k",
-                        options=[{"label": str(k), "value": k} for k in (3, 5, 8)],
-                        value=5,
-                        clearable=False,
-                    ),
-                ], className="assistant-top-k"),
-                html.Button("Consultar", id="assistant-submit", n_clicks=0, className="assistant-submit"),
-            ], className="assistant-controls"),
-            html.Div(
-                "El SQL se valida antes de ejecutarse. Solo se admiten consultas SELECT agregadas "
-                "sobre tablas del dashboard, en DuckDB de solo lectura y sin acceso a ficheros externos. "
-                "Los resultados son descriptivos y no representan riesgo ni causalidad.",
-                className="assistant-safety-note",
-            ),
+                html.Button(
+                    q,
+                    id=f"demo-q-{idx}",
+                    n_clicks=0,
+                    className="assistant-chip",
+                    style={
+                        "border": "1px solid #cbd5e1",
+                        "backgroundColor": "#f8fafc",
+                        "color": "#1e293b",
+                        "borderRadius": "999px",
+                        "padding": "6px 14px",
+                        "fontSize": "12.5px",
+                        "cursor": "pointer",
+                        "textAlign": "left",
+                        "lineHeight": "1.35",
+                    },
+                )
+                for idx, q in enumerate([
+                    "¿Cuántos accidentes registrados hubo por año desde 2019?",
+                    "¿Cuál es el reparto de personas implicadas por tipo de vehículo y lesividad desde 2019?",
+                    "¿Cuáles son los 10 distritos con más accidentes registrados desde 2019?",
+                    "¿Cómo se reparten los accidentes según el estado meteorológico y si el día es laborable o festivo?",
+                    "¿Cuáles son los tipos de accidente más frecuentes desde 2019?",
+                ], 1)
+            ], className="assistant-chips", style={"display": "flex", "flexWrap": "wrap", "gap": "8px", "margin": "10px 0 14px 0"}),
+            html.Div([
+                dcc.Textarea(
+                    id="assistant-question",
+                    placeholder="Escribe una pregunta sobre accidentes, vehículos, distritos, clima o estaciones...",
+                    maxLength=1200,
+                    rows=2,
+                    className="assistant-question",
+                    style={
+                        "flex": "1 1 420px",
+                        "minHeight": "54px",
+                        "height": "54px",
+                        "resize": "vertical",
+                        "borderRadius": "10px",
+                        "border": "1px solid #cbd5e1",
+                        "padding": "10px 12px",
+                        "fontSize": "14px",
+                    },
+                ),
+                html.Button(
+                    "Consultar",
+                    id="assistant-submit",
+                    n_clicks=0,
+                    className="assistant-submit",
+                    style={"height": "54px", "padding": "0 22px", "borderRadius": "10px", "flex": "0 0 auto"},
+                ),
+            ], className="assistant-search-bar", style={"display": "flex", "gap": "10px", "alignItems": "stretch", "flexWrap": "wrap"}),
             dcc.Loading(
                 html.Div([
                     html.Div(
-                        "Para activarlo, prepara Ollama y el índice según README_RAG.md.",
-                        id="assistant-status", className="assistant-status", role="status",
+                        "",
+                        id="assistant-status",
+                        className="assistant-status",
+                        role="status",
+                        style={"marginTop": "10px", "fontSize": "13px", "color": "#475569"},
                     ),
-                    html.Details([
-                        html.Summary("Consulta SQL generada y validada"),
-                        html.Pre(id="assistant-sql", className="assistant-sql"),
-                    ], className="assistant-details"),
-                    html.Details([
-                        html.Summary("Documentación recuperada"),
-                        html.Div(id="assistant-sources"),
-                    ], className="assistant-details"),
                     dash_table.DataTable(
                         id="assistant-results",
                         columns=[],
@@ -566,13 +636,48 @@ municipal_layout = html.Div([
                         page_action="native",
                         page_size=15,
                         sort_action="native",
-                        style_table={"overflowX": "auto", "marginTop": "14px"},
-                        style_cell={"padding": "8px", "textAlign": "left", "maxWidth": "360px", "whiteSpace": "normal"},
-                        style_header={"fontWeight": "700", "backgroundColor": "#f3f6fa"},
+                        style_table={"overflowX": "auto", "marginTop": "12px", "borderRadius": "8px", "border": "1px solid #e2e8f0"},
+                        style_cell={"padding": "9px 12px", "textAlign": "left", "maxWidth": "360px", "whiteSpace": "normal", "fontSize": "13px"},
+                        style_header={"fontWeight": "700", "backgroundColor": "#f8fafc", "borderBottom": "1px solid #cbd5e1"},
                     ),
                 ]),
                 type="circle",
             ),
+            html.Div([
+                html.Details([
+                    html.Summary("¿Qué tablas y datos puedes consultar?"),
+                    html.Ul([
+                        html.Li([html.Strong("accidentes: "), "fecha, hora, distrito, calle, tipo de accidente, clima y coordenadas."]),
+                        html.Li([html.Strong("personas: "), "tipo de vehículo implicado, rol (conductor, pasajero, peatón), sexo, edad y lesividad."]),
+                        html.Li([html.Strong("calendario: "), "clasificación de cada fecha en laborable, festivo o víspera y día de la semana."]),
+                        html.Li([html.Strong("accidente_tramo y tramos_zbe: "), "tramos viales OSM, nombre de vía y relación con zonas ZBE."]),
+                        html.Li([html.Strong("aforos_estacion_dia y accidentes_estacion_100m: "), "intensidad de tráfico en 59 estaciones y accidentes a ≤100 m."]),
+                        html.Li([html.Strong("paneles y fases_paneles: "), "paneles informativos municipales y sus periodos de actividad."]),
+                    ], style={"margin": "8px 0 4px 18px", "lineHeight": "1.55"}),
+                ], className="assistant-details", style={"marginTop": "14px", "color": "#64748b", "fontSize": "13px"}),
+                html.Details([
+                    html.Summary("Detalles técnicos (SQL, contexto y validación)"),
+                    html.Div([
+                        html.Div([
+                            html.Label("Documentos de contexto RAG", className="filter-label"),
+                            dcc.Dropdown(
+                                id="assistant-top-k",
+                                options=[{"label": str(k), "value": k} for k in (3, 5, 8)],
+                                value=5,
+                                clearable=False,
+                            ),
+                        ], style={"maxWidth": "220px", "margin": "8px 0"}),
+                        html.P(
+                            "Solo se ejecutan consultas SELECT agregadas sobre DuckDB en modo lectura; los resultados son descriptivos.",
+                            style={"margin": "6px 0", "fontSize": "12.5px"},
+                        ),
+                        html.Div("Consulta SQL generada:", style={"fontWeight": "600", "marginTop": "8px"}),
+                        html.Pre(id="assistant-sql", className="assistant-sql"),
+                        html.Div("Documentación recuperada:", style={"fontWeight": "600", "marginTop": "8px"}),
+                        html.Div(id="assistant-sources"),
+                    ], style={"paddingTop": "6px"}),
+                ], className="assistant-details", style={"marginTop": "8px", "color": "#64748b", "fontSize": "13px"}),
+            ]),
         ], className="card assistant-card")
     ], className="assistant-section"),
     methodology_disclosure(),
@@ -693,11 +798,15 @@ def update_dashboard(years, districts, accident_types, vehicles, day_types, weat
         params,
     )
 
-    def format_top(data: pd.DataFrame) -> str:
+    def format_top(data: pd.DataFrame):
         if data.empty:
             return "Sin resultados"
         row = data.iloc[0]
-        return f"{_cap_primera(str(row.categoria))} · {int(row.n):,} accidentes"
+        return [
+            f"{_cap_primera(str(row.categoria))} · ",
+            html.Span(f"{int(row.n):,}", className="kpi-number"),
+            " accidentes",
+        ]
 
     filtered_top_type = format_top(filtered_type)
     filtered_top_vehicle = format_top(filtered_vehicle)
@@ -893,31 +1002,41 @@ def route_condition_sample(selected_date: str, selected_hour: int, selected_weat
 
 
 def route_layers(route_data: dict) -> list:
-    lines=route_data.get("lines")
+    lines = route_data.get("lines")
     if lines is None and any(not route.get("path_coordinates") for route in route_data["routes"]):
         _, _, _, lines, _, _, _, _, _ = load_network()
     layers = []
-    for route in route_data["routes"]:
-        positions=[]
+    ordered_routes = list(reversed(list(enumerate(route_data["routes"]))))
+    for orig_idx, route in ordered_routes:
+        positions = []
         if route.get("path_coordinates"):
-            positions=[[float(point[1]),float(point[0])] for point in route["path_coordinates"]]
+            positions = [[float(point[1]), float(point[0])] for point in route["path_coordinates"]]
         else:
             for idx in route["segments"]:
-                line=lines[idx]
-                lon,lat=utm30_to_lonlat(line[:,0],line[:,1])
-                segment_positions=[[float(y),float(x)] for x,y in zip(lon,lat)]
+                line = lines[idx]
+                lon, lat = utm30_to_lonlat(line[:, 0], line[:, 1])
+                segment_positions = [[float(y), float(x)] for x, y in zip(lon, lat)]
                 if positions and segment_positions and positions[-1] == segment_positions[0]:
                     positions.extend(segment_positions[1:])
                 else:
                     positions.extend(segment_positions)
         if not positions:
             continue
-        is_base=route["kind"]=="base"
-        color="#14532d" if is_base else ("#7c3aed" if len(layers)%2 else "#0891b2")
+        is_base = route["kind"] == "base"
+        color = "#15803d" if is_base else ("#7c3aed" if orig_idx % 2 == 1 else "#0284c7")
         layers.append(dl.Polyline(
-            positions=positions,color=color,weight=7 if is_base else 5,opacity=0.95,
-            children=dl.Tooltip(route["label"]),
+            positions=positions, color="#ffffff", weight=11 if is_base else 9, opacity=0.92,
         ))
+        poly_kwargs = {
+            "positions": positions,
+            "color": color,
+            "weight": 6 if is_base else 5,
+            "opacity": 0.96,
+            "children": dl.Tooltip(f"{route['label']} ({route['distance_km']:.2f} km ? {route['minutes']:.1f} min)"),
+        }
+        if not is_base:
+            poly_kwargs["dashArray"] = "10, 8"
+        layers.append(dl.Polyline(**poly_kwargs))
     return layers
 
 
@@ -967,14 +1086,24 @@ def select_route_points(click_data, clear_clicks, route_coordinates, point_count
             [], point_count or 0, route_coordinates,
         )
 
-    origin_marker=lambda: dl.CircleMarker(center=[origin[1],origin[0]],radius=8,color="#166534",fillColor="#166534",fillOpacity=1,children=dl.Tooltip("Origen"))
+    def make_pin(lat_val: float, lon_val: float, fill: str, label: str):
+        return dl.CircleMarker(
+            center=[lat_val, lon_val],
+            radius=9,
+            color="#ffffff",
+            weight=3,
+            fillColor=fill,
+            fillOpacity=1,
+            children=dl.Tooltip(label, permanent=True, direction="top", offset=[0, -8]),
+        )
+
     if origin is None or destination is not None:
-        markers=[dl.CircleMarker(center=[lat,lon],radius=8,color="#166534",fillColor="#166534",fillOpacity=1,children=dl.Tooltip("Origen"))]
-        next_coordinates = {"origin": [lon,lat], "destination": None}
-        return f"{lon:.5f}",f"{lat:.5f}","","","Origen marcado. Haz clic de nuevo para elegir el destino.",markers,1,next_coordinates
-    markers=[origin_marker(),dl.CircleMarker(center=[lat,lon],radius=8,color="#b91c1c",fillColor="#b91c1c",fillOpacity=1,children=dl.Tooltip("Destino"))]
-    next_coordinates = {"origin": origin, "destination": [lon,lat]}
-    return f"{origin[0]:.5f}",f"{origin[1]:.5f}",f"{lon:.5f}",f"{lat:.5f}","Origen y destino marcados. Ya puedes calcular la ruta.",markers,2,next_coordinates
+        markers = [make_pin(lat, lon, "#16a34a", "Origen")]
+        next_coordinates = {"origin": [lon, lat], "destination": None}
+        return f"{lon:.5f}", f"{lat:.5f}", "", "", "Origen marcado. Haz clic de nuevo para elegir el destino.", markers, 1, next_coordinates
+    markers = [make_pin(origin[1], origin[0], "#16a34a", "Origen"), make_pin(lat, lon, "#dc2626", "Destino")]
+    next_coordinates = {"origin": origin, "destination": [lon, lat]}
+    return f"{origin[0]:.5f}", f"{origin[1]:.5f}", f"{lon:.5f}", f"{lat:.5f}", "Origen y destino marcados. Ya puedes calcular la ruta.", markers, 2, next_coordinates
 
 
 @app.callback(
@@ -1039,6 +1168,19 @@ def calculate_citizen_routes(n_clicks, route_coordinates, selected_date, selecte
 
 
 @app.callback(
+    Output("assistant-question", "value"),
+    Input("assistant-example-1", "n_clicks"),
+    Input("assistant-example-2", "n_clicks"),
+    Input("assistant-example-3", "n_clicks"),
+    Input("assistant-example-4", "n_clicks"),
+    Input("assistant-example-5", "n_clicks"),
+    prevent_initial_call=True,
+)
+def select_assistant_example(*_clicks):
+    return ASSISTANT_DEMO_QUESTION_BY_ID.get(ctx.triggered_id)
+
+
+@app.callback(
     Output("assistant-status", "children"),
     Output("assistant-sql", "children"),
     Output("assistant-sources", "children"),
@@ -1061,12 +1203,53 @@ def ask_dashboard(n_clicks, question, top_k):
             html.Li(f"{doc['id']} · similitud {doc['score']:.3f}")
             for doc in answer["sources"]
         ])
-        status = f"Consulta ejecutada de forma segura: {len(rows)} filas devueltas (máximo {200})."
+        summary_parts = [f"{len(rows)} filas devueltas"]
+        num_cols = [c for c in frame.columns if pd.api.types.is_numeric_dtype(frame[c]) and not str(c).lower().startswith(("anio", "año", "year", "id", "estacion"))]
+        cat_cols = [c for c in frame.columns if c not in num_cols]
+        if len(rows) == 1:
+            pair_text = " · ".join(
+                f"{col}: {val:,}" if isinstance(val, (int, float)) and not isinstance(val, bool) else f"{col}: {val}"
+                for col, val in rows[0].items()
+            )
+            summary_parts = [f"Respuesta directa: {pair_text}"]
+        elif num_cols:
+            metric = num_cols[-1]
+            series = pd.to_numeric(frame[metric], errors="coerce").dropna()
+            if not series.empty:
+                total_val = series.sum()
+                total_fmt = f"{int(total_val):,}" if float(total_val).is_integer() else f"{total_val:,.2f}"
+                summary_parts.append(f"Suma ({metric}): {total_fmt}")
+                max_idx = series.idxmax()
+                max_val = series.loc[max_idx]
+                max_fmt = f"{int(max_val):,}" if float(max_val).is_integer() else f"{max_val:,.2f}"
+                if cat_cols:
+                    label_val = frame.loc[max_idx, cat_cols[0]]
+                    summary_parts.append(f"Máximo: {label_val} ({max_fmt})")
+        status = "Consulta verificada: " + " | ".join(summary_parts)
         return status, answer["sql"], sources, columns, rows
     except AssistantError as exc:
         return str(exc), "", "", [], []
     except Exception:
         return "No se pudo completar la consulta. Revisa la configuración local del asistente.", "", "", [], []
+
+
+DEMO_QUESTIONS_MAP = {
+    "demo-q-1": "¿Cuántos accidentes registrados hubo por año desde 2019?",
+    "demo-q-2": "¿Cuál es el reparto de personas implicadas por tipo de vehículo y lesividad desde 2019?",
+    "demo-q-3": "¿Cuáles son los 10 distritos con más accidentes registrados desde 2019?",
+    "demo-q-4": "¿Cómo se reparten los accidentes según el estado meteorológico y si el día es laborable o festivo?",
+    "demo-q-5": "¿Cuáles son los tipos de accidente más frecuentes desde 2019?",
+}
+
+
+@app.callback(
+    Output("assistant-question", "value"),
+    [Input(btn_id, "n_clicks") for btn_id in DEMO_QUESTIONS_MAP],
+    prevent_initial_call=True,
+)
+def fill_demo_question(*_):
+    triggered = ctx.triggered_id
+    return DEMO_QUESTIONS_MAP.get(triggered, "")
 
 
 if __name__ == "__main__":
