@@ -62,13 +62,9 @@ Los cinco chips del dashboard corresponden a estas preguntas naturales. Las resp
 
 1. **¿Cuántos accidentes registrados hubo por año desde 2019?**  
    Desglose anual 2019–2026: suma de 151.716 expedientes, con máximo en 2019 (21.934).
-2. **¿Cuál es el reparto de personas implicadas por tipo de vehículo y lesividad desde 2019?**  
-   Cruce entre las tablas `accidentes` y `personas`; cuenta registros de personas, no accidentes.
-3. **¿Cuáles son los 10 distritos con más accidentes registrados desde 2019?**  
+2. **¿Cuáles son los 10 distritos con más accidentes registrados desde 2019?**  
    Ranking espacial por distrito, contando accidentes registrados.
-4. **¿Cómo se reparten los accidentes según el estado meteorológico y si el día es laborable o festivo?**  
-   Cruce entre `accidentes` y `calendario`; la clasificación depende de las fechas disponibles en el calendario.
-5. **¿Cuáles son los tipos de accidente más frecuentes desde 2019?**  
+3. **¿Cuáles son los tipos de accidente más frecuentes desde 2019?**  
    Distribución de accidentes registrados por `tipo_accidente`.
 
 Las cifras representan registros del conjunto de datos y no tasas de riesgo ni relaciones causales.

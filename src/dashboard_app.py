@@ -588,9 +588,7 @@ municipal_layout = html.Div([
                 )
                 for idx, q in enumerate([
                     "¿Cuántos accidentes registrados hubo por año desde 2019?",
-                    "¿Cuál es el reparto de personas implicadas por tipo de vehículo y lesividad desde 2019?",
                     "¿Cuáles son los 10 distritos con más accidentes registrados desde 2019?",
-                    "¿Cómo se reparten los accidentes según el estado meteorológico y si el día es laborable o festivo?",
                     "¿Cuáles son los tipos de accidente más frecuentes desde 2019?",
                 ], 1)
             ], className="assistant-chips", style={"display": "flex", "flexWrap": "wrap", "gap": "8px", "margin": "10px 0 14px 0"}),
@@ -1235,10 +1233,8 @@ def ask_dashboard(n_clicks, question, top_k):
 
 DEMO_QUESTIONS_MAP = {
     "demo-q-1": "¿Cuántos accidentes registrados hubo por año desde 2019?",
-    "demo-q-2": "¿Cuál es el reparto de personas implicadas por tipo de vehículo y lesividad desde 2019?",
-    "demo-q-3": "¿Cuáles son los 10 distritos con más accidentes registrados desde 2019?",
-    "demo-q-4": "¿Cómo se reparten los accidentes según el estado meteorológico y si el día es laborable o festivo?",
-    "demo-q-5": "¿Cuáles son los tipos de accidente más frecuentes desde 2019?",
+    "demo-q-2": "¿Cuáles son los 10 distritos con más accidentes registrados desde 2019?",
+    "demo-q-3": "¿Cuáles son los tipos de accidente más frecuentes desde 2019?",
 }
 
 
